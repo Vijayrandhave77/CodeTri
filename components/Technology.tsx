@@ -1,62 +1,136 @@
 import React from "react";
-import {
-  FaReact,
-  FaNodeJs,
-  FaAws,
-  FaGitAlt,
-  FaDocker,
-} from "react-icons/fa";
-import { SiJavascript, SiMongodb, SiExpress, SiNextdotjs, SiFigma } from "react-icons/si";
-
-const techStack = [
-  { icon: <FaReact />, class: "top-0 left-1/2 -translate-x-1/2" },
-  { icon: <SiJavascript />, class: "top-16 right-16" },
-  { icon: <SiFigma />, class: "top-1/2 right-0 -translate-y-1/2" },
-  { icon: <FaAws />, class: "bottom-16 right-20" },
-  { icon: <FaGitAlt />, class: "bottom-0 right-1/2 translate-x-1/2" },
-  { icon: <FaDocker />, class: "bottom-16 left-20" },
-  { icon: <SiNextdotjs />, class: "top-1/2 left-0 -translate-y-1/2" },
-  { icon: <SiExpress />, class: "top-16 left-16" },
-  { icon: <SiMongodb />, class: "bottom-10 left-1/2 -translate-x-1/2" },
-  { icon: <FaNodeJs />, class: "top-1/3 left-1/4" },
-];
 
 const Technology = () => {
+  const techs = [
+    // TOP
+    {
+      name: "React",
+      logo: "https://cdn.worldvectorlogo.com/logos/react-2.svg",
+      style: { top: "4%", left: "46%" },
+    },
+
+    // TOP RIGHT
+    {
+      name: "JavaScript",
+      logo: "https://cdn.worldvectorlogo.com/logos/logo-javascript.svg",
+      style: { top: "14%", right: "22%" },
+    },
+
+    // RIGHT
+    {
+      name: "Figma",
+      logo: "https://cdn.worldvectorlogo.com/logos/figma-1.svg",
+      style: { top: "34%", right: "10%" },
+    },
+
+    // BOTTOM RIGHT
+    {
+      name: "AWS",
+      logo:
+        "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg",
+      style: { bottom: "22%", right: "18%" },
+    },
+
+    // BOTTOM
+    {
+      name: "Git",
+      logo: "https://cdn.worldvectorlogo.com/logos/git-icon.svg",
+      style: { bottom: "8%", left: "48%" },
+    },
+
+    // BOTTOM LEFT
+    {
+      name: "Docker",
+      logo: "https://cdn.worldvectorlogo.com/logos/docker-4.svg",
+      style: { bottom: "18%", left: "30%" },
+    },
+
+    // LEFT BOTTOM
+    {
+      name: "Next.js",
+      logo: "https://cdn.worldvectorlogo.com/logos/next-js.svg",
+      style: { bottom: "32%", left: "14%" },
+    },
+
+    // LEFT
+    {
+      name: "Express",
+      logo: "https://cdn.worldvectorlogo.com/logos/express-109.svg",
+      style: { top: "38%", left: "8%" },
+    },
+
+    // LEFT TOP
+    {
+      name: "MongoDB",
+      logo: "https://cdn.worldvectorlogo.com/logos/mongodb-icon-1.svg",
+      style: { top: "20%", left: "18%" },
+    },
+
+    // INNER LEFT
+    {
+      name: "Node.js",
+      logo: "https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg",
+      style: { top: "28%", left: "30%" },
+    },
+  ];
+
   return (
-    <section className="relative py-24 bg-gradient-to-br from-blue-50 via-white to-indigo-50 overflow-hidden">
-      
-      {/* Section Heading */}
-      <div className="text-center mb-20">
-        <h2 className="text-4xl font-bold text-slate-800">
+    <section className="relative min-h-screen w-full overflow-hidden bg-[#f8fafc] flex flex-col items-center pt-16">
+
+      {/* 🔹 Abstract Shape Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-blue-100/40 rounded-full blur-[90px]" />
+        <div className="absolute top-24 -right-32 w-[520px] h-[520px] bg-yellow-100/40 rounded-full blur-[90px]" />
+        <div className="absolute -bottom-40 left-1/3 w-[600px] h-[600px] bg-purple-100/40 rounded-full blur-[100px]" />
+
+        {/* Decorative dots */}
+        <div className="absolute top-24 left-1/4 w-3 h-3 bg-blue-400 rounded-full" />
+        <div className="absolute top-44 right-1/4 w-2 h-2 bg-yellow-400 rounded-full" />
+        <div className="absolute bottom-32 right-1/3 w-2.5 h-2.5 bg-purple-400 rounded-full" />
+      </div>
+
+      {/* Header */}
+      <div className="relative z-10 text-center mb-12 max-w-3xl">
+        <h2 className="text-5xl font-bold text-slate-900 mb-4">
           Technologies We Use
         </h2>
-        <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
-          We utilize cutting-edge technologies to build powerful and scalable applications.
+        <p className="text-lg text-slate-500">
+          We utilize cutting-edge technologies to build powerful and scalable
+          applications.
         </p>
       </div>
 
-      {/* Orbit Container */}
-      <div className="relative mx-auto w-[420px] h-[420px]">
+      {/* Main Layout */}
+      <div className="relative z-10 w-full max-w-7xl h-[750px] flex items-center justify-center">
 
-        {/* Center Circle */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-60 h-60 rounded-full bg-white flex flex-col items-center justify-center text-center border border-slate-200">
-            <h3 className="text-2xl font-semibold text-slate-800">
-              Technologies <br /> We Use
-            </h3>
-            <p className="mt-3 text-sm text-slate-600 px-6">
-              We utilize cutting-edge technologies to build powerful and scalable applications.
-            </p>
-          </div>
+        {/* Dashed Orbit Circle */}
+        <div className="absolute w-[520px] h-[520px] rounded-full border border-dashed border-slate-300" />
+
+        {/* Center Content */}
+        <div className="relative z-20 w-[420px] h-[420px] bg-white rounded-full shadow-xl flex flex-col items-center justify-center text-center px-12">
+          <h3 className="text-4xl font-semibold text-slate-900 mb-5">
+            Technologies <br /> We Use
+          </h3>
+          <p className="text-slate-500 text-lg leading-relaxed">
+            We utilize cutting-edge technologies to build powerful and scalable
+            applications.
+          </p>
         </div>
 
-        {/* Tech Icons */}
-        {techStack.map((item, index) => (
+        {/* Technology Boxes */}
+        {techs.map((tech, index) => (
           <div
             key={index}
-            className={`absolute ${item.class} w-14 h-14 rounded-full bg-white flex items-center justify-center text-2xl text-blue-600 border border-slate-200`}
+            style={tech.style}
+            className="absolute z-20 transition-transform duration-300 hover:scale-110"
           >
-            {item.icon}
+            <div className="w-28 h-28 bg-white rounded-full shadow-lg flex items-center justify-center p-5">
+              <img
+                src={tech.logo}
+                alt={tech.name}
+                className="w-full h-full object-contain"
+              />
+            </div>
           </div>
         ))}
       </div>

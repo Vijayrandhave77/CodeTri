@@ -80,7 +80,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="/terms-conditions"
+                  href="/terms-&-condition"
                   className="text-white hover:text-[#0d6efd] transition duration-200"
                 >
                   Terms & Conditions
@@ -96,7 +96,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/refund-policy"
+                  href="/refund-&-return-policy"
                   className="text-white hover:text-[#0d6efd] transition duration-200"
                 >
                   Refund Policy
