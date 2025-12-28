@@ -1,23 +1,23 @@
-import React from "react";
+import Image from "next/image";
 
 export default function Blog() {
   const blogs = [
     {
-      image: "/img/teamwork-making-online-blog.jpg",
+      image: "/img/teamwork-making-online-blog.webp",
       category: "TRAVEL",
       date: "January 21, 2015",
       title: "Love Writing And Sharing",
       desc: "Dignissimos ducimus qui blanditiis praesentium voluptatum modi tempora incidunt ut labore et dolore deleniti atque corrupti lorem ipsum.",
     },
     {
-      image: "/img/media-journalism-global-daily-news-content-concept.jpg",
+      image: "/img/media-journalism-global-daily-news-content-concept.webp",
       category: "MAGAZINE",
       date: "January 21, 2015",
       title: "The Ultimate Consumers",
       desc: "Reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat lorem ipsum sit modi tempora incidunt ut labore.",
     },
     {
-      image: "/img/blogging-gone-viral-camera-concept.jpg",
+      image: "/img/blogging-gone-viral-camera-concept.webp",
       category: "TECH, TRAVEL",
       date: "December 25, 2014",
       title: "It Is Beyond Blogging",
@@ -26,24 +26,25 @@ export default function Blog() {
   ];
 
   return (
-    <div className=" p-5 pb-10">
+    <section className="p-5 pb-10">
       <div className="grid md:grid-cols-3 gap-6">
         {blogs.map((blog, index) => (
           <div
             key={index}
-            className="bg-white shadow-md rounded-lg overflow-hidden hover:-translate-y-1 transition blog"
+            className="bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:-translate-y-1 will-change-transform"
           >
-            <img
+            <Image
               src={blog.image}
               alt="blog"
+              width={400}
+              height={224}
               className="w-full h-56 object-cover"
+              sizes="(max-width: 768px) 100vw, 33vw"
             />
 
             <div className="p-5">
               <div className="flex justify-between text-gray-500 text-xs mb-2">
-                <span className="uppercase tracking-wide font-semibold">
-                  {blog.category}
-                </span>
+                <span className="uppercase font-semibold">{blog.category}</span>
                 <span>{blog.date}</span>
               </div>
 
@@ -51,12 +52,11 @@ export default function Blog() {
                 {blog.title}
               </h3>
 
-              <p className="text-[#555555] text-md mb-5">{blog.desc}</p>
+              <p className="text-[#555555] mb-5">{blog.desc}</p>
 
-              {/* Updated Read More Button with Arrow */}
               <a
                 href="#"
-                className="flex items-center text-[#064268] gap-2 font-medium hover:gap-3 transition-all"
+                className="flex items-center text-[#064268] gap-2 font-medium transition-all hover:gap-3"
               >
                 Read More
                 <svg
@@ -78,6 +78,6 @@ export default function Blog() {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

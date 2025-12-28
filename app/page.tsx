@@ -9,21 +9,20 @@ import Counter from "@/components/counter";
 import Portfolio from "@/components/portfolio";
 import Faq from "@/components/faq";
 
-
 export default function Home() {
   return (
     <div>
       <HeroSection />
-      <Service/>
-      <Package/>
-      <About/>
-            <Portfolio/>
+      <Service />
+      <Package />
+      <About />
+      <Portfolio />
 
-      <Testimonial/>
-      <Technology/>
+      <Testimonial />
+      <Technology />
 
-      <Counter/>
-      <Faq/>
+      <Counter />
+      <Faq />
       <Blog />
     </div>
   );
