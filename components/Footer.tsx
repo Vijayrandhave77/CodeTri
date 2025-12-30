@@ -132,7 +132,6 @@ const Footer = () => {
             </div>
           </div>
         </div>
-
         <div className="border-t border-gray-200 mt-12 pt-8">
           <p className="text-center text-white text-sm">
             © {new Date().getFullYear()} KodeTri Technologies • All Rights
