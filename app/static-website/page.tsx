@@ -5,6 +5,7 @@ import CommonBanner from "@/components/about-us/CommonBanner";
 import ServicesSection from "@/components/services/ServicesSection";
 import ServiceGrid from "@/components/services/ServiceGrid";
 import StaticWebsiteSection from "@/components/services/StaticWebsiteSection";
+import StaticWebsitePricing from "@/components/services/StaticWebsitePricing";
 
 
 export default function page() {
@@ -18,6 +19,7 @@ export default function page() {
         subtitle=" We are dedicated to providing the best service with our professional team."
       />
       <StaticWebsiteSection />
+      <StaticWebsitePricing />
     </div>
   );
 }
