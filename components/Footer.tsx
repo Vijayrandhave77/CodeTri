@@ -12,7 +12,7 @@ const Footer = () => {
             <p className="text-white leading-relaxed">
               Innovation in Every Line of Code
             </p>
-               <div className="flex items-center mt-3 space-x-5">
+            <div className="flex items-center mt-3 space-x-5">
               <a
                 href="https://www.linkedin.com/public-profile"
                 className="text-gray-600 hover:text-[#064268] rounded-full bg-white p-2 transition duration-200"
@@ -26,11 +26,12 @@ const Footer = () => {
                 <FaInstagram className="w-5 h-5" />
               </a>
             </div>
-          
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-white">Quick Links</h3>
+            <h3 className="text-xl font-semibold mb-4 text-white">
+              Quick Links
+            </h3>
             <ul className="space-y-3">
               <li>
                 <a
@@ -114,9 +115,11 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-white">Contact Us</h3>
-          
-              <div className="mt-5 space-y-2 text-sm text-white">
+            <h3 className="text-xl font-semibold mb-4 text-white">
+              Contact Us
+            </h3>
+
+            <div className="mt-5 space-y-2 text-sm text-white">
               <p>
                 <strong>Address:</strong> Indore, Madhya Pradesh (Remote Office)
               </p>
@@ -124,7 +127,7 @@ const Footer = () => {
                 <strong>Email:</strong> kodetritechnologies@gmail.com
               </p>
               <p>
-                <strong>Phone:</strong> +91 8103292287
+                <strong>Phone:</strong> +91 8817854361
               </p>
             </div>
           </div>
