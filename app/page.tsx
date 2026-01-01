@@ -8,14 +8,15 @@ import Counter from "@/components/counter";
 import Portfolio from "@/components/portfolio";
 import Faq from "@/components/faq";
 import Homeservices from "@/components/Homeservices";
+import Cta from "@/components/Cta";
 
 export default function Home() {
   return (
     <div>
       <HeroSection />
-      
+       <Homeservices/>
       <Package />
-      <Homeservices/>
+     
       <About />
       <Portfolio />
 
@@ -25,6 +26,7 @@ export default function Home() {
       <Counter />
       <Faq />
       <Blog />
+      <Cta/>
     </div>
   );
 }

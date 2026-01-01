@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -9,29 +9,29 @@ import "swiper/css/pagination";
 
 const services = [
   {
-    title: "Future AI Innovations",
-    desc: "Businesses to thrive in changing digital world. With over a decade systems that drive growth an efficiency.",
-    icon: "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
+    title: "Web Development",
+    desc: "High-performance websites and web applications built with modern technologies.",
+    icon: "https://cdn-icons-png.flaticon.com/512/2721/2721296.png",
   },
   {
-    title: "Smart Tech Solutions",
-    desc: "Businesses to thrive in changing digital world. With over a decade systems that drive growth an efficiency.",
+    title: "Mobile App Development",
+    desc: "Scalable and secure Android & iOS applications tailored to business needs.",
+    icon: "https://cdn-icons-png.flaticon.com/512/888/888839.png",
+  },
+  {
+    title: "Custom Software",
+    desc: "Robust custom software solutions designed to improve business efficiency.",
     icon: "https://cdn-icons-png.flaticon.com/512/2920/2920244.png",
   },
   {
-    title: "NextGen IT Consulting",
-    desc: "Businesses to thrive in changing digital world. With over a decade systems that drive growth an efficiency.",
+    title: "IT Consulting",
+    desc: "Expert guidance to help businesses adopt the right technology solutions.",
     icon: "https://cdn-icons-png.flaticon.com/512/906/906175.png",
   },
   {
-    title: "Digital Cyber Security",
-    desc: "Businesses to thrive in changing digital world. With over a decade systems that drive growth an efficiency.",
+    title: "Cyber Security",
+    desc: "Advanced security solutions to protect systems, data, and infrastructure.",
     icon: "https://cdn-icons-png.flaticon.com/512/3064/3064197.png",
-  },
-  {
-    title: "Modern Software Solution",
-    desc: "Businesses to thrive in changing digital world. With over a decade systems that drive growth an efficiency.",
-    icon: "https://cdn-icons-png.flaticon.com/512/1087/1087840.png",
   },
 ];
 
@@ -39,7 +39,7 @@ const Homeservices = () => {
   const swiperRef = useRef(null);
 
   return (
-    <section className="bg-[#f3f0e8] py-20">
+    <section className="py-10">
       <div className="max-w-7xl mx-auto px-4">
 
         {/* HEADER */}
@@ -48,27 +48,31 @@ const Homeservices = () => {
             <span className="inline-flex items-center gap-2 text-sm font-semibold bg-white px-4 py-2 rounded-full mb-4">
               ⚙️ EXPLORE OUR SERVICES
             </span>
-            <h2 className="text-4xl lg:text-5xl font-bold leading-tight">
+
+            <h2 className="text-4xl lg:text-5xl font-bold leading-tight text-[#0a2540]">
               Transforming Ideas Into <br /> Scalable Solutions.
             </h2>
           </div>
 
           <div className="flex items-center gap-6 mt-8 lg:mt-0">
             <p className="text-gray-600 max-w-xs">
-              Businesses to thrive in changing digital world.
-              <br /> With over a decade.
+              Helping businesses grow with reliable and future-ready IT solutions.
             </p>
 
             <div className="flex gap-3">
               <button
                 onClick={() => swiperRef.current.slidePrev()}
-                className="w-12 h-12 rounded-full border flex items-center justify-center hover:bg-black hover:text-white transition"
+                className="w-12 h-12 rounded-full border flex items-center justify-center
+                           hover:bg-[#0a2540] hover:text-white transition"
               >
                 ←
               </button>
+
               <button
                 onClick={() => swiperRef.current.slideNext()}
-                className="w-12 h-12 rounded-full bg-[#ff4d00] text-white flex items-center justify-center hover:bg-black transition"
+                className="w-12 h-12 rounded-full bg-[#0b5ed7] text-white
+                           flex items-center justify-center
+                           hover:bg-[#0a2540] transition"
               >
                 →
               </button>
@@ -94,28 +98,35 @@ const Homeservices = () => {
           {services.map((item, index) => (
             <SwiperSlide key={index}>
 
-              {/* CARD */}
-              <div className="relative group overflow-hidden rounded-2xl bg-[#ece9df] p-8 h-full">
-
-                {/* SLIDE HOVER COLOR (LEFT → RIGHT) */}
+              {/* SERVICE CARD */}
+              <div
+                className="relative group overflow-hidden rounded-2xl
+                           bg-[#eef3fb] p-8 h-full min-h-[420px]
+                           shadow-md hover:shadow-2xl
+                           border border-transparent
+                           hover:border-[#0F4C81]/30
+                           transition-all duration-300"
+              >
+                {/* ZOOM BACKGROUND */}
                 <span
-                  className="absolute inset-0 bg-[#ff4d00]
-                             -translate-x-full
-                             transition-transform duration-700 ease-in-out
-                             group-hover:translate-x-0
-                             z-0"
+                  className="absolute inset-0 bg-[#0b5ed7]
+                             scale-0 group-hover:scale-100
+                             transition-transform duration-700 ease-out
+                             origin-center z-0"
                 />
 
                 {/* CONTENT */}
-                <div className="relative z-10">
+                <div className="relative z-10 flex flex-col h-full">
 
                   {/* ICON */}
-                  <div className="w-16 h-16 mb-6 rounded-full bg-[#ff4d00]
-                                  flex items-center justify-center
-                                  transition group-hover:bg-black">
+                  <div
+                    className="w-16 h-16 mb-6 rounded-full bg-[#0b5ed7]
+                               flex items-center justify-center
+                               transition group-hover:bg-[#0a2540]"
+                  >
                     <img
                       src={item.icon}
-                      alt=""
+                      alt={item.title}
                       className="w-8 h-8 transition group-hover:invert"
                     />
                   </div>
@@ -124,14 +135,17 @@ const Homeservices = () => {
                     {item.title}
                   </h3>
 
-                  <p className="text-gray-600 mb-8 transition group-hover:text-white/90">
+                  <p className="text-gray-600 mb-8 transition group-hover:text-white/90 flex-grow">
                     {item.desc}
                   </p>
 
-                  <button className="bg-white text-black px-6 py-3 rounded-xl font-semibold">
+                  <button
+                    className="bg-white text-[#0a2540]
+                               px-6 py-3 rounded-xl font-semibold w-fit
+                               hover:bg-[#f1f5ff]"
+                  >
                     Learn More ↗
                   </button>
-
                 </div>
               </div>
 

@@ -73,7 +73,7 @@ const Blogcard = () => {
 
                 {/* Link */}
                 <a
-                  href="blog/[slug]"
+                  href="blog/dfdsf"
                   className="mt-6 inline-flex items-center gap-2 text-gray-700 font-medium hover:text-[#0B5ED7] transition"
                 >
                   More Details <ArrowRight size={18} />

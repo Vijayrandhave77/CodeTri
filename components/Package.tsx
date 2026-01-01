@@ -2,99 +2,125 @@ import React from "react";
 
 export default function Package() {
   return (
-    <section className="pb-10 ">
+    <section className="pb-10">
       <div className="max-w-7xl mx-auto px-4">
-      
 
+        {/* ===== Section Heading ===== */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#0A1A4F]">
+            IT Service Packages
+          </h2>
+          <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
+            Flexible and affordable IT solutions designed to meet your business needs.
+          </p>
+        </div>
+
+        {/* ===== Packages Grid ===== */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
           {/* Starter */}
           <div className="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
-            <h3 className="text-xl font-bold mb-2 text-[#0A1A4F]">Starter</h3>
-            <p className="text-gray-500 mb-4 text-sm">Great for individuals starting out.</p>
+            <h3 className="text-xl font-bold mb-2 text-[#0A1A4F]">
+              Starter Website
+            </h3>
+            <p className="text-gray-500 mb-4 text-sm">
+              Ideal for startups and small businesses.
+            </p>
 
             <div className="text-4xl font-bold mb-6 text-[#0F4C81]">
-              $12<span className="text-lg text-gray-500">/mo</span>
+              $199<span className="text-lg text-gray-500">/project</span>
             </div>
 
             <button className="w-full bg-[#0A1A4F] hover:bg-[#0F4C81] text-white py-3 rounded-lg font-semibold">
-              Get started
+              Get Started
             </button>
 
             <ul className="mt-6 space-y-3 text-gray-700 text-sm">
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Basic features</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Basic integrations</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> 10GB data storage</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Limited analytics</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> 2 workspaces</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Chat support</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Responsive Website</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Up to 5 Pages</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Basic UI/UX Design</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Contact Form</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Basic SEO Setup</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Email Support</li>
             </ul>
           </div>
 
           {/* Business */}
           <div className="bg-[#E0F7FA] rounded-2xl p-8 shadow-md hover:shadow-xl transition">
-            <h3 className="text-xl font-bold mb-2 text-[#0A1A4F]">Business</h3>
-            <p className="text-gray-600 mb-4 text-sm">Perfect for professionals growing fast.</p>
+            <h3 className="text-xl font-bold mb-2 text-[#0A1A4F]">
+              Business Solution
+            </h3>
+            <p className="text-gray-600 mb-4 text-sm">
+              Perfect for growing businesses.
+            </p>
 
             <div className="text-4xl font-bold mb-6 text-[#0F4C81]">
-              $48<span className="text-lg text-gray-600">/mo</span>
+              $499<span className="text-lg text-gray-600">/project</span>
             </div>
 
             <button className="w-full bg-[#26C6DA] hover:bg-[#0F4C81] text-white py-3 rounded-lg font-semibold">
-              Get started
+              Get Started
             </button>
 
             <ul className="mt-6 space-y-3 text-gray-700 text-sm">
-              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Business features</li>
-              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Business integrations</li>
-              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> 15GB data storage</li>
-              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Enhanced analytics</li>
-              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> 5 workspaces</li>
-              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Priority support</li>
+              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Dynamic Website</li>
+              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Up to 10 Pages</li>
+              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Admin Panel</li>
+              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> SEO Optimization</li>
+              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Performance Optimization</li>
+              <li className="flex items-center gap-2"><span className="text-[#0A1A4F]">✔</span> Priority Support</li>
             </ul>
           </div>
 
           {/* Enterprise */}
           <div className="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
-            <h3 className="text-xl font-bold mb-2 text-[#0A1A4F]">Enterprise</h3>
-            <p className="text-gray-500 mb-4 text-sm">For companies needing advanced features.</p>
+            <h3 className="text-xl font-bold mb-2 text-[#0A1A4F]">
+              Software Development
+            </h3>
+            <p className="text-gray-500 mb-4 text-sm">
+              Custom software & web applications.
+            </p>
 
             <div className="text-4xl font-bold mb-6 text-[#0F4C81]">
-              $96<span className="text-lg text-gray-500">/mo</span>
+              $999<span className="text-lg text-gray-500">/project</span>
             </div>
 
             <button className="w-full bg-[#0A1A4F] hover:bg-[#0F4C81] text-white py-3 rounded-lg font-semibold">
-              Get started
+              Get Started
             </button>
 
             <ul className="mt-6 space-y-3 text-gray-700 text-sm">
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Advanced features</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Enterprise integrations</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> 50GB data storage</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Unlimited analytics</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Unlimited workspaces</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Custom Web App</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> React / Next.js / Node</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Secure API Development</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Database Integration</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Authentication & Roles</li>
             </ul>
           </div>
 
           {/* Ultimate */}
           <div className="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
-            <h3 className="text-xl font-bold mb-2 text-[#0A1A4F]">Ultimate</h3>
-            <p className="text-gray-500 mb-4 text-sm">Best for large teams needing full control.</p>
+            <h3 className="text-xl font-bold mb-2 text-[#0A1A4F]">
+              Enterprise Solutions
+            </h3>
+            <p className="text-gray-500 mb-4 text-sm">
+              Complete IT solutions for large organizations.
+            </p>
 
             <div className="text-4xl font-bold mb-6 text-[#0F4C81]">
-              $149<span className="text-lg text-gray-500">/mo</span>
+              Custom<span className="text-lg text-gray-500"> pricing</span>
             </div>
 
             <button className="w-full bg-[#0A1A4F] hover:bg-[#0F4C81] text-white py-3 rounded-lg font-semibold">
-              Get started
+              Contact Us
             </button>
 
             <ul className="mt-6 space-y-3 text-gray-700 text-sm">
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> All Enterprise features</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Unlimited storage</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Custom integrations</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Dedicated manager</li>
-              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> 24/7 Support</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Enterprise Software</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Cloud & DevOps Setup</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Cybersecurity Solutions</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> Dedicated Project Manager</li>
+              <li className="flex items-center gap-2"><span className="text-[#26C6DA]">✔</span> 24/7 Technical Support</li>
             </ul>
           </div>
 

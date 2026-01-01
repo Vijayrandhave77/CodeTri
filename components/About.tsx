@@ -63,7 +63,9 @@ export default function About() {
         </div>
 
         <div>
-          <p className="text-blue-600 font-semibold mb-3">About Us</p>
+          <span className="inline-flex items-center gap-2 text-sm font-semibold bg-white px-4 py-2 rounded-full mb-4">
+              ABOUT US
+            </span>
 
           <h2 className="text-4xl lg:text-5xl font-bold leading-tight mb-6">
             Transforming <span className="text-blue-600">Ideas</span> into{" "}
@@ -72,8 +74,11 @@ export default function About() {
           </h2>
 
           <p className="text-gray-600 mb-10 max-w-xl">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        Kodetri is a modern IT services company established in 2025, dedicated to building innovative and reliable digital solutions for businesses of all sizes. We specialize in website development, mobile app development, and custom software solutions using modern technologies.
+
+At Kodetri, we transform ideas into high-quality digital products that are fast, scalable, and user-friendly. Our goal is to help startups and businesses strengthen their digital presence and achieve long-term growth through technology.
+
+
           </p>
 
           <button className="bg-[#26C6DA] hover:bg-[#0F4C81] text-white px-6 py-3 rounded-lg font-semibold">

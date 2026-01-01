@@ -4,22 +4,16 @@ export default function Blog() {
   const blogs = [
     {
       image: "/img/teamwork-making-online-blog.webp",
-      category: "TRAVEL",
-      date: "January 21, 2015",
       title: "Love Writing And Sharing",
       desc: "Dignissimos ducimus qui blanditiis praesentium voluptatum modi tempora incidunt ut labore et dolore deleniti atque corrupti lorem ipsum.",
     },
     {
       image: "/img/media-journalism-global-daily-news-content-concept.webp",
-      category: "MAGAZINE",
-      date: "January 21, 2015",
       title: "The Ultimate Consumers",
       desc: "Reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat lorem ipsum sit modi tempora incidunt ut labore.",
     },
     {
       image: "/img/blogging-gone-viral-camera-concept.webp",
-      category: "TECH, TRAVEL",
-      date: "December 25, 2014",
       title: "It Is Beyond Blogging",
       desc: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium sunt in culpa qui officia deserunt.",
     },
@@ -27,27 +21,35 @@ export default function Blog() {
 
   return (
     <section className="p-5 pb-10">
+
+      {/* Section Heading */}
+      <div className="text-center mb-10">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#064268]">
+          Stay Updated With Our Latest Blogs
+
+        </h2>
+        <p className="mt-3 text-[#555555] max-w-2xl mx-auto">
+          Stay updated with industry trends, best practices, and expert guides for your tech journey.
+        </p>
+      </div>
+
+      {/* Blog Grid */}
       <div className="grid md:grid-cols-3 gap-6">
         {blogs.map((blog, index) => (
           <div
             key={index}
-            className="bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:-translate-y-1 will-change-transform"
+            className="bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:-translate-y-1 will-change-transform p-5"
           >
             <Image
               src={blog.image}
-              alt="blog"
+              alt={blog.title}
               width={400}
               height={224}
               className="w-full h-56 object-cover"
               sizes="(max-width: 768px) 100vw, 33vw"
             />
 
-            <div className="p-5">
-              <div className="flex justify-between text-gray-500 text-xs mb-2">
-                <span className="uppercase font-semibold">{blog.category}</span>
-                <span>{blog.date}</span>
-              </div>
-
+            <div className="py-5">
               <h3 className="text-xl font-bold text-black mb-2">
                 {blog.title}
               </h3>

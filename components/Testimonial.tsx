@@ -5,30 +5,35 @@ import { useState, useCallback } from "react";
 
 const testimonials = [
   {
+    heading: "Outstanding Leadership Support",
     name: "Jim Corner",
     role: "CEO, Victionary Co.",
     image: "/images/testimonials/testimonial1.webp",
     text: "I would like to say a big Thank you for your immense effort and support.",
   },
   {
+    heading: "Professional Marketing Excellence",
     name: "Anna Smith",
     role: "Marketing Head",
     image: "/images/testimonials/testimonial2.webp",
     text: "Amazing support and professional work.",
   },
   {
+    heading: "Creative Product Design",
     name: "John Wick",
     role: "Product Designer",
     image: "/images/testimonials/testimonial3.webp",
     text: "Outstanding experience working with this team.",
   },
   {
+    heading: "Reliable Technical Delivery",
     name: "David Lee",
     role: "CTO",
     image: "/images/testimonials/testimonial4.webp",
     text: "They delivered exactly what we needed.",
   },
   {
+    heading: "Innovative & Trusted Partner",
     name: "Sarah Kim",
     role: "Founder",
     image: "/images/testimonials/testimonial5.webp",
@@ -50,12 +55,25 @@ export default function Testimonial() {
   );
 
   return (
-    <section className="py-20">
+    <section className="py-10">
       <div className="max-w-7xl mx-auto px-6">
+
+        {/* ===== Dynamic Heading ===== */}
+        <div className="text-center max-w-2xl mx-auto mb-14 transition-all duration-300">
+          <h2 className="text-4xl font-bold text-gray-900">
+           What Our Clients Say for Us?
+
+          </h2>
+          <p className="mt-4 text-gray-600">
+            Hear directly from our clients about their experience with us.
+          </p>
+        </div>
+
+        {/* ===== Navigation Buttons ===== */}
         <div className="flex gap-3 mb-12">
           <button
             onClick={prev}
-            className="w-11 h-11 rounded-full bg-[#EEE9FF]"
+            className="w-11 h-11 rounded-full bg-[#EEE9FF] hover:bg-[#ddd6ff] transition"
           >
             ←
           </button>
@@ -68,12 +86,14 @@ export default function Testimonial() {
         </div>
 
         <div className="flex items-start gap-28">
+
+          {/* ===== Main Card ===== */}
           <div className="relative">
             <div className="bg-gradient-to-b from-[#E3F0FF] to-[#B8DCFF] rounded-2xl p-4 shadow-xl">
               <div className="bg-white p-3 rounded-xl">
                 <Image
                   src={testimonials[active].image}
-                  alt=""
+                  alt={testimonials[active].name}
                   width={260}
                   height={300}
                   priority
@@ -82,15 +102,18 @@ export default function Testimonial() {
               </div>
 
               <div className="text-center mt-3">
-                <h4 className="font-semibold">{testimonials[active].name}</h4>
+                <h4 className="font-semibold">
+                  {testimonials[active].name}
+                </h4>
                 <p className="text-sm text-gray-500">
                   {testimonials[active].role}
                 </p>
               </div>
             </div>
 
+            {/* ===== Quote Box ===== */}
             <div className="absolute left-full -top-10 -ml-10 w-[400px]">
-              <div className="relative bg-[#ffffff00] border border-gray-200 rounded-xl p-6 shadow-md">
+              <div className="relative border border-gray-200 rounded-xl p-6 shadow-md bg-white">
                 <p className="text-gray-700 leading-relaxed">
                   “{testimonials[active].text}”
                 </p>
@@ -98,6 +121,7 @@ export default function Testimonial() {
             </div>
           </div>
 
+          {/* ===== Thumbnails ===== */}
           <div className="flex flex-col justify-end h-[360px]">
             <span className="mb-6 self-center px-4 py-1 border border-violet-500 rounded-full text-sm">
               {active + 1} / {testimonials.length}
@@ -117,7 +141,7 @@ export default function Testimonial() {
                 >
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={item.name}
                     width={80}
                     height={80}
                     className="object-cover"
@@ -126,6 +150,7 @@ export default function Testimonial() {
               ))}
             </div>
           </div>
+
         </div>
       </div>
     </section>
