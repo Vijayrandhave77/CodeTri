@@ -7,7 +7,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div>
             <h3 className="text-2xl text-white font-semibold mb-4 tracking-wide">
-              KodeTri Technologies
+              Kodetri Technologies
             </h3>
             <p className="text-white leading-relaxed">
               Innovation in Every Line of Code
@@ -134,7 +134,7 @@ const Footer = () => {
         </div>
         <div className="border-t border-gray-200 mt-12 pt-8">
           <p className="text-center text-white text-sm">
-            © {new Date().getFullYear()} KodeTri Technologies • All Rights
+            © {new Date().getFullYear()} Kodetri Technologies • All Rights
             Reserved
           </p>
         </div>
