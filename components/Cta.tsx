@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -8,7 +8,6 @@ const Cta = () => {
     <section className="py-16">
       <div className="max-w-7xl mx-auto px-4">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#EAF4FF] to-[#D9EEFF] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
           {/* Decorative Elements */}
           <div className="absolute top-0 right-0 w-56 h-56 bg-[#2EC4D6]/30 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#0B5ED7]/20 rounded-full blur-3xl" />
@@ -19,7 +18,6 @@ const Cta = () => {
               <img
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80"
                 alt="Indian IT professionals"
-                fill
                 className="object-cover"
               />
             </div>
