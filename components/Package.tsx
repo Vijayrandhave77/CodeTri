@@ -6,13 +6,15 @@ export default function Package() {
       <div className="max-w-7xl mx-auto px-4">
 
         {/* ===== Section Heading ===== */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0A1A4F]">
-            IT Service Packages
+        
+
+          <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold text-[#0A1A4F]">
+             IT Service Packages
           </h2>
-          <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
-            Flexible and affordable IT solutions designed to meet your business needs.
-          </p>
+          <p className="text-gray-600 mt-2 text-lg">
+ Flexible and affordable IT solutions designed to meet your business needs.          </p>
+          <div className="mt-4 mx-auto h-1 w-24 bg-gradient-to-r from-[#0B5ED7] to-[#17C3B2]" />
         </div>
 
         {/* ===== Packages Grid ===== */}

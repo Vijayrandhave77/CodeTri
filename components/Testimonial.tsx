@@ -59,15 +59,16 @@ export default function Testimonial() {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* ===== Dynamic Heading ===== */}
-        <div className="text-center max-w-2xl mx-auto mb-14 transition-all duration-300">
-          <h2 className="text-4xl font-bold text-gray-900">
-           What Our Clients Say for Us?
-
+           <div className="text-center mb-10">
+          <h2 className="text-4xl font-bold text-[#0A1A4F]">
+             What Our Clients Say for Us?
           </h2>
-          <p className="mt-4 text-gray-600">
+          <p className="text-gray-600 mt-2 text-lg">
             Hear directly from our clients about their experience with us.
           </p>
+          <div className="mt-4 mx-auto h-1 w-24 bg-gradient-to-r from-[#0B5ED7] to-[#17C3B2]" />
         </div>
+      
 
         {/* ===== Navigation Buttons ===== */}
         <div className="flex gap-3 mb-12">

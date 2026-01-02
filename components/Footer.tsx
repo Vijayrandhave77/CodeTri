@@ -49,6 +49,14 @@ const Footer = () => {
                   Services
                 </a>
               </li>
+                <li>
+                <a
+                  href="/news"
+                  className="text-white hover:text-[#0d6efd] transition duration-200"
+                >
+                  News
+                </a>
+              </li>
               <li>
                 <a
                   href="/contact"
@@ -57,14 +65,7 @@ const Footer = () => {
                   Contact
                 </a>
               </li>
-              <li>
-                <a
-                  href="/testimonials"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  Testimonials
-                </a>
-              </li>
+            
               <li>
                 <a
                   href="/blogs"
