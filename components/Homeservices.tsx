@@ -12,27 +12,27 @@ const services = [
   {
     title: "Web Development",
     desc: "High-performance websites and web applications built with modern technologies.",
-    icon: "https://cdn-icons-png.flaticon.com/512/2721/2721296.png",
+    icon: "/images/service/web-development.webp",
   },
   {
     title: "Mobile App Development",
     desc: "Scalable and secure Android & iOS applications tailored to business needs.",
-    icon: "https://cdn-icons-png.flaticon.com/512/888/888839.png",
+    icon: "/images/service/mobile-app.webp",
   },
   {
     title: "Custom Software",
     desc: "Robust custom software solutions designed to improve business efficiency.",
-    icon: "https://cdn-icons-png.flaticon.com/512/2920/2920244.png",
+    icon: "/images/service/custome-software.webp",
   },
   {
     title: "IT Consulting",
     desc: "Expert guidance to help businesses adopt the right technology solutions.",
-    icon: "https://cdn-icons-png.flaticon.com/512/906/906175.png",
+    icon: "/images/service/it-consulting.webp",
   },
   {
     title: "Cyber Security",
     desc: "Advanced security solutions to protect systems, data, and infrastructure.",
-    icon: "https://cdn-icons-png.flaticon.com/512/3064/3064197.png",
+    icon: "/images/service/cyber-security.webp",
   },
 ];
 
