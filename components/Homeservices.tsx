@@ -6,6 +6,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
+import Image from "next/image";
 
 const services = [
   {
@@ -36,13 +37,11 @@ const services = [
 ];
 
 const Homeservices = () => {
-  const swiperRef = useRef(null);
+  const swiperRef = useRef<any>(null);
 
   return (
     <section className="py-10">
       <div className="max-w-7xl mx-auto px-4">
-
-        {/* HEADER */}
         <div className="flex flex-col lg:flex-row justify-between items-center mb-14">
           <div>
             <span className="inline-flex items-center gap-2 text-sm font-semibold bg-white px-4 py-2 rounded-full mb-4">
@@ -56,7 +55,8 @@ const Homeservices = () => {
 
           <div className="flex items-center gap-6 mt-8 lg:mt-0">
             <p className="text-gray-600 max-w-xs">
-              Helping businesses grow with reliable and future-ready IT solutions.
+              Helping businesses grow with reliable and future-ready IT
+              solutions.
             </p>
 
             <div className="flex gap-3">
@@ -80,7 +80,6 @@ const Homeservices = () => {
           </div>
         </div>
 
-        {/* SWIPER */}
         <Swiper
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           modules={[Autoplay, Pagination]}
@@ -97,8 +96,6 @@ const Homeservices = () => {
         >
           {services.map((item, index) => (
             <SwiperSlide key={index}>
-
-              {/* SERVICE CARD */}
               <div
                 className="relative group overflow-hidden rounded-2xl
                            bg-[#eef3fb] p-8 h-full min-h-[420px]
@@ -107,7 +104,6 @@ const Homeservices = () => {
                            hover:border-[#0F4C81]/30
                            transition-all duration-300"
               >
-                {/* ZOOM BACKGROUND */}
                 <span
                   className="absolute inset-0 bg-[#0b5ed7]
                              scale-0 group-hover:scale-100
@@ -115,19 +111,18 @@ const Homeservices = () => {
                              origin-center z-0"
                 />
 
-                {/* CONTENT */}
                 <div className="relative z-10 flex flex-col h-full">
-
-                  {/* ICON */}
                   <div
                     className="w-16 h-16 mb-6 rounded-full bg-[#0b5ed7]
                                flex items-center justify-center
                                transition group-hover:bg-[#0a2540]"
                   >
-                    <img
+                    <Image
                       src={item.icon}
                       alt={item.title}
-                      className="w-8 h-8 transition group-hover:invert"
+                      width={32}
+                      height={32}
+                      className="transition group-hover:invert"
                     />
                   </div>
 
@@ -148,7 +143,6 @@ const Homeservices = () => {
                   </button>
                 </div>
               </div>
-
             </SwiperSlide>
           ))}
         </Swiper>
