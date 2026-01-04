@@ -9,6 +9,7 @@ import Portfolio from "@/components/portfolio";
 import Faq from "@/components/faq";
 import Homeservices from "@/components/Homeservices";
 import Cta from "@/components/Cta";
+import Technology2 from "@/components/Technology2";
 
 export default function Home() {
   return (
@@ -21,8 +22,7 @@ export default function Home() {
       <Portfolio />
 
       <Testimonial />
-      <Technology />
-
+    <Technology2/>
       <Counter />
       <Faq />
       <Blog />

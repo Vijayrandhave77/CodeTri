@@ -131,3 +131,21 @@ body {
   animation: shine 0.75s;
 }
 
+/* Scroll fixes & scrollbar hidden */
+
+.tech-right-scroll {
+  /* Scrollable inside section */
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+
+  /* Hide scrollbar - Firefox */
+  scrollbar-width: none;
+
+  /* Hide scrollbar - IE / Edge */
+  -ms-overflow-style: none;
+}
+
+/* Hide scrollbar - Chrome, Safari */
+.tech-right-scroll::-webkit-scrollbar {
+  display: none;
+}

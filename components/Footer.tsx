@@ -68,7 +68,7 @@ const Footer = () => {
             
               <li>
                 <a
-                  href="/blogs"
+                  href="/blog"
                   className="text-white hover:text-[#0d6efd] transition duration-200"
                 >
                   Blogs
