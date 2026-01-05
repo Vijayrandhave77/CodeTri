@@ -10,6 +10,10 @@ import QualityCommitment from "@/components/services/QualityCommitment";
 import StaticWebsiteFeatures from "@/components/services/StaticWebsiteFeatures";
 import Faq from "@/components/services/faq";
 import StaticWebsiteBestSuited from "@/components/services/StaticWebsiteBestSuited";
+import DynamicWebsiteSection from "@/components/services/dynamic-website/DynamicWebsiteSection";
+import DynamicWebsitePricing from "@/components/services/dynamic-website/DynamicWebsitePricing";
+import DynamicWebsiteFeatures from "@/components/services/dynamic-website/DynamicWebsiteFeatures";
+import DynamicContact from "@/components/services/dynamic-website/DynamicContact";
 
 
 export default function page() {
@@ -22,13 +26,14 @@ export default function page() {
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
       />
-      <StaticWebsiteSection />
-      <StaticWebsiteFeatures />
-      <StaticWebsitePricing />
-      <QualityCommitment />
+      <DynamicWebsiteSection />
+      <DynamicWebsiteFeatures />
+      <DynamicWebsitePricing />
+     
       
       <Faq />
-      <StaticWebsiteBestSuited />
+       <QualityCommitment />
+      <DynamicContact />
     </div>
   );
 }
