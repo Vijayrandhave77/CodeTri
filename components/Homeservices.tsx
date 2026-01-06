@@ -38,7 +38,6 @@ const services = [
 
 const Homeservices = () => {
   const swiperRef = useRef<any>(null);
-
   return (
     <section className="py-10">
       <div className="max-w-7xl mx-auto px-4">
@@ -52,7 +51,6 @@ const Homeservices = () => {
               Transforming Ideas Into <br /> Scalable Solutions.
             </h2>
           </div>
-
           <div className="flex items-center gap-6 mt-8 lg:mt-0">
             <p className="text-gray-600 max-w-xs">
               Helping businesses grow with reliable and future-ready IT
@@ -79,7 +77,6 @@ const Homeservices = () => {
             </div>
           </div>
         </div>
-
         <Swiper
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           modules={[Autoplay, Pagination]}
