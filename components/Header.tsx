@@ -64,7 +64,7 @@ const Header = () => {
                 </li>
                 <li>
                   <Link
-                    href="#"
+                    href="/mobile-app"
                     className="block px-6 py-2 hover:bg-sky-50 hover:text-[#064268]"
                   >
                     Mobile App Development

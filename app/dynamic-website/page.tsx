@@ -23,7 +23,7 @@ export default function page() {
         title="Dynamic Website Services" 
         imageUrl="/img/aboutbanner.png" 
         lineColor="border-green-500"
-        height="h-[400px]"
+        height="h-[500px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
       />
       <DynamicWebsiteSection />

@@ -8,7 +8,7 @@ export default function DynamicContact() {
       
       {/* InteractionContainer */}
       <div className="relative z-20 text-white px-6 max-w-3xl">
-        <h2 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight capitalize">
+        <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight capitalize">
           Let’s Start a Conversation
         </h2>
         

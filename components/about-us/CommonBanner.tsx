@@ -13,6 +13,7 @@ const CommonBanner = ({
       <div 
         className="absolute inset-0 z-0"
         style={{
+          top: 75,
           backgroundImage: `url(${imageUrl})`,
           backgroundPosition: 'right center',
           backgroundRepeat: 'no-repeat',
@@ -21,7 +22,7 @@ const CommonBanner = ({
         }}
       >
         {/* Optional overlay to make text more readable */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+        {/* <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div> */}
       </div>
 
       {/* Content Layer */}
