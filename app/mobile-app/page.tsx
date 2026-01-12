@@ -14,26 +14,24 @@ import DynamicWebsiteSection from "@/components/services/dynamic-website/Dynamic
 import DynamicWebsitePricing from "@/components/services/dynamic-website/DynamicWebsitePricing";
 import DynamicWebsiteFeatures from "@/components/services/dynamic-website/DynamicWebsiteFeatures";
 import DynamicContact from "@/components/services/dynamic-website/DynamicContact";
+import DevelopmentPricing from "@/components/services/mobileapp/DevelopmentPricing";
+import InvestmentBenefits from "@/components/services/mobileapp/InvestmentBenefits";
+import DevelopmentWorkflow from "@/components/services/mobileapp/DevelopmentWorkflow";
 
 
 export default function page() {
   return (
     <div>
       <CommonBanner 
-        title="" 
-        imageUrl="/img/androidappbanner.png" 
+        title="Mobile App Development Services" 
+        imageUrl="/img/mobil-banner2.png" 
         // lineColor="border-green-500"
         height="h-[550px]"
         subtitle=" "
       />
-      <DynamicWebsiteSection />
-      <DynamicWebsiteFeatures />
-      <DynamicWebsitePricing />
-     
-      
-      <Faq />
-       <QualityCommitment />
-      <DynamicContact />
+      <DevelopmentPricing />
+      <InvestmentBenefits />
+        <DevelopmentWorkflow />
     </div>
   );
 }
