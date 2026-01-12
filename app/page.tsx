@@ -21,10 +21,11 @@ export default function Home() {
       <About />
       <Portfolio />
 
-      <Testimonial />
+     
     <Technology2/>
       <Counter />
       <Faq />
+       <Testimonial />
       <Blog />
       <Cta/>
     </div>
