@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function About() {
   return (
@@ -64,8 +65,8 @@ export default function About() {
 
         <div>
           <span className="inline-flex items-center gap-2 text-sm font-semibold bg-white px-4 py-2 rounded-full mb-4">
-              ABOUT US
-            </span>
+            ABOUT US
+          </span>
 
           <h2 className="text-4xl lg:text-5xl font-bold leading-tight mb-6">
             Transforming <span className="text-blue-600">Ideas</span> into{" "}
@@ -74,16 +75,23 @@ export default function About() {
           </h2>
 
           <p className="text-gray-600 mb-10 max-w-xl">
-        Kodetri is a modern IT services company established in 2025, dedicated to building innovative and reliable digital solutions for businesses of all sizes. We specialize in website development, mobile app development, and custom software solutions using modern technologies.
-
-At Kodetri, we transform ideas into high-quality digital products that are fast, scalable, and user-friendly. Our goal is to help startups and businesses strengthen their digital presence and achieve long-term growth through technology.
-
-
+            Kodetri Technologies is a modern IT services and software
+            development company founded in 2025, focused on delivering reliable,
+            scalable, and innovative digital solutions. We help startups, small
+            businesses, and enterprises build a strong digital presence through
+            technology. Our expertise includes website development, mobile app
+            development, custom software solutions, and IT consulting using
+            modern frameworks and industry best practices. At Kodetri
+            Technologies, we transform ideas into high-quality digital products
+            that are secure, performance-driven, and user-friendly. With a
+            client-first approach and a commitment to clean code and scalable
+            architecture, we aim to support long-term business growth and
+            digital success.
           </p>
 
-          <button className="bg-[#26C6DA] hover:bg-[#0F4C81] text-white px-6 py-3 rounded-lg font-semibold">
+          <Link href="/about" className="bg-[#26C6DA] hover:bg-[#0F4C81] text-white px-6 py-3 rounded-lg font-semibold">
             Read More
-          </button>
+          </Link>
         </div>
       </div>
     </section>

@@ -11,27 +11,27 @@ import Image from "next/image";
 const services = [
   {
     title: "Web Development",
-    desc: "High-performance websites and web applications built with modern technologies.",
+    desc: "Custom websites and high-performance web applications built using modern frameworks, responsive design, and scalable architecture to grow your business online.",
     icon: "/images/service/web-development.webp",
   },
   {
     title: "Mobile App Development",
-    desc: "Scalable and secure Android & iOS applications tailored to business needs.",
+    desc: "End-to-end Android and iOS app development services delivering secure, scalable, and user-friendly mobile applications tailored to your business goals.",
     icon: "/images/service/mobile-app.webp",
   },
   {
-    title: "Custom Software",
-    desc: "Robust custom software solutions designed to improve business efficiency.",
+    title: "Custom Software Development",
+    desc: "Powerful custom software solutions designed to automate operations, improve efficiency, and support long-term business scalability.",
     icon: "/images/service/custome-software.webp",
   },
   {
-    title: "IT Consulting",
-    desc: "Expert guidance to help businesses adopt the right technology solutions.",
+    title: "IT Consulting Services",
+    desc: "Strategic IT consulting to help businesses choose the right technologies, optimize systems, and plan digital transformation with confidence.",
     icon: "/images/service/it-consulting.webp",
   },
   {
-    title: "Cyber Security",
-    desc: "Advanced security solutions to protect systems, data, and infrastructure.",
+    title: "Cyber Security Solutions",
+    desc: "Advanced cybersecurity services to protect your applications, data, and infrastructure from modern digital threats and vulnerabilities.",
     icon: "/images/service/cyber-security.webp",
   },
 ];
@@ -44,17 +44,16 @@ const Homeservices = () => {
         <div className="flex flex-col lg:flex-row justify-between items-center mb-14">
           <div>
             <span className="inline-flex items-center gap-2 text-sm font-semibold bg-white px-4 py-2 rounded-full mb-4">
-              ⚙️ EXPLORE OUR SERVICES
+              ⚙️OUR SERVICES
             </span>
 
-            <h2 className="text-4xl lg:text-5xl font-bold leading-tight text-[#0a2540]">
+            <h2 className="text-4xl lg:text-4xl font-bold leading-tight text-[#064268]">
               Transforming Ideas Into <br /> Scalable Solutions.
             </h2>
           </div>
           <div className="flex items-center gap-6 mt-8 lg:mt-0">
             <p className="text-gray-600 max-w-xs">
-              Helping businesses grow with reliable and future-ready IT
-              solutions.
+              Secure and scalable IT solutions for startups and enterprises.
             </p>
 
             <div className="flex gap-3">
@@ -103,9 +102,10 @@ const Homeservices = () => {
               >
                 <span
                   className="absolute inset-0 bg-[#0b5ed7]
-                             scale-0 group-hover:scale-100
-                             transition-transform duration-700 ease-out
-                             origin-center z-0"
+             rounded-2xl
+             scale-0 group-hover:scale-100
+             transition-transform duration-700 ease-out
+             origin-center z-0"
                 />
 
                 <div className="relative z-10 flex flex-col h-full">

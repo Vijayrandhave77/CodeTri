@@ -8,10 +8,10 @@ const Counter = () => {
   const [startCount, setStartCount] = useState(false);
 
   const stats = [
-    { value: 10, suffix: "+", label: "Years of Experience" },
-    { value: 120, suffix: "+", label: "Launched Products" },
-    { value: 2000, suffix: "", label: "Happy Clients" },
-    { value: 20, suffix: "+", label: "Expert Developers" },
+    { value: 7, suffix: "+", label: "Years of Experience" },
+    { value: 80, suffix: "+", label: "Completed Projects" },
+    { value: 150, suffix: "+", label: "Happy Clients" },
+    { value: 15, suffix: "+", label: "Expert Team Members" },
   ];
 
   useEffect(() => {
@@ -19,10 +19,10 @@ const Counter = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setStartCount(true);
-          observer.disconnect(); // ek hi baar chale
+          observer.disconnect();
         }
       },
-      { threshold: 0.4 } // 40% visible hone par
+      { threshold: 0.4 }
     );
 
     if (sectionRef.current) {
@@ -36,11 +36,12 @@ const Counter = () => {
     <section ref={sectionRef} className="w-full py-16">
       <div className="max-w-6xl mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-semibold text-gray-900">
-          World acclaimed leaders the field
+          Driving Digital Success Through Technology
         </h2>
 
         <p className="mt-3 text-gray-500 max-w-2xl mx-auto">
-          Super devoted to education introducing creative solutions.
+          Delivering reliable digital solutions backed by experience,
+          innovation, and a commitment to long-term client success.
         </p>
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
@@ -51,11 +52,7 @@ const Counter = () => {
             >
               <h3 className="text-3xl font-bold text-gray-900">
                 {startCount ? (
-                  <CountUp
-                    start={0}
-                    end={item.value}
-                    duration={3}
-                  />
+                  <CountUp start={0} end={item.value} duration={3} />
                 ) : (
                   0
                 )}
@@ -63,9 +60,7 @@ const Counter = () => {
                 {item.suffix}
               </h3>
 
-              <p className="mt-2 text-gray-500 text-sm">
-                {item.label}
-              </p>
+              <p className="mt-2 text-gray-500 text-sm">{item.label}</p>
             </div>
           ))}
         </div>

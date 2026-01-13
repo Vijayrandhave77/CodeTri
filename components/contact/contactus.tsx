@@ -13,31 +13,26 @@ import {
 const ContactUs = () => {
   return (
     <section className="bg-[#F5F9FF]">
-      {/* Top Section */}
       <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-12">
-
-        {/* Left Content */}
         <div>
           <span className="text-sm font-semibold uppercase tracking-wide text-[#0B5ED7]">
             Get in Touch
           </span>
 
           <h2 className="mt-3 text-4xl font-bold text-gray-900 leading-tight">
-            Seamless Communication,<br /> Global Impact
+            Contact Our IT & Software Development Experts
           </h2>
 
           <p className="mt-4 text-gray-600 max-w-lg text-sm leading-relaxed">
-            We’d love to hear from you. Whether you have a question about our
-            services or want to start a project, our team is ready to help.
+            Get in touch with Kodetri Technologies for reliable IT services,
+            custom software development, web development, and digital solutions.
+            Whether you are a startup or an established business, our expert
+            team is ready to help you grow with scalable technology solutions.
           </p>
 
-          {/* Divider */}
           <div className="w-full h-px bg-gray-200 my-10" />
 
-          {/* Contact Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-
-            {/* Head Office */}
             <div className="flex gap-4">
               <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#E6F0FF] text-[#0B5ED7]">
                 <FaMapMarkerAlt />
@@ -46,14 +41,10 @@ const ContactUs = () => {
                 <h4 className="text-sm font-semibold text-gray-900 uppercase">
                   Head Office
                 </h4>
-                <p className="text-sm text-gray-600">
-                  123 Business Street <br />
-                  Tech City, India
-                </p>
+                <p className="text-sm text-gray-600">IT Services Company</p>
               </div>
             </div>
 
-            {/* Email */}
             <div className="flex gap-4">
               <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#E6F0FF] text-[#0B5ED7]">
                 <FaEnvelope />
@@ -69,7 +60,6 @@ const ContactUs = () => {
               </div>
             </div>
 
-            {/* Phone */}
             <div className="flex gap-4">
               <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#E6F0FF] text-[#0B5ED7]">
                 <FaPhoneAlt />
@@ -85,7 +75,6 @@ const ContactUs = () => {
               </div>
             </div>
 
-            {/* Working Hours */}
             <div className="flex gap-4">
               <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#E6F0FF] text-[#0B5ED7]">
                 <FaClock />
@@ -96,19 +85,17 @@ const ContactUs = () => {
                 </h4>
                 <p className="text-sm text-gray-600">
                   Monday – Friday <br />
-                  08:00 AM – 06:00 PM
+                  09:00 AM – 05:00 PM
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Divider */}
           <div className="w-full h-px bg-gray-200 my-10" />
 
-          {/* Social Icons */}
           <div>
             <p className="font-semibold text-gray-900 mb-4">
-              Follow our social media
+              Connect With Us on Social Media
             </p>
             <div className="flex gap-4">
               {[FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram].map(
@@ -125,10 +112,9 @@ const ContactUs = () => {
           </div>
         </div>
 
-        {/* Right Form */}
         <div className="bg-white rounded-2xl shadow-xl p-8">
           <h3 className="text-2xl font-bold text-gray-900 mb-6">
-            Send us a message
+            Request a Free Consultation
           </h3>
 
           <form className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -157,7 +143,6 @@ const ContactUs = () => {
         </div>
       </div>
 
-      {/* Map */}
       <div className="w-full h-[420px] grayscale">
         <iframe
           title="map"
@@ -167,7 +152,6 @@ const ContactUs = () => {
         ></iframe>
       </div>
 
-      {/* Input Styles */}
       <style>
         {`
           .input-field {

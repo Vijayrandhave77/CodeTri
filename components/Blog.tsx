@@ -4,36 +4,33 @@ export default function Blog() {
   const blogs = [
     {
       image: "/img/teamwork-making-online-blog.webp",
-      title: "Love Writing And Sharing",
-      desc: "Dignissimos ducimus qui blanditiis praesentium voluptatum modi tempora incidunt ut labore et dolore deleniti atque corrupti lorem ipsum.",
+      title: "Why Every Business Needs a Professional Website in 2025",
+      desc: "Discover how a professional website helps businesses build trust, improve visibility, and generate leads in today’s digital-first world.",
     },
     {
       image: "/img/media-journalism-global-daily-news-content-concept.webp",
-      title: "The Ultimate Consumers",
-      desc: "Reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat lorem ipsum sit modi tempora incidunt ut labore.",
+      title: "Web Development Trends Every Startup Should Know",
+      desc: "From modern UI/UX to performance optimization, explore the latest web development trends shaping startups and growing businesses.",
     },
     {
       image: "/img/blogging-gone-viral-camera-concept.webp",
-      title: "It Is Beyond Blogging",
-      desc: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium sunt in culpa qui officia deserunt.",
+      title: "How to Choose the Right Software Development Partner",
+      desc: "Learn key factors to consider when selecting a reliable software development company for your business goals and long-term growth.",
     },
   ];
 
   return (
     <section className="p-5 pb-10">
-
-      {/* Section Heading */}
       <div className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl font-bold text-[#064268]">
           Stay Updated With Our Latest Blogs
-
         </h2>
         <p className="mt-3 text-[#555555] max-w-2xl mx-auto">
-          Stay updated with industry trends, best practices, and expert guides for your tech journey.
+          Explore expert insights, development guides, and the latest technology
+          trends from the team at Kodetri Technologies.
         </p>
       </div>
 
-      {/* Blog Grid */}
       <div className="grid md:grid-cols-3 gap-6">
         {blogs.map((blog, index) => (
           <div

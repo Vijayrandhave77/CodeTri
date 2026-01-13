@@ -9,21 +9,21 @@ import CommonBanner from "@/components/about-us/CommonBanner";
 import ServicesSection from "@/components/services/ServicesSection";
 import GetInTouch from "@/components/about-us/GetInTouch";
 
-
 export default function page() {
   return (
     <div>
-      <CommonBanner 
-        title="About Us" 
-        imageUrl="/img/aboutbanner.png" 
+      <CommonBanner
+        title="About Kodetri Technologies"
+        imageUrl="/img/aboutbanner.png"
         lineColor="border-green-500"
         height="h-[400px]"
-        subtitle=" We are dedicated to providing the best service with our professional team."
+        subtitle="Kodetri Technologies is a trusted IT company delivering innovative web development, mobile app, and digital solutions that help businesses grow and succeed."
       />
-        <AboutCompany />
-        <MissionVission />
-         <ServicesSection />
-         <GetInTouch/>
+
+      <AboutCompany />
+      <MissionVission />
+      <ServicesSection />
+      <GetInTouch />
     </div>
   );
 }
