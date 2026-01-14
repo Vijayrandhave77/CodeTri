@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Inter';
+  src: url('/CodeTri/public/assets/fonts/Inter_18pt-Bold.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
 
 * {
   box-sizing: border-box;
@@ -7,9 +14,14 @@
 
 body {
   background-image: linear-gradient(to right, white, #E9F3FA, white);
-  font-family: "Hammersmith One", sans-serif;
-  font-weight: 400;
+    font-family: 'Inter', sans-serif;
+  font-weight: 500;
   font-style: normal;
+}
+
+span a {
+    font-family: 'Inter', sans-serif;
+  font-weight: 600;
 }
 
 :root {
