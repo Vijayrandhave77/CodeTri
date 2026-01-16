@@ -17,6 +17,8 @@ import DynamicContact from "@/components/services/dynamic-website/DynamicContact
 import DevelopmentPricing from "@/components/services/mobileapp/DevelopmentPricing";
 import InvestmentBenefits from "@/components/services/mobileapp/InvestmentBenefits";
 import DevelopmentWorkflow from "@/components/services/mobileapp/DevelopmentWorkflow";
+import IPhoneAppSection from "@/components/services/mobileapp/IPhoneAppSection";
+import AndroidAppSection from "@/components/services/mobileapp/AndroidAppSection";
 
 
 export default function page() {
@@ -31,6 +33,8 @@ export default function page() {
       />
       <DevelopmentPricing />
       <InvestmentBenefits />
+      <IPhoneAppSection />
+      <AndroidAppSection />
         <DevelopmentWorkflow />
     </div>
   );

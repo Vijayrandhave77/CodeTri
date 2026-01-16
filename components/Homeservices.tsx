@@ -1,148 +1,317 @@
+// "use client";
+
+// import { useRef } from "react";
+// import { Swiper, SwiperSlide } from "swiper/react";
+// import { Autoplay, Pagination } from "swiper/modules";
+// import Image from "next/image";
+// import {
+//   FiCode,
+//   FiSmartphone,
+//   FiSettings,
+//   FiCompass,
+//   FiShield,
+// } from "react-icons/fi";
+
+// import "swiper/css";
+// import "swiper/css/pagination";
+
+// const services = [
+//   {
+//     title: "Web Development",
+//     desc: "Custom websites and scalable web applications built with modern frameworks.",
+//     icon: FiCode,
+//   },
+//   {
+//     title: "Mobile App Development",
+//     desc: "Secure and high-performance Android & iOS applications for business growth.",
+//     icon: FiSmartphone,
+//   },
+//   {
+//     title: "Custom Software Development",
+//     desc: "Tailor-made software solutions to optimize operations and efficiency.",
+//     icon: FiSettings,
+//   },
+//   {
+//     title: "IT Consulting Services",
+//     desc: "Technology consulting to drive digital transformation with confidence.",
+//     icon: FiCompass,
+//   },
+//   {
+//     title: "Cyber Security Solutions",
+//     desc: "Advanced security services to protect systems and sensitive data.",
+//     icon: FiShield,
+//   },
+// ];
+
+
+// const Homeservices = () => {
+//   const swiperRef = useRef<any>(null);
+
+//   return (
+//     <section className="py-20 bg-white">
+//       <div className="max-w-7xl mx-auto px-4">
+
+//         {/* HEADER */}
+//         <div className="flex flex-col lg:flex-row justify-between items-center mb-16">
+//           <div>
+//             <span
+//               className="inline-flex items-center gap-2 text-sm font-semibold
+//                          svc-bg-soft px-4 py-2 rounded-full mb-4
+//                          text-[#0b5ed7]"
+//             >
+//               OUR SERVICES
+//             </span>
+
+//             <h2 className="text-4xl font-bold leading-tight svc-text-heading">
+//               Transforming Ideas Into <br /> Scalable Solutions
+//             </h2>
+//           </div>
+
+//           <div className="flex items-center gap-6 mt-8 lg:mt-0">
+//             <p className="svc-text-muted max-w-xs">
+//               Secure, scalable, and future-ready IT solutions.
+//             </p>
+
+//             <div className="flex gap-3">
+//               <button
+//                 onClick={() => swiperRef.current.slidePrev()}
+//                 className="w-12 h-12 rounded-full border svc-border-soft
+//                            flex items-center justify-center
+//                            hover:bg-[#0a2540] hover:text-white transition"
+//               >
+//                 ←
+//               </button>
+
+//               <button
+//                 onClick={() => swiperRef.current.slideNext()}
+//                 className="w-12 h-12 rounded-full svc-btn-primary
+//                            flex items-center justify-center transition"
+//               >
+//                 →
+//               </button>
+//             </div>
+//           </div>
+//         </div>
+
+//         {/* SLIDER */}
+//         <Swiper
+//           onSwiper={(swiper) => (swiperRef.current = swiper)}
+//           modules={[Autoplay, Pagination]}
+//           autoplay={{ delay: 3500, disableOnInteraction: false }}
+//           loop
+//           spaceBetween={30}
+//           slidesPerView={1}
+//           breakpoints={{
+//             640: { slidesPerView: 2 },
+//             1024: { slidesPerView: 4 },
+//           }}
+//           pagination={{ clickable: true }}
+//           className="!pb-16"
+//         >
+//       {services.map((item, index) => {
+//   const Icon = item.icon;
+
+//   return (
+//     <SwiperSlide key={index} className="overflow-visible">
+//       {/* OUTER WRAPPER */}
+//       <div className="relative pt-10 ">
+
+//         {/* CARD */}
+//         <div
+//           className="svc-card svc-bg-soft rounded-2xl
+//                      border svc-border-soft
+//                      shadow-sm hover:shadow-xl
+//                      transition-all duration-300
+//                      p-8 pt-16
+//                      min-h-[320px]
+//                      flex flex-col"
+//         >
+//           {/* ICON */}
+//           <div
+//             className="absolute -top-8 left-1/2
+//                        -translate-x-1/2
+//                        w-16 h-16 rounded-full
+//                        svc-icon-circle
+//                        flex items-center justify-center
+//                        shadow-lg
+//                        z-30"
+//           >
+//             <Icon size={28} className="text-white" strokeWidth={1.8} />
+//           </div>
+
+//           {/* CONTENT */}
+//           <h3 className="text-xl font-semibold svc-text-heading mb-4 text-center">
+//             {item.title}
+//           </h3>
+
+//           <p className="svc-text-muted  leading-relaxed text-center">
+//             {item.desc}
+//           </p>
+
+//           {/* BUTTON */}
+//           <div className="mt-auto flex justify-center">
+//             <button
+//               className="inline-flex items-center gap-2
+//                          svc-btn-primary px-6 py-3
+//                          rounded-xl font-semibold transition"
+//             >
+//               Learn More ↗
+//             </button>
+//           </div>
+//         </div>
+//       </div>
+//     </SwiperSlide>
+//   );
+// })}
+
+
+//         </Swiper>
+//       </div>
+//     </section>
+//   );
+// };
+
+// export default Homeservices;
 "use client";
 
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
+import {
+  FiCode,
+  FiSmartphone,
+  FiSettings,
+  FiCompass,
+  FiShield,
+} from "react-icons/fi";
 
 import "swiper/css";
-import "swiper/css/pagination";
-import Image from "next/image";
 
 const services = [
   {
     title: "Web Development",
-    desc: "Custom websites and high-performance web applications built using modern frameworks, responsive design, and scalable architecture to grow your business online.",
-    icon: "/images/service/web-development.webp",
+    desc: "Custom websites and scalable web applications built with modern frameworks.",
+    icon: FiCode,
   },
   {
     title: "Mobile App Development",
-    desc: "End-to-end Android and iOS app development services delivering secure, scalable, and user-friendly mobile applications tailored to your business goals.",
-    icon: "/images/service/mobile-app.webp",
+    desc: "Secure and high-performance Android & iOS applications for business growth.",
+    icon: FiSmartphone,
   },
   {
     title: "Custom Software Development",
-    desc: "Powerful custom software solutions designed to automate operations, improve efficiency, and support long-term business scalability.",
-    icon: "/images/service/custome-software.webp",
+    desc: "Tailor-made software solutions to optimize operations and efficiency.",
+    icon: FiSettings,
   },
   {
     title: "IT Consulting Services",
-    desc: "Strategic IT consulting to help businesses choose the right technologies, optimize systems, and plan digital transformation with confidence.",
-    icon: "/images/service/it-consulting.webp",
+    desc: "Technology consulting to drive digital transformation with confidence.",
+    icon: FiCompass,
   },
   {
     title: "Cyber Security Solutions",
-    desc: "Advanced cybersecurity services to protect your applications, data, and infrastructure from modern digital threats and vulnerabilities.",
-    icon: "/images/service/cyber-security.webp",
+    desc: "Advanced security services to protect systems and sensitive data.",
+    icon: FiShield,
   },
 ];
 
 const Homeservices = () => {
   const swiperRef = useRef<any>(null);
+
   return (
-    <section className="py-10">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex flex-col lg:flex-row justify-between items-center mb-14">
+   <section className="py-24 mb-10 bg-transparent">
+
+
+      <div className="max-w-7xl mx-auto px-6">
+
+        {/* HEADER */}
+        <div className="flex flex-col lg:flex-row justify-between items-center mb-10">
           <div>
-            <span className="inline-flex items-center gap-2 text-sm font-semibold bg-white px-4 py-2 rounded-full mb-4">
-              ⚙️OUR SERVICES
+            <span className="inline-flex items-center gap-2 text-sm font-semibold
+                             svc-bg-soft px-4 py-2 rounded-full mb-4
+                             text-[#0b5ed7]">
+              OUR SERVICES
             </span>
 
-            <h2 className="text-4xl lg:text-4xl font-bold leading-tight text-[#064268]">
-              Transforming Ideas Into <br /> Scalable Solutions.
+            <h2 className="text-4xl font-bold leading-tight text-dark">
+              Transforming Ideas Into <br /> Scalable Solutions
             </h2>
           </div>
-          <div className="flex items-center gap-6 mt-8 lg:mt-0">
-            <p className="text-gray-600 max-w-xs">
-              Secure and scalable IT solutions for startups and enterprises.
-            </p>
 
-            <div className="flex gap-3">
-              <button
-                onClick={() => swiperRef.current.slidePrev()}
-                className="w-12 h-12 rounded-full border flex items-center justify-center
-                           hover:bg-[#0a2540] hover:text-white transition"
-              >
-                ←
-              </button>
-
-              <button
-                onClick={() => swiperRef.current.slideNext()}
-                className="w-12 h-12 rounded-full bg-[#0b5ed7] text-white
-                           flex items-center justify-center
-                           hover:bg-[#0a2540] transition"
-              >
-                →
-              </button>
-            </div>
+          <div className="flex gap-3 mt-8 lg:mt-0">
+            <button
+              onClick={() => swiperRef.current?.slidePrev()}
+              className="w-12 h-12 rounded-full border border-white/20
+                         bg-white text-black transition"
+            >
+              ←
+            </button>
+            <button
+              onClick={() => swiperRef.current?.slideNext()}
+              className="w-12 h-12 rounded-full svc-btn-primary transition"
+            >
+              →
+            </button>
           </div>
         </div>
+
+        {/* SLIDER */}
         <Swiper
           onSwiper={(swiper) => (swiperRef.current = swiper)}
-          modules={[Autoplay, Pagination]}
-          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          modules={[Autoplay]}
+          autoplay={{ delay: 3500, disableOnInteraction: false }}
+          centeredSlides
           loop
-          spaceBetween={30}
-          slidesPerView={1}
+          spaceBetween={40}
+          slidesPerView={1.2}
           breakpoints={{
-            640: { slidesPerView: 2 },
-            1024: { slidesPerView: 4 },
+            768: { slidesPerView: 2.3 },
+            1024: { slidesPerView: 3 },
           }}
-          pagination={{ clickable: true }}
-          className="!pb-14"
         >
-          {services.map((item, index) => (
-            <SwiperSlide key={index}>
-              <div
-                className="relative group overflow-hidden rounded-2xl
-                           bg-[#eef3fb] p-8 h-full min-h-[420px]
-                           shadow-md hover:shadow-2xl
-                           border border-transparent
-                           hover:border-[#0F4C81]/30
-                           transition-all duration-300"
-              >
-                <span
-                  className="absolute inset-0 bg-[#0b5ed7]
-             rounded-2xl
-             scale-0 group-hover:scale-100
-             transition-transform duration-700 ease-out
-             origin-center z-0"
-                />
+          {services.map((item, index) => {
+            const Icon = item.icon;
 
-                <div className="relative z-10 flex flex-col h-full">
-                  <div
-                    className="w-16 h-16 mb-6 rounded-full bg-[#0b5ed7]
-                               flex items-center justify-center
-                               transition group-hover:bg-[#0a2540]"
-                  >
-                    <Image
-                      src={item.icon}
-                      alt={item.title}
-                      width={32}
-                      height={32}
-                      className="transition group-hover:invert"
-                    />
+            return (
+              <SwiperSlide key={index}>
+                <div className="svc-glass-slide">
+                  <div className="svc-glass-card p-8 text-white min-h-[420px] flex flex-col">
+                    <div className="svc-card-media">
+  <img
+    src="img/aboutus.jpg"
+    alt={item.title}
+    className="svc-card-img"
+  />
+</div>
+
+                    {/* ICON */}
+                    <div className="svc-glass-icon">
+                      <Icon size={32} className="text-white" />
+                    </div>
+
+                    {/* CONTENT */}
+                    <h3 className="text-2xl font-semibold mb-4">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-[rgba(255,255,255,0.7)] mb-8">
+                      {item.desc}
+                    </p>
+
+                    {/* BUTTON */}
+                    <div className="mt-auto">
+                      <button className="svc-glass-btn">
+                        Learn more
+                      </button>
+                    </div>
+
                   </div>
-
-                  <h3 className="text-xl font-bold mb-4 transition group-hover:text-white">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-gray-600 mb-8 transition group-hover:text-white/90 flex-grow">
-                    {item.desc}
-                  </p>
-
-                  <button
-                    className="bg-white text-[#0a2540]
-                               px-6 py-3 rounded-xl font-semibold w-fit
-                               hover:bg-[#f1f5ff]"
-                  >
-                    Learn More ↗
-                  </button>
                 </div>
-              </div>
-            </SwiperSlide>
-          ))}
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
+
       </div>
     </section>
   );

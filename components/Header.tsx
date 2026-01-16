@@ -46,17 +46,17 @@ const Header = () => {
                     Static Website Development
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link
                     href="/dynamic-website"
                     className="block px-6 py-2 hover:bg-sky-50 hover:text-[#064268]"
                   >
                     Dynamic Website Development
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link
-                    href="#"
+                    href="/dynamic-website"
                     className="block px-6 py-2 hover:bg-sky-50 hover:text-[#064268]"
                   >
                     Web Application Development
@@ -70,14 +70,14 @@ const Header = () => {
                     Mobile App Development
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link
                     href="#"
                     className="block px-6 py-2 hover:bg-sky-50 hover:text-[#064268]"
                   >
                     MERN Stack Development
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link
                     href="#"
