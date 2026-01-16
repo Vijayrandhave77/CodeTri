@@ -211,38 +211,68 @@ body {
 
 /* ===== Glass Card ===== */
 .svc-glass-card {
-  background: var(--svc-card-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--svc-border-glass);
-  border-radius: 24px;
   position: relative;
+
+  background: linear-gradient(
+    180deg,
+    rgba(6, 66, 104, 0.85),
+    rgba(6, 66, 104, 0.55)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(13, 110, 253, 0.25);
+  border-radius: 24px;
+
+  box-shadow:
+    0 12px 24px rgba(6, 13, 24, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
   overflow: hidden;
-  transition: all 0.4s ease;
+}
+
+
+.svc-card-media {
+  width: 100%;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.svc-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
 }
 
 /* Bottom glow (brand colors only) */
 .svc-glass-card::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 45%;
+  inset: auto 0 0 0;
+  height: 35%;
+
   background: radial-gradient(
     circle at bottom,
-    rgba(13, 110, 253, 0.45),
-    rgba(6, 66, 104, 0.35),
+    rgba(13, 110, 253, 0.35),
+    rgba(6, 66, 104, 0.25),
     transparent 70%
   );
+
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
 }
+
 
 /* Active slide */
 .swiper-slide-active .svc-glass-card {
-  transform: scale(1.06);
-  opacity: 1;
+  transform: scale(1.04);
+  box-shadow:
+    0 16px 30px rgba(6, 13, 24, 0.45);
 }
 
 .swiper-slide-active .svc-glass-card::after {
