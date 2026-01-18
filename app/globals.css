@@ -30,8 +30,11 @@ span a {
   --dark-color: #222222;
   --light-color: #f5f5f5;
 <<<<<<< HEAD
+<<<<<<< HEAD
   
 =======
+=======
+>>>>>>> dd08ec4a3c89c211c815b27a1aff5b18c71fa73e
   /* 113863 */
  --svc-bg-dark: #060d18;
   --svc-card-bg: rgba(255, 255, 255, 0.06);
@@ -40,7 +43,10 @@ span a {
   --svc-primary-soft: rgba(11, 94, 215, 0.45);
   --svc-text-main: #ffffff;
   --svc-text-muted: rgba(255, 255, 255, 0.65);
+<<<<<<< HEAD
 >>>>>>> 177fb662855b2615189422f9f62e51ec731b4cff
+=======
+>>>>>>> dd08ec4a3c89c211c815b27a1aff5b18c71fa73e
 }
 
 
@@ -176,6 +182,7 @@ span a {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /* counter section  */
 
 
@@ -208,6 +215,8 @@ span a {
   height: 88px;
   margin: 0 auto;
 =======
+=======
+>>>>>>> dd08ec4a3c89c211c815b27a1aff5b18c71fa73e
 /* ===== Services Utility Classes ===== */
 /* .svc-bg-soft {
   background-color: var(--svc-soft-bg);
@@ -261,38 +270,68 @@ span a {
 
 /* ===== Glass Card ===== */
 .svc-glass-card {
-  background: var(--svc-card-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--svc-border-glass);
-  border-radius: 24px;
   position: relative;
+
+  background: linear-gradient(
+    180deg,
+    rgba(6, 66, 104, 0.85),
+    rgba(6, 66, 104, 0.55)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(13, 110, 253, 0.25);
+  border-radius: 24px;
+
+  box-shadow:
+    0 12px 24px rgba(6, 13, 24, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
   overflow: hidden;
-  transition: all 0.4s ease;
+}
+
+
+.svc-card-media {
+  width: 100%;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.svc-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
 }
 
 /* Bottom glow (brand colors only) */
 .svc-glass-card::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 45%;
+  inset: auto 0 0 0;
+  height: 35%;
+
   background: radial-gradient(
     circle at bottom,
-    rgba(13, 110, 253, 0.45),
-    rgba(6, 66, 104, 0.35),
+    rgba(13, 110, 253, 0.35),
+    rgba(6, 66, 104, 0.25),
     transparent 70%
   );
+
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
 }
+
 
 /* Active slide */
 .swiper-slide-active .svc-glass-card {
-  transform: scale(1.06);
-  opacity: 1;
+  transform: scale(1.04);
+  box-shadow:
+    0 16px 30px rgba(6, 13, 24, 0.45);
 }
 
 .swiper-slide-active .svc-glass-card::after {
@@ -382,11 +421,15 @@ span a {
   border: 1px solid var(--svc-border-glass);
   backdrop-filter: blur(10px);
 
+<<<<<<< HEAD
 >>>>>>> 177fb662855b2615189422f9f62e51ec731b4cff
+=======
+>>>>>>> dd08ec4a3c89c211c815b27a1aff5b18c71fa73e
   display: flex;
   align-items: center;
   justify-content: center;
 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 /* ICON BACKGROUND SHAPE (SAME STYLE AS SCREENSHOT) */
@@ -416,4 +459,9 @@ border-radius: 10px 20px 30px 40px;
   opacity: 0.75;
   transform: scale(0.96);
 >>>>>>> 177fb662855b2615189422f9f62e51ec731b4cff
+=======
+.swiper-slide:not(.swiper-slide-active) .svc-glass-card {
+  opacity: 0.75;
+  transform: scale(0.96);
+>>>>>>> dd08ec4a3c89c211c815b27a1aff5b18c71fa73e
 }

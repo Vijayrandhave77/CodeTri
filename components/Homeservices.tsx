@@ -219,12 +219,13 @@ const Homeservices = () => {
   const swiperRef = useRef<any>(null);
 
   return (
-    <section className="svc-section-bg py-24 mb-10">
+   <section className="py-24 mb-10 bg-transparent">
+
 
       <div className="max-w-7xl mx-auto px-6">
 
         {/* HEADER */}
-        <div className="flex flex-col lg:flex-row justify-between items-center mb-20">
+        <div className="flex flex-col lg:flex-row justify-between items-center mb-10">
           <div>
             <span className="inline-flex items-center gap-2 text-sm font-semibold
                              svc-bg-soft px-4 py-2 rounded-full mb-4
@@ -232,7 +233,7 @@ const Homeservices = () => {
               OUR SERVICES
             </span>
 
-            <h2 className="text-4xl font-bold leading-tight text-white">
+            <h2 className="text-4xl font-bold leading-tight text-dark">
               Transforming Ideas Into <br /> Scalable Solutions
             </h2>
           </div>
@@ -241,7 +242,7 @@ const Homeservices = () => {
             <button
               onClick={() => swiperRef.current?.slidePrev()}
               className="w-12 h-12 rounded-full border border-white/20
-                         text-white hover:bg-white hover:text-black transition"
+                         bg-white text-black transition"
             >
               ←
             </button>
@@ -275,7 +276,14 @@ const Homeservices = () => {
               <SwiperSlide key={index}>
                 <div className="svc-glass-slide">
                   <div className="svc-glass-card p-8 text-white min-h-[420px] flex flex-col">
-                    
+                    <div className="svc-card-media">
+  <img
+    src="img/aboutus.jpg"
+    alt={item.title}
+    className="svc-card-img"
+  />
+</div>
+
                     {/* ICON */}
                     <div className="svc-glass-icon">
                       <Icon size={32} className="text-white" />
