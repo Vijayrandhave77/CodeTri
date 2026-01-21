@@ -6,9 +6,11 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-20 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div>
-            <h3 className="text-2xl text-white font-semibold mb-4 tracking-wide">
-              Kodetri Technologies
-            </h3>
+               <img
+              src="/img/sublogo.webp"
+              alt="Kodetri Technologies"
+              className="h-12 mb-4 object-contain"
+            />
             <p className="text-white leading-relaxed">
               Innovation in Every Line of Code
             </p>

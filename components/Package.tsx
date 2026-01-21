@@ -53,6 +53,20 @@ const Package = () => {
   return (
     <section className="package-wrapper py-20">
       <div className="max-w-7xl mx-auto px-4">
+
+        {/* ===== SECTION HEADING (Portfolio Style) ===== */}
+        <div className="package-heading text-center mb-16">
+      <h2 className="package-title-heading">Our Pricing Packages</h2>
+          <p className="package-desc-heading">
+            Choose a flexible pricing plan tailored to your business needs.
+            Our packages are designed to deliver value, scalability, and
+            professional digital solutions.
+          </p>
+          <span className="package-heading-line"></span>
+          
+        </div>
+
+        {/* ===== PACKAGE CARDS ===== */}
         <div className="package-grid">
           {packages.map((item, index) => (
             <div

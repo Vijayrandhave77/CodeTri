@@ -5,9 +5,42 @@
 
 /* package design */
 
+
+
 .package-wrapper {
   --primary-color: #033a69;
   background: #f9fbfd;
+}
+
+
+/* ================= HEADING ================= */
+
+.package-heading {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 70px;
+}
+
+.package-title-heading {
+  font-size: 42px;
+  font-weight: 700;
+  color: #064268;
+  margin-bottom: 18px;
+}
+
+.package-desc-heading {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #5b6b7a;
+  margin-bottom: 28px;
+}
+
+.package-heading-line {
+  display: inline-block;
+  width: 70px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #064268, #9fd7e5);
 }
 
 /* Grid */
@@ -518,4 +551,120 @@
     width: 100%;
     height: 380px;
   }
+}
+
+
+/* faq css */
+
+/* Section */
+.faq-section {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Background Image (STABLE) */
+.faq-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2000");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* IMPORTANT: no fixed, no transform */
+}
+
+/* Dark overlay */
+.faq-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(5, 20, 50, 0.85),
+    rgba(10, 50, 100, 0.8)
+  );
+}
+
+/* FAQ Card */
+.faq-card {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 108, 189, 0.88),
+    rgba(31, 182, 201, 0.88)
+  );
+  backdrop-filter: blur(12px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* (Optional) Smooth text appearance */
+.faq-card p {
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* technology css */
+
+
+
+.tech-container {
+  background: radial-gradient(circle at center, var(--primary-color) 0%, #010810 100%);
+  min-height: 100vh;
+  width: 100%;
+}
+
+.tech-box-layout {
+  background: rgba(10, 15, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Hover effects for desktop/mobile interaction */
+.tech-box-layout:active, .tech-box-layout:hover {
+  border-color: var(--secondary-color);
+  background: rgba(15, 25, 45, 1);
+  box-shadow: 0 0 20px rgba(176, 224, 233, 0.15);
+}
+
+.plus-square {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hide SVG on mobile */
+@media (max-width: 1024px) {
+  .flowing-path {
+    display: none;
+  }
+}
+
+.flowing-path {
+  fill: none;
+  stroke: var(--secondary-color);
+  stroke-width: 1.5;
+  stroke-opacity: 0.25;
+  stroke-dasharray: 6, 6;
+  animation: march 4s linear infinite;
+}
+
+@keyframes march {
+  to { stroke-dashoffset: -24; }
 }

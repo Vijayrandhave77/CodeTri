@@ -1,114 +1,95 @@
-import React from "react";
+import React from 'react';
 
-const tools = [
-  {
-    name: "Photoshop",
-    icon: "Ps",
-    color: "bg-[#001d34]",
-    textColor: "text-[#31a8ff]",
-  },
-  {
-    name: "Figma",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg",
-    isImage: true,
-  },
-  {
-    name: "Illustrator",
-    icon: "Ai",
-    color: "bg-[#330000]",
-    textColor: "text-[#ff9a00]",
-  },
-  {
-    name: "Sketch",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/5/59/Sketch_Logo.svg",
-    isImage: true,
-  },
-  {
-    name: "Blender",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Blender_logo_no_text.svg",
-    isImage: true,
-  },
-  {
-    name: "HTML5",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg",
-    isImage: true,
-  },
-  {
-    name: "CSS3",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg",
-    isImage: true,
-  },
-  {
-    name: "Notion",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png",
-    isImage: true,
-  },
-  {
-    name: "React",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
-    isImage: true,
-  },
-];
+const Technology2 = () => {
+  const frontend = [
+    { name: 'React.js', img: 'https://cdn.worldvectorlogo.com/logos/react-2.svg' },
+    { name: 'Tailwind CSS', img: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg' },
+    { name: 'Next.js', img: 'https://cdn.worldvectorlogo.com/logos/next-js.svg' },
+    { name: 'TypeScript', img: 'https://cdn.worldvectorlogo.com/logos/typescript.svg' },
+  ];
 
-export default function Technology2() {
+  const backend = [
+    { name: 'Node.js', img: 'https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg' },
+    { name: 'PostgreSQL', img: 'https://cdn.worldvectorlogo.com/logos/postgresql.svg' },
+    { name: 'Redis', img: 'https://cdn.worldvectorlogo.com/logos/redis-direct-1.svg' },
+    { name: 'Docker', img: 'https://cdn.worldvectorlogo.com/logos/docker-4.svg' },
+  ];
+
   return (
-    <section className="relative z-10 py-14">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
-        {/* LEFT HEADING */}
-        <div className="lg:col-span-4 lg:sticky lg:top-24">
-          <h2 className="text-5xl leading-tight font-bold text-[#0a2540]">
-            My <br />
-            Favorite <br />
-            Stack
-          </h2>
-          <p className="mt-4 text-gray-500 text-sm max-w-xs">
-            Tools & technologies I use to design and build modern digital
-            products.
-          </p>
-        </div>
-
-        {/* RIGHT GRID */}
-        <div className="lg:col-span-8 max-h-[520px] overflow-y-auto pr-3 tech-right-scroll">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 py-4">
-            {tools.map((tool, index) => (
-              <div
-                key={index}
-                className="group bg-white rounded-2xl p-6
-                  flex flex-col items-center justify-center
-                  border border-gray-100
-                  transition-all duration-300
-                  hover:-translate-y-1
-                  hover:shadow-lg"
-              >
-                {/* ICON */}
-                <div className="w-14 h-14 mb-4 flex items-center justify-center transition-transform group-hover:scale-105">
-                  {tool.isImage ? (
-                    <img
-                      src={tool.icon}
-                      alt={tool.name}
-                      className="w-full h-full object-contain"
-                    />
-                  ) : (
-                    <div
-                      className={`${tool.color} ${tool.textColor}
-                      w-full h-full rounded-xl
-                      flex items-center justify-center
-                      text-xl font-bold`}
-                    >
-                      {tool.icon}
-                    </div>
-                  )}
-                </div>
-
-                {/* NAME */}
-                <span className="text-sm font-semibold text-[#0a2540]">
-                  {tool.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+    <div className="tech-container flex flex-col items-center py-10 lg:py-20 font-sans px-6">
+      
+      {/* Brand Header */}
+      <div className="text-center mb-12 lg:mb-24">
+        <h1 className="text-white text-2xl lg:text-3xl font-bold tracking-[0.25em] uppercase">
+          Kodetri <span className="font-extralight text-[var(--secondary-color)]">Technology Hub</span>
+        </h1>
       </div>
-    </section>
+
+      <div className="relative flex flex-col lg:flex-row items-center justify-between w-full max-w-7xl gap-12 lg:gap-0">
+        
+        {/* Left Column (Frontend) */}
+        <div className="flex flex-col gap-6 lg:gap-10 z-20 w-full lg:w-auto items-center lg:items-start order-2 lg:order-1">
+          <h2 className="lg:hidden text-[var(--secondary-color)] font-bold tracking-widest uppercase text-sm mb-2">Frontend Stack</h2>
+          {frontend.map((tech, index) => (
+            <div key={index} className="tech-box-layout flex items-center p-4 w-full max-w-[340px] lg:w-80 group cursor-pointer">
+              <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center p-2.5">
+                <img src={tech.img} alt={tech.name} className="w-full h-full object-contain" />
+              </div>
+              <span className="flex-1 px-5 text-sm font-bold text-gray-200 tracking-wider uppercase">
+                {tech.name}
+              </span>
+              <div className="plus-square">
+                <span className="text-[var(--secondary-color)] text-xl font-bold">+</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Central Hub - Becomes a divider on mobile */}
+        <div className="relative flex items-center justify-center z-20 order-1 lg:order-2">
+          <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-white flex items-center justify-center p-4 lg:p-6 border-4 border-[var(--secondary-color)] shadow-[0_0_50px_rgba(176,224,233,0.4)]">
+            <img 
+              src="img/sublogo.webp" 
+              alt="Kodetri" 
+              className="w-full h-full object-contain" 
+            />
+          </div>
+
+          {/* SVG Connection Lines - Hidden on Mobile via CSS */}
+          <svg className="absolute w-[1200px] h-[600px] pointer-events-none -z-10 hidden lg:block" viewBox="0 0 1200 600">
+            <path d="M 600 300 C 500 300, 450 60, 340 60" className="flowing-path" />
+            <path d="M 600 300 C 500 300, 450 210, 340 210" className="flowing-path" />
+            <path d="M 600 300 C 500 300, 450 380, 340 380" className="flowing-path" />
+            <path d="M 600 300 C 500 300, 450 530, 340 530" className="flowing-path" />
+            
+            <path d="M 600 300 C 700 300, 750 60, 860 60" className="flowing-path" />
+            <path d="M 600 300 C 700 300, 750 210, 860 210" className="flowing-path" />
+            <path d="M 600 300 C 700 300, 750 380, 860 380" className="flowing-path" />
+            <path d="M 600 300 C 700 300, 750 530, 860 530" className="flowing-path" />
+          </svg>
+        </div>
+
+        {/* Right Column (Backend) */}
+        <div className="flex flex-col gap-6 lg:gap-10 z-20 w-full lg:w-auto items-center lg:items-end order-3">
+          <h2 className="lg:hidden text-[var(--secondary-color)] font-bold tracking-widest uppercase text-sm mb-2">Backend Stack</h2>
+          {backend.map((tech, index) => (
+            <div key={index} className="tech-box-layout flex items-center p-4 w-full max-w-[340px] lg:w-80 flex-row lg:flex-row-reverse group cursor-pointer">
+              <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center p-2.5">
+                <img src={tech.img} alt={tech.name} className="w-full h-full object-contain" />
+              </div>
+              <span className="flex-1 px-5 text-sm font-bold text-gray-200 text-left lg:text-right tracking-wider uppercase">
+                {tech.name}
+              </span>
+              <div className="plus-square">
+                <span className="text-[var(--secondary-color)] text-xl font-bold">+</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
   );
-}
+};
+
+export default Technology2;
