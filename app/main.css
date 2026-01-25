@@ -618,13 +618,13 @@
 
 
 .tech-container {
-  background: radial-gradient(circle at center, var(--primary-color) 0%, #010810 100%);
+  background: radial-gradient(circle at center, var(--primary-color) 0%, #41b9ca 100%);
   min-height: 100vh;
   width: 100%;
 }
 
 .tech-box-layout {
-  background: rgba(10, 15, 30, 0.9);
+  background: var(--primary-color);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   transition: all 0.3s ease-in-out;
@@ -634,9 +634,15 @@
 /* Hover effects for desktop/mobile interaction */
 .tech-box-layout:active, .tech-box-layout:hover {
   border-color: var(--secondary-color);
-  background: rgba(15, 25, 45, 1);
+  background: var(--secondary-color);
   box-shadow: 0 0 20px rgba(176, 224, 233, 0.15);
+  
 }
+
+.tech-box-layout:active, .tech-box-layout:hover span{
+  color: #000;
+}
+
 
 .plus-square {
   background: rgba(255, 255, 255, 0.07);
@@ -667,4 +673,149 @@
 
 @keyframes march {
   to { stroke-dashoffset: -24; }
+}
+
+
+
+/* service css */
+
+.service-card {
+  position: relative;
+  height: 390px;
+  border-radius: 20px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+}
+
+/* IMAGE LAYER */
+.card-image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.15);
+  transition: all 0.7s ease;
+}
+
+.service-card:hover .card-image {
+  opacity: 1;
+  transform: scale(1.3); /* ZOOM EFFECT */
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* LIGHT BRAND OVERLAY (image clear rahe) */
+.card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(3, 58, 105, 0.25),
+    rgba(176, 224, 233, 0.25)
+  );
+}
+
+/* CONTENT */
+.card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ICON */
+.card-icon {
+  font-size: 36px;
+  color: var(--secondary-color);
+  margin-bottom: 14px;
+  transition: all 0.4s ease;
+}
+
+.service-card:hover .card-icon {
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* TITLE */
+.card-content h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-color);
+  transition: color 0.4s ease;
+}
+
+/* DESC */
+.card-content p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #4b6b88;
+  transition: color 0.4s ease;
+}
+
+/* BULLETS */
+.service-points {
+  margin-top: auto;
+  list-style: none;
+  padding: 0;
+}
+
+.service-points li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #4b6b88;
+  transition: all 0.4s ease;
+}
+
+.service-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--secondary-color);
+}
+
+/* HOVER TEXT */
+.service-card:hover h3,
+.service-card:hover p,
+.service-card:hover .service-points li {
+  color: #ffffff;
+}
+
+.service-card:hover .service-points li::before {
+  background: #ffffff;
+}
+/* Swiper bullets */
+.service-swiper .swiper-pagination {
+  margin-top: 40px;
+  position: relative;
+}
+
+.service-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: var(--secondary-color);
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.service-swiper .swiper-pagination-bullet-active {
+  width: 26px;
+  border-radius: 20px;
+  background: var(--primary-color);
 }

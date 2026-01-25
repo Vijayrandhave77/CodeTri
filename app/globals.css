@@ -14,7 +14,7 @@
 
 body {
   background-image: linear-gradient(to right, white, #E9F3FA, white);
-   font-family: "Montserrat Alternates", sans-serif;
+   font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
   font-weight: 500;
   font-style: normal;
 }

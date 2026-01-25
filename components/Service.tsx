@@ -1,103 +1,114 @@
-import React from "react";
+"use client";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 
-export default function ServicesUI() {
-  const services = [
-    {
-      title: "UI/UX Design",
-      description:
-        "We're wildly passionate about our purpose, and it has us transforming everything.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" className="w-7 h-7">
-          <path
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M3 7a4 4 0 014-4h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7z"
-          ></path>
-        </svg>
-      ),
-    },
-    {
-      title: "Business Planning",
-      description:
-        "Our customers get solutions and business opportunities instead of just projects.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" className="w-20 h-20">
-          <path
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M12 8v8m4-4H8"
-          ></path>
-        </svg>
-      ),
-    },
-    {
-      title: "Project Management",
-      description:
-        "Our global community of about 5,000 people can be found working from corporate.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" className="w-20 h-20
-        
-        ">
-          <path
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M9 12h6M9 16h6M9 8h6"
-          ></path>
-        </svg>
-      ),
-    },
-    {
-      title: "Cyber Security",
-      description:
-        "We know our people are our greatest asset, and we are putting our money.",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" className="w-7 h-7">
-          <path
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M12 2l7 4v6c0 5-3.5 9-7 9s-7-4-7-9V6l7-4z"
-          ></path>
-        </svg>
-      ),
-    },
-  ];
+import { FaCode, FaMobileAlt, FaPaintBrush, FaBullhorn } from "react-icons/fa";
 
+const services = [
+  {
+    title: "Web Development",
+    desc: "Modern & scalable web solutions",
+    image: "https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg",
+    icon: <FaCode />,
+    points: ["Responsive UI", "SEO Friendly", "Fast Performance"],
+  },
+  {
+    title: "Mobile App Development",
+    desc: "Android & iOS applications",
+    image: "https://images.pexels.com/photos/6078127/pexels-photo-6078127.jpeg",
+    icon: <FaMobileAlt />,
+    points: ["Flutter & React Native", "Secure APIs", "App Store Support"],
+  },
+  {
+    title: "UI / UX Design",
+    desc: "User-centered design approach",
+    image: "https://images.pexels.com/photos/3183161/pexels-photo-3183161.jpeg",
+    icon: <FaPaintBrush />,
+    points: ["Figma Design", "Wireframing", "Prototyping"],
+  },
+  {
+    title: "Digital Marketing",
+    desc: "Grow your business online",
+    image: "https://images.pexels.com/photos/4348427/pexels-photo-4348427.jpeg",
+    icon: <FaBullhorn />,
+    points: ["SEO Optimization", "Social Media", "Lead Generation"],
+  },
+    {
+    title: "Web Development",
+    desc: "Modern & scalable web solutions",
+    image: "https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg",
+    icon: <FaCode />,
+    points: ["Responsive UI", "SEO Friendly", "Fast Performance"],
+  },
+  {
+    title: "Mobile App Development",
+    desc: "Android & iOS applications",
+    image: "https://images.pexels.com/photos/6078127/pexels-photo-6078127.jpeg",
+    icon: <FaMobileAlt />,
+    points: ["Flutter & React Native", "Secure APIs", "App Store Support"],
+  },
+];
+
+export default function ServiceUI() {
   return (
-    <section className="py-16 px-4">
+    <section className="py-20">
+      <div className="max-w-7xl mx-auto px-6">
+          <div className="package-heading text-center mb-16">
+      <h2 className="package-title-heading">Our Services</h2>
+          <p className="package-desc-heading">
+                         Transforming Ideas Into  Scalable Solutions
 
- 
+          </p>
+          <span className="package-heading-line"></span>
+          
+        </div>
 
-      {/* Services Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 pt-10 gap-6">
-        {services.map((s, idx) => (
-          <div
-            key={idx}
-            className="relative bg-white rounded-2xl pt-7 pb-6 px-6 shadow-lg hover:shadow-xl transition-all duration-300 border-t-[36px] border-t-transparent rounded-tl-[36px]"
-          >
-            {/* Icon Box */}
-           <div className="absolute left-1/2 -top-20 -translate-x-1/2 w-20 h-20 bg-gradient-to-br from-[#0A2A6B] to-[#19C6E6] rounded-xl  rotate-45 flex items-center justify-center">
-  <div className="-rotate-45">{s.icon}</div>
-</div>
+        <Swiper
+          modules={[Pagination, Autoplay]}
+          spaceBetween={24}
+          slidesPerView={3}
+          loop={true}
+          autoplay={{
+            delay: 2000,              // ⏱ 3 sec
+            disableOnInteraction: false, // hover/click ke baad bhi chalta rahe
+            pauseOnMouseEnter: true,  // 🖱 hover par pause (recommended)
+          }}
+          pagination={{ clickable: true }}
+          breakpoints={{
+            0: { slidesPerView: 1 },
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 4 },
+          }}
+          className="service-swiper"
+        >
+          {services.map((item, index) => (
+            <SwiperSlide key={index}>
+              <div className="service-card">
+                {/* IMAGE */}
+                <div className="card-image">
+                  <img src={item.image} alt={item.title} />
+                </div>
 
+                {/* CONTENT */}
+                <div className="card-content">
+                  <div className="card-icon">{item.icon}</div>
 
-            {/* Title */}
-            <h3 className="text-lg font-bold text-gray-800 pb-3 text-center relative">
-              {s.title}
-              <span className="absolute left-1/2 -bottom-[2px] -translate-x-1/2 w-20 h-[3px] bg-gradient-to-br from-[#0A2A6B] to-[#19C6E6] rounded-md"></span>
-            </h3>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
 
-            <p className="text-sm text-gray-500 leading-relaxed mt-3 text-center">
-              {s.description}
-            </p>
-          </div>
-        ))}
+                  <ul className="service-points">
+                    {item.points.map((point, i) => (
+                      <li key={i}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
-
-     
     </section>
   );
 }
