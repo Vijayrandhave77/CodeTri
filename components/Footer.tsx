@@ -1,4 +1,6 @@
 import { FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FiMapPin, FiMail, FiPhone } from "react-icons/fi";
+
 
 const Footer = () => {
   return (
@@ -6,24 +8,19 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-20 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div>
-               <img
-              src="/img/sublogo.webp"
-              alt="Kodetri Technologies"
-              className="h-12 mb-4 object-contain"
-            />
-            <p className="text-white leading-relaxed">
-              Innovation in Every Line of Code
-            </p>
+               
+            <p className="text-white  leading-relaxed">
+Kodetri Technologies is a professional Indian IT services company founded in 2025, providing innovative and reliable digital solutions for startups, SMEs, and enterprises.             </p>
             <div className="flex items-center mt-3 space-x-5">
               <a
                 href="https://www.linkedin.com/public-profile"
-                className="text-gray-600 hover:text-[#064268] rounded-full bg-white p-2 transition duration-200"
+                className="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-400 hover:bg-[#31b8c6] hover:text-slate-900 transition-all duration-300"
               >
                 <FaLinkedin className="w-5 h-5" />
               </a>
               <a
                 href="https://www.instagram.com/kodetritechnologies"
-                className="text-gray-600 hover:text-[#064268] transition duration-200 rounded-full p-2 bg-white"
+                className="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-400 hover:bg-[#31b8c6] hover:text-slate-900 transition-all duration-300"
               >
                 <FaInstagram className="w-5 h-5" />
               </a>
@@ -122,17 +119,37 @@ const Footer = () => {
               Contact Us
             </h3>
 
-            <div className="mt-5 space-y-2 text-sm text-white">
-              <p>
-                <strong>Address:</strong> Indore, Madhya Pradesh (Remote Office)
-              </p>
-              <p>
-                <strong>Email:</strong> kodetritechnologies@gmail.com
-              </p>
-              <p>
-                <strong>Phone:</strong> +91 8817854361
-              </p>
-            </div>
+          <div className="mt-5 space-y-3 text-sm text-white">
+  {/* Address */}
+  <p className="flex items-center gap-3">
+    <FiMapPin className="text-lg text-[#b0e0e9]" />
+    <span>
+     Indore, Madhya Pradesh (Remote Office)
+    </span>
+  </p>
+
+  {/* Email */}
+  <a
+    href="mailto:kodetritechnologies@gmail.com"
+    className="flex items-center gap-3 hover:text-blue-300 transition"
+  >
+    <FiMail className="text-lg text-[#b0e0e9]" />
+    <span>
+      kodetritechnologies@gmail.com
+    </span>
+  </a>
+
+  {/* Phone */}
+  <a
+    href="tel:+918817854361"
+    className="flex items-center gap-3 hover:text-blue-300 transition"
+  >
+<FiPhone className="text-lg text-[#b0e0e9]" />
+    <span>
+       +91 8817854361
+    </span>
+  </a>
+</div>
           </div>
         </div>
         <div className="border-t border-gray-200 mt-12 pt-8">

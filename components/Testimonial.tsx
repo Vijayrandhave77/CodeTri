@@ -50,7 +50,7 @@ export default function Testimonial() {
   );
 
   return (
-    <section className="py-10">
+    <section className="py-20">
       <div className="max-w-7xl mx-auto px-4 lg:px-6">
         <div className="text-center mb-10">
           <h2 className="text-4xl font-bold text-[#0A1A4F]">

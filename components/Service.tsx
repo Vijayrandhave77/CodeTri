@@ -1,10 +1,16 @@
 "use client";
+
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 
-import { FaCode, FaMobileAlt, FaPaintBrush, FaBullhorn } from "react-icons/fa";
+import {
+  FaCode,
+  FaMobileAlt,
+  FaPaintBrush,
+  FaBullhorn,
+} from "react-icons/fa";
 
 const services = [
   {
@@ -35,7 +41,7 @@ const services = [
     icon: <FaBullhorn />,
     points: ["SEO Optimization", "Social Media", "Lead Generation"],
   },
-    {
+  {
     title: "Web Development",
     desc: "Modern & scalable web solutions",
     image: "https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg",
@@ -53,27 +59,26 @@ const services = [
 
 export default function ServiceUI() {
   return (
-    <section className="py-20">
+    <section className="py-20 service-section">
       <div className="max-w-7xl mx-auto px-6">
-          <div className="package-heading text-center mb-16">
-      <h2 className="package-title-heading">Our Services</h2>
+        {/* HEADING */}
+        <div className="package-heading text-center mb-16">
+          <h2 className="package-title-heading">Our Services</h2>
           <p className="package-desc-heading">
-                         Transforming Ideas Into  Scalable Solutions
-
+            Transforming Ideas Into Scalable Solutions
           </p>
           <span className="package-heading-line"></span>
-          
         </div>
 
+        {/* SWIPER */}
         <Swiper
           modules={[Pagination, Autoplay]}
           spaceBetween={24}
-          slidesPerView={3}
           loop={true}
           autoplay={{
-            delay: 2000,              // ⏱ 3 sec
-            disableOnInteraction: false, // hover/click ke baad bhi chalta rahe
-            pauseOnMouseEnter: true,  // 🖱 hover par pause (recommended)
+            delay: 2500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
           }}
           pagination={{ clickable: true }}
           breakpoints={{
@@ -103,6 +108,9 @@ export default function ServiceUI() {
                       <li key={i}>{point}</li>
                     ))}
                   </ul>
+
+                  {/* CTA */}
+                  <span className="service-cta">Learn More →</span>
                 </div>
               </div>
             </SwiperSlide>

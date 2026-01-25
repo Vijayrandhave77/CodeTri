@@ -17,9 +17,10 @@ export default function Home() {
     <div>
       <HeroSection />
        <ServicesUI/>
+             <About />
+
       <Package />
      
-      <About />
           <Technology2/>
 
       <Portfolio />
