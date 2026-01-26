@@ -30,24 +30,21 @@ const blogs = [
 
 const Blogcard = () => {
   return (
-    <section className="py-16 bg-[#f2f7ff]">
+    <section className="blog-section py-16">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {blogs.map((blog, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-3xl border border-[#e1edff] overflow-hidden hover:shadow-lg transition"
-            >
+            <div key={index} className="blog-card overflow-hidden">
               {/* Image */}
               <div className="relative p-5">
                 <img
                   src={blog.image}
                   alt={blog.title}
-                  className="w-full h-56 object-cover rounded-2xl transition-transform duration-500 hover:scale-105"
+                  className="blog-image w-full h-56 object-cover transition-transform duration-500 hover:scale-105"
                 />
 
                 {/* Badge */}
-                <span className="absolute top-8 left-8 bg-[#0B5ED7] text-white text-sm font-medium px-5 py-2 rounded-lg">
+                <span className="blog-badge absolute top-8 left-8 text-sm font-medium px-5 py-2 rounded-lg">
                   {blog.tag}
                 </span>
               </div>
@@ -55,27 +52,25 @@ const Blogcard = () => {
               {/* Content */}
               <div className="px-8 pb-8">
                 {/* Meta */}
-                <div className="flex items-center gap-6 text-sm text-gray-500 mb-4">
+                <div className="flex items-center gap-6 text-sm blog-meta mb-4">
                   <span className="flex items-center gap-2">
-                    <Calendar size={16} className="text-[#0B5ED7]" />
+                    <Calendar size={16} className="blog-meta-icon" />
                     {blog.date}
                   </span>
+
                   <span className="flex items-center gap-2">
-                    <User size={16} className="text-[#2EC4E6]" />
+                    <User size={16} className="blog-meta-icon" />
                     {blog.author}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-semibold text-gray-900 leading-snug">
+                <h3 className="blog-title text-xl font-semibold leading-snug">
                   {blog.title}
                 </h3>
 
                 {/* Link */}
-                <a
-                  href="blog/dfdsf"
-                  className="mt-6 inline-flex items-center gap-2 text-gray-700 font-medium hover:text-[#0B5ED7] transition"
-                >
+                <a href="blog/dfdsf" className="blog-link mt-6">
                   More Details <ArrowRight size={18} />
                 </a>
               </div>

@@ -15,7 +15,7 @@ const Cta = () => {
 
           {/* Image Section */}
           <div className="relative z-10">
-            <div className="relative w-full h-[320px] rounded-[36px] overflow-hidden clip-kodetri">
+            <div className="relative w-full h-[320px] rounded-[36px] overflow-hidden ">
               <img
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80"
                 alt="Indian IT professionals"
@@ -57,7 +57,7 @@ const Cta = () => {
 
             <Link
               href="/contact"
-              className="mt-7 inline-flex items-center gap-3 bg-[#0B5ED7] text-white px-7 py-3 rounded-xl font-medium hover:bg-[#094bb3] transition shadow-lg"
+              className="mt-7 inline-flex items-center gap-3 bg-[#033a69] text-white px-7 py-3 rounded-xl font-medium hover:bg-[#b0e0e9] transition shadow-lg"
             >
               Contact Us
               <ArrowRight size={18} />

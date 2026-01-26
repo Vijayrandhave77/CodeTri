@@ -6,8 +6,8 @@ export default function page() {
     <div>
       <CommonBanner
         title="Contact Us"
-        imageUrl="/img/aboutbanner.png"
-        lineColor="border-green-500"
+        imageUrl="/img/banner.jpeg"
+        lineColor="border-[#033a69]"
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
       />

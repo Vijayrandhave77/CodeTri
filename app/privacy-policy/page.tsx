@@ -6,7 +6,7 @@ const PrivacyPolicy = () => {
     <>
      <CommonBanner 
         title="Privacy Policy" 
-        imageUrl="/img/aboutbanner.png" 
+        imageUrl="/img/banner.jpeg" 
         lineColor="border-green-500"
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
         </h1>
 
         <p className="text-gray-600 mb-8">
-          At <span className="font-semibold text-gray-900">Kodetri Technology</span>, 
+          At <span className="font-bold text-gray-900">Kodetri Technology</span>, 
           we value your privacy and are committed to protecting your personal information. 
           This Privacy Policy explains how we collect, use, and safeguard your data when you 
           interact with our website and services.
@@ -26,7 +26,7 @@ const PrivacyPolicy = () => {
 
         <div className="space-y-6">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Information We Collect
             </h2>
             <p className="text-gray-600">
@@ -37,7 +37,7 @@ const PrivacyPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               How We Use Your Information
             </h2>
             <p className="text-gray-600">
@@ -48,7 +48,7 @@ const PrivacyPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Data Security
             </h2>
             <p className="text-gray-600">
@@ -58,7 +58,7 @@ const PrivacyPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Cookies and Tracking
             </h2>
             <p className="text-gray-600">
@@ -69,7 +69,7 @@ const PrivacyPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Third-Party Services
             </h2>
             <p className="text-gray-600">
@@ -79,7 +79,7 @@ const PrivacyPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Your Privacy Rights
             </h2>
             <p className="text-gray-600">
@@ -89,7 +89,7 @@ const PrivacyPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Policy Updates
             </h2>
             <p className="text-gray-600">
@@ -99,7 +99,7 @@ const PrivacyPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Contact Information
             </h2>
             <p className="text-gray-600">

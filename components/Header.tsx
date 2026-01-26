@@ -80,7 +80,7 @@ const Header = () => {
                 </li> */}
                 <li>
                   <Link
-                    href="#"
+                    href="/word-press"
                     className="block px-6 py-2 hover:bg-sky-50 hover:text-[#064268]"
                   >
                     WordPress Development

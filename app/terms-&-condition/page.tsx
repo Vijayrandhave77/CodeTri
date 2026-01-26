@@ -6,19 +6,17 @@ const TermsAndConditions = () => {
     <>
       <CommonBanner 
         title="Terms & Condition "
-        imageUrl="/img/aboutbanner.png" 
+        imageUrl="/img/banner.jpeg" 
         lineColor="border-green-500"
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
       />
     <section className="bg-gray-50 py-16 px-4">
       <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm p-8 md:p-12">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-          Terms and Conditions
-        </h1>
+      
 
         <p className="text-gray-600 mb-8">
-          Welcome to <span className="font-semibold text-gray-900">Kodetri Technology</span>.
+          Welcome to <span className="font-bold text-gray-900">Kodetri Technology</span>.
           By accessing or using our website and services, you agree to comply with and be bound
           by the following terms and conditions. Please read them carefully before using our
           platform.
@@ -26,7 +24,7 @@ const TermsAndConditions = () => {
 
         <div className="space-y-6">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Use of Website
             </h2>
             <p className="text-gray-600">
@@ -37,7 +35,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Services
             </h2>
             <p className="text-gray-600">
@@ -48,7 +46,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Intellectual Property
             </h2>
             <p className="text-gray-600">
@@ -59,7 +57,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Client Responsibilities
             </h2>
             <p className="text-gray-600">
@@ -71,7 +69,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Payments and Billing
             </h2>
             <p className="text-gray-600">
@@ -82,7 +80,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Limitation of Liability
             </h2>
             <p className="text-gray-600">
@@ -93,7 +91,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Termination
             </h2>
             <p className="text-gray-600">
@@ -103,7 +101,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Third-Party Links
             </h2>
             <p className="text-gray-600">
@@ -113,7 +111,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Changes to Terms
             </h2>
             <p className="text-gray-600">
@@ -123,7 +121,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Governing Law
             </h2>
             <p className="text-gray-600">
@@ -133,7 +131,7 @@ const TermsAndConditions = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Contact Details
             </h2>
             <p className="text-gray-600">

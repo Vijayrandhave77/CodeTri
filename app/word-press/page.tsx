@@ -10,15 +10,12 @@ export default function page() {
     <div>
       <CommonBanner 
         title="WordPress Development" 
-        imageUrl="/img/aboutbanner.png" 
+        imageUrl="/img/banner.jpeg" 
         lineColor="border-green-500"
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
       />
   
-     <WhyChooseForDesign/>
-      <Logodesignpricing/>
-      <Faq />
     
     </div>
   );

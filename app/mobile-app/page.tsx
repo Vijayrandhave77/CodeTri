@@ -25,11 +25,11 @@ export default function page() {
   return (
     <div>
       <CommonBanner 
-        title="Mobile App Development Services" 
-        imageUrl="/img/mobil-banner2.png" 
+        title="Mobile App Development Service " 
+        imageUrl="/img/banner.jpeg" 
         // lineColor="border-green-500"
-        height="h-[550px]"
-        subtitle=" "
+        height="h-[400px]"
+         subtitle=" We are dedicated to providing the best service with our professional team."
       />
       <DevelopmentPricing />
       <InvestmentBenefits />

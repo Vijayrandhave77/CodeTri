@@ -10,7 +10,7 @@ const Footer = () => {
           <div>
                
             <p className="text-white  leading-relaxed">
-Kodetri Technologies is a professional Indian IT services company founded in 2025, providing innovative and reliable digital solutions for startups, SMEs, and enterprises.             </p>
+Kodetri Technologies is a professional Indian IT services company founded in 2025, providing innovative and reliable digital solutions for startups.           </p>
             <div className="flex items-center mt-3 space-x-5">
               <a
                 href="https://www.linkedin.com/public-profile"
