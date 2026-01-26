@@ -213,12 +213,12 @@ body {
 .svc-glass-card {
   position: relative;
 
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     rgba(6, 66, 104, 0.85),
     rgba(6, 66, 104, 0.55)
-  );
-
+  ); */
+background: var(--primary-color);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
@@ -255,7 +255,6 @@ body {
   position: absolute;
   inset: auto 0 0 0;
   height: 35%;
-
   background: radial-gradient(
     circle at bottom,
     rgba(13, 110, 253, 0.35),
