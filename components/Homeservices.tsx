@@ -222,7 +222,7 @@ const Homeservices = () => {
    <section className="py-24 mb-10 bg-transparent">
 
 
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 h-full py-10">
 
         {/* HEADER */}
         <div className="flex flex-col lg:flex-row justify-between items-center mb-10">
