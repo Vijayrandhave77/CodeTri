@@ -48,7 +48,7 @@ const WhyChooseForDesign = () => {
 
         {/* Heading */}
         <div className="text-center mb-14 max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold text-[#0A2540] mb-4">
+          <h2 className="text-4xl font-bold text-[#033a69] mb-4">
             Reasons to Invest in Logo Design
           </h2>
           <p className="text-gray-600 leading-relaxed">
@@ -63,8 +63,8 @@ const WhyChooseForDesign = () => {
             return (
               <div
                 key={index}
-                className="group bg-[#43b5c438] rounded-xl p-8 text-center
-                transition-all duration-300 hover:bg-[#0B5ED7]
+                className="group bg-[#b0e0e9] rounded-xl p-8 text-center
+                transition-all duration-300 hover:bg-[#033a69]
                 hover:shadow-2xl cursor-pointer"
               >
                 {/* Icon */}

@@ -18,7 +18,9 @@ export default function page() {
       />
   
      <WhyChooseForDesign/>
+
       <Logodesignpricing/>
+      {/* <LogoDesignPortfolio/> */}
       
       <Faq />
     

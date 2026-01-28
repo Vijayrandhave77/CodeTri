@@ -46,7 +46,7 @@ export default function DevelopmentWorkflowSimple() {
       <div className="DevelopmentWidthConstraint max-w-5xl mx-auto">
         
         <div className="SectionIntroHeader text-center mb-16">
-          <h2 className="SectionMainTitle text-slate-900 text-3xl md:text-5xl font-black mb-3">
+          <h2 className="SectionMainTitle text-[#033a69] text-3xl md:text-5xl font-black mb-3">
             Our Development Process
           </h2>
           <p className="SectionSubDescription text-slate-500 text-base md:text-lg">
@@ -58,7 +58,7 @@ export default function DevelopmentWorkflowSimple() {
         <div className="VerticalTimelineFlow relative">
           
           {/* Central Vertical Line */}
-          <div className="CentralConnectingRail absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-slate-900 -translate-x-1/2"></div>
+          <div className="CentralConnectingRail absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-[#033a69] -translate-x-1/2"></div>
 
           {/* Reduced spacing from space-y-12 to space-y-4 for a "closer" look */}
           <div className="PhaseEntryList space-y-4 relative">
@@ -66,11 +66,11 @@ export default function DevelopmentWorkflowSimple() {
               <div key={index} className={`PhaseEntryRow flex flex-col md:flex-row items-center w-full ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
                 
                 {/* Content Card (Shadow Removed, Border Kept Simple) */}
-                <div className="PhaseInformationBox w-[calc(100%-3rem)] ml-auto md:ml-0 md:w-[42%] bg-white border-2 border-slate-900 p-6 rounded-lg transition-colors duration-300 hover:bg-slate-50">
-                  <span className="EntrySequence text-slate-900 font-bold text-[10px] uppercase tracking-[0.2em] mb-1 block">
+                <div className="PhaseInformationBox w-[calc(100%-3rem)] ml-auto md:ml-0 md:w-[42%] bg-white border-2 border-[#033a69] p-6 rounded-lg transition-colors duration-300 hover:bg-slate-50">
+                  <span className="EntrySequence text-[#033a69] font-bold text-[10px] uppercase tracking-[0.2em] mb-1 block">
                     {phase.label}
                   </span>
-                  <h3 className="EntryHeadline text-slate-900 text-lg font-bold mb-2">
+                  <h3 className="EntryHeadline text-[#033a69] text-lg font-bold mb-2">
                     {phase.title}
                   </h3>
                   <p className="EntryNarrative text-slate-600 text-sm leading-relaxed">
@@ -79,8 +79,8 @@ export default function DevelopmentWorkflowSimple() {
                 </div>
 
                 {/* Central Icon Node (Made Bigger: w-16 h-16 and icon size 28) */}
-                <div className="PhaseIconAnchor absolute left-6 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-white border-2 border-slate-900 rounded-full z-10">
-                  <div className="text-slate-900">
+                <div className="PhaseIconAnchor absolute left-6 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-white border-2 border-[#033a69] rounded-full z-10">
+                  <div className="text-[#033a69]">
                     {React.cloneElement(phase.icon as React.ReactElement, { size: 28, strokeWidth: 2 })}
                   </div>
                 </div>
@@ -93,7 +93,7 @@ export default function DevelopmentWorkflowSimple() {
         </div>
 
         <div className="FinalActionContainer mt-16 text-center">
-          <button className="ProjectInitiationBtn px-8 py-3 bg-slate-900 text-white font-bold rounded hover:bg-slate-800 transition-colors duration-200">
+          <button className="ProjectInitiationBtn px-8 py-3 bg-[#033a69] text-white font-bold rounded hover:bg-slate-800 transition-colors duration-200">
             Start Your Project
           </button>
         </div>

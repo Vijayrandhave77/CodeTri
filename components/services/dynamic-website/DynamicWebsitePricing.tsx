@@ -7,7 +7,7 @@ const DynamicWebsitePricing = () => {
 
         {/* Heading */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-[#064268]">
+          <h2 className="text-3xl font-bold text-[#033a69]">
             Cost of Dynamic Website Design in India
           </h2>
           <p className="mt-4 text-gray-600 max-w-3xl mx-auto">
@@ -21,7 +21,7 @@ const DynamicWebsitePricing = () => {
         {/* Bordered Table */}
         <div className="overflow-x-auto">
           <table className="w-full border border-gray-300 text-sm text-center">
-            <thead className="bg-[#064268] text-white">
+            <thead className="bg-[#033a69] text-white">
               <tr>
                 <th className="border border-gray-300 px-4 py-4 text-left">
                   Features
@@ -41,8 +41,8 @@ const DynamicWebsitePricing = () => {
             <tbody className="text-gray-700">
 
               {/* Price */}
-              <tr className="bg-slate-100 font-semibold text-[#064268]">
-                <td className="border border-gray-300 px-4 py-4 text-left">
+              <tr className="bg-slate-100 font-semibold text-[#033a69]">
+                <td className="border border-gray-300 px-4 py-4 texsst-left">
                   Price
                 </td>
                 <td className="border border-gray-300">₹4,490</td>
@@ -115,7 +115,7 @@ const DynamicWebsitePricing = () => {
               </tr>
 
               {/* CTA */}
-              <tr className="bg-[#064268] text-white">
+              <tr className="bg-[#033a69] text-white">
                 <td className="border border-gray-300 px-4 py-4 text-left font-semibold">
                   Get Started
                 </td>

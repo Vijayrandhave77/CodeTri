@@ -15,7 +15,7 @@ const DynamicWebsiteSection = ({
 
           {/* LEFT CONTENT */}
           <div className="lg:col-span-6">
-            <h2 className="text-3xl lg:text-4xl font-bold text-[#064268] mb-6">
+            <h2 className="text-3xl lg:text-4xl font-bold text-[#033a69] mb-6">
               {heading || "What is a Dynamic Website?"}
             </h2>
 

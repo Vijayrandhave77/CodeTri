@@ -8,7 +8,7 @@ const AndroidAppSection = () => {
           
           {/* LEFT CONTENT */}
           <div className="lg:col-span-6">
-            <h2 className="text-3xl lg:text-4xl font-bold text-[#064268] mb-6">
+            <h2 className="text-3xl lg:text-4xl font-bold text-[#033a69] mb-6">
               Leading Android App Development Company in India
             </h2>
 

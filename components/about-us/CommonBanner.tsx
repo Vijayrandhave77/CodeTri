@@ -28,7 +28,7 @@ const CommonBanner = ({
       
       <div className="container mx-auto px-10 relative z-10">
         <div className="max-w-lg">
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-800 mb-4">
+          <h1 className="text-4xl md:text-4xl font-bold text-gray-800 mb-4">
             {title}
           </h1>
           
