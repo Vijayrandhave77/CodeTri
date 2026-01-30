@@ -1551,3 +1551,385 @@
 
 /* logo portfolio css */
 
+/* Outer container */
+.logo-portfolio-box {
+  background: #f3f8f7;
+  border: 1px solid #b8d6d2;
+  border-radius: 30px;
+  padding: 10px;
+}
+
+/* Grid cell */
+.logo-cell {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Vertical dividers */
+.logo-cell:not(:nth-child(4n))::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 15%;
+  width: 1px;
+  height: 70%;
+  background: #d4e7e4;
+}
+
+/* Horizontal dividers */
+.logo-cell:nth-child(-n + 4)::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: #d4e7e4;
+}
+
+/* Logo image */
+.logo-cell img {
+  max-height: 65px;
+  max-width: 140px;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+/* Subtle hover */
+.logo-cell:hover img {
+  transform: scale(1.08);
+}
+
+/* logo design service css */
+
+
+/* Section */
+.lds-section {
+  position: relative;
+  padding: 60px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+
+
+
+
+/* Badge */
+.lds-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(176, 224, 233, 0.4);
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+/* Heading */
+.lds-heading {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1.2;
+}
+
+/* Card */
+.lds-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px;
+box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;  overflow: hidden;
+  transition: transform 0.45s ease;
+  cursor: pointer;
+}
+
+/* Lift */
+.lds-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Gradient hover background */
+.lds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 0;
+}
+
+.lds-card:hover::before {
+  opacity: 1;
+}
+
+/* Pink circular shape */
+.lds-card::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: -45px;
+  bottom: -45px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 1;
+}
+
+.lds-card:hover::after {
+  opacity: 1;
+}
+
+/* Content above gradient */
+.lds-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Icon */
+.lds-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(176, 224, 233, 0.5);
+  margin-bottom: 16px;
+  transition: background 0.45s ease;
+}
+
+.lds-card:hover .lds-icon {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Title */
+.lds-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+  transition: color 0.45s ease;
+}
+
+/* Description */
+.lds-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+  transition: color 0.45s ease;
+}
+
+/* Text hover */
+.lds-card:hover .lds-card-title,
+.lds-card:hover .lds-card-desc {
+  color: #ffffff;
+}
+
+
+
+/* Icon box */
+.lds-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--secondary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 22px;
+  margin-bottom: 16px;
+  transition: all 0.45s ease;
+}
+
+/* Icon hover */
+.lds-card:hover .lds-icon {
+  background: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* why choose for logo design */
+
+
+
+
+/* ===============================
+   PARENT SECTION
+================================ */
+.why-logo-section {
+  background: #ffffff;
+}
+
+/* ===============================
+   LEFT CONTENT
+================================ */
+.why-logo-section .why-logo-left h2 {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1.3;
+}
+
+.why-logo-section .why-logo-left h2 span {
+  color: var(--secondary-color);
+}
+
+.why-logo-section .why-logo-left p {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+}
+
+.why-logo-section .portfolio-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.why-logo-section .portfolio-link:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   RIGHT IMAGE
+================================ */
+.why-logo-section .why-logo-right img {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+}
+
+/* ===============================
+   CARDS
+================================ */
+.why-logo-section .why-logo-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+}
+
+.why-logo-section .why-logo-card img {
+  width: 65px;
+  margin: 0 auto 18px;
+}
+
+.why-logo-section .why-logo-card h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.why-logo-section .why-logo-card p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.why-logo-section .why-logo-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 55px rgba(3, 58, 105, 0.2);
+}
+
+
+/* logo design company css */
+:root {
+  --primary-color: #033a69;
+  --secondary-color: #b0e0e9;
+}
+
+/* ===============================
+   PARENT SECTION
+================================ */
+.logo-company-section {
+  background: #ffffff;
+}
+
+/* ===============================
+   CONTENT
+================================ */
+.logo-company-section .logo-company-content h2 {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+
+.logo-company-section .logo-company-content h2 span {
+  color: var(--secondary-color);
+}
+
+.logo-company-section .logo-company-content p {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.logo-company-section .brand-name {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* ===============================
+   BULLET POINTS
+================================ */
+.logo-company-section .logo-company-points {
+  margin-top: 20px;
+}
+
+.logo-company-section .logo-company-points li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #333;
+}
+
+.logo-company-section .logo-company-points li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* ===============================
+   IMAGE
+================================ */
+.logo-company-section .logo-company-image img {
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+}
+
+
+.logo-company-section .logo-company-points li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.logo-company-section .logo-company-points li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.logo-heading{
+  font-size: 35px !important;
+}
