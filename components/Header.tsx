@@ -21,17 +21,17 @@ const Header = () => {
         {/* Desktop Menu */}
         <nav className="hidden md:flex gap-8 items-center">
 
-          <Link href="/" className="hover:text-[#064268] font-medium">
+          <Link href="/" className="hover:text-[#064268] font-bold">
             Home
           </Link>
 
-          <Link href="/about" className="hover:text-[#064268] font-medium">
+          <Link href="/about" className="hover:text-[#064268] font-bold">
             About
           </Link>
 
           {/* SERVICES DROPDOWN */}
           <div className="relative group">
-            <span className="cursor-pointer font-medium hover:text-[#064268]">
+            <span className="cursor-pointer font-bold hover:text-[#064268]">
               Services
             </span>
 
@@ -98,11 +98,11 @@ const Header = () => {
             </div>
           </div>
 
-          <Link href="/portfolio" className="hover:text-[#064268] font-medium">
+          <Link href="/portfolio" className="hover:text-[#064268] font-bold">
             Portfolio
           </Link>
 
-          <Link href="/blog" className="hover:text-[#064268] font-medium">
+          <Link href="/blog" className="hover:text-[#064268] font-bold">
             Blog
           </Link>
 

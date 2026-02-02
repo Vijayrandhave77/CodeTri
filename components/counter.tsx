@@ -1,68 +1,69 @@
-"use client";
+import { Users, FileCheck, Award } from "lucide-react";
 
-import { useEffect, useRef, useState } from "react";
-import CountUp from "react-countup";
+const stats = [
+  {
+    id: 1,
+    icon: <Users size={48} />,
+    value: "150+",
+    label: "Team Members",
+  },
+  {
+    id: 2,
+    icon: <FileCheck size={48} />,
+    value: "17k+",
+    label: "Completed Projects",
+  },
+  {
+    id: 3,
+    icon: <Award size={48} />,
+    value: "15+",
+    label: "Winning Awards",
+  },
+];
 
 const Counter = () => {
-  const sectionRef = useRef(null);
-  const [startCount, setStartCount] = useState(false);
-
-  const stats = [
-    { value: 7, suffix: "+", label: "Years of Experience" },
-    { value: 80, suffix: "+", label: "Completed Projects" },
-    { value: 150, suffix: "+", label: "Happy Clients" },
-    { value: 15, suffix: "+", label: "Expert Team Members" },
-  ];
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStartCount(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="w-full py-16">
-      <div className="max-w-6xl mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl font-semibold text-gray-900">
-          Driving Digital Success Through Technology
-        </h2>
+    <section className="py-20">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="counter-wrapper flex flex-col lg:flex-row gap-12">
 
-        <p className="mt-3 text-gray-500 max-w-2xl mx-auto">
-          Delivering reliable digital solutions backed by experience,
-          innovation, and a commitment to long-term client success.
-        </p>
+          {/* LEFT SECTION (SMALL WIDTH) */}
+          <div className="lg:w-2/5">
+            <span className="inline-block bg-[var(--secondary-color)] text-[var(--primary-color)] text-sm font-semibold px-6 py-2 rounded-full mb-4">
+              INSIGHTS
+            </span>
 
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {stats.map((item, index) => (
-            <div
-              key={index}
-              className="bg-gray-50 rounded-xl py-8 px-6 shadow-sm"
-            >
-              <h3 className="text-3xl font-bold text-gray-900">
-                {startCount ? (
-                  <CountUp start={0} end={item.value} duration={3} />
-                ) : (
-                  0
-                )}
-                {item.value === 2000 && "k"}
-                {item.suffix}
-              </h3>
+            <h2 className="text-white text-4xl font-bold mb-6 leading-tight">
+              Company <br /> Insights
+            </h2>
 
-              <p className="mt-2 text-gray-500 text-sm">{item.label}</p>
-            </div>
-          ))}
+            <ul className="space-y-4 text-gray-200">
+              <li className="flex items-start gap-3">
+                <span className="text-[var(--secondary-color)] text-xl">✔</span>
+                Empowering Your Team with Training
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[var(--secondary-color)] text-xl">✔</span>
+                Performance Proven Strategies
+              </li>
+            </ul>
+          </div>
+
+          {/* RIGHT SECTION (BIG WIDTH) */}
+          <div className="lg:w-3/5 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {stats.map((item) => (
+              <div key={item.id} className="counter-card">
+                <div className="icon-wrapper">
+                  <span className="icon-bg"></span>
+                  {item.icon}
+                </div>
+
+                <h3 className="text-4xl font-bold mt-6">{item.value}</h3>
+                <p className="mt-2 text-lg">{item.label}</p>
+              </div>
+            ))}
+          </div>
+
         </div>
       </div>
     </section>

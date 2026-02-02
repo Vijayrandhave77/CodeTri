@@ -70,7 +70,7 @@ const ServicesSection = () => {
     <section className="pb-24">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-extrabold text-gray-900 tracking-tight uppercase">
+          <h2 className="text-4xl font-extrabold text-gray-900 tracking-tight">
             What we do?
           </h2>
           <div className="mt-4 h-1 w-20 bg-[#0d6efd] mx-auto"></div>
