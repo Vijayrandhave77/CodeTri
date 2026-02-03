@@ -47,7 +47,7 @@ export default function DynamicWebsiteFeatures() {
 
         {/* Heading */}
         <div className="max-w-3xl mb-14">
-          <h2 className="text-4xl font-bold text-slate-900">
+          <h2 className="text-4xl font-bold text-[#033a69]">
             Features of Dynamic Website Design
           </h2>
           <p className="mt-4 text-lg text-slate-600">
@@ -61,9 +61,9 @@ export default function DynamicWebsiteFeatures() {
           {features.map((item, index) => (
             <div
               key={index}
-              className="group rounded-3xl p-8 bg-[#064268]
+              className="group rounded-3xl p-8 bg-[#033a69]
                          transition-all duration-300
-                         hover:-translate-y-2 hover:bg-[#07507a]
+                         hover:-translate-y-2 hover:bg-[#033a69]
                          shadow-lg"
             >
               {/* Icon */}

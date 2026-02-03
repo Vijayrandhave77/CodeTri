@@ -1,6 +1,9 @@
 :root {
   --primary-color: #033a69;
   --secondary-color: #b0e0e9;
+ 
+  --dark-color: #222222;
+  --light-color: #f5f5f5;
 }
 
 /* package design */
@@ -588,9 +591,9 @@
 /* FAQ Card */
 .faq-card {
   background: linear-gradient(
-    135deg,
-    rgba(15, 108, 189, 0.88),
-    rgba(31, 182, 201, 0.88)
+    136deg,
+    var(--primary-color),
+    var(--secondary-color)
   );
   backdrop-filter: blur(12px);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
@@ -645,7 +648,7 @@
 
 
 .plus-square {
-  background: rgba(255, 255, 255, 0.07);
+  background: #ffffff54;
   border-radius: 6px;
   width: 32px;
   height: 32px;
@@ -679,31 +682,74 @@
 
 /* service css */
 
+/* ============================= */
+/*  SERVICE CARD BASE            */
+/* ============================= */
+
 .service-card {
   position: relative;
-  height: 390px;
-  border-radius: 20px;
-  background: #ffffff;
+  height: 400px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
   overflow: hidden;
-  transition: all 0.4s ease;
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
+/* ============================= */
+/*  GRADIENT BORDER (FIXED)      */
+/* ============================= */
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.9),
+    rgba(99, 102, 241, 0.9)
+  ) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.service-card:hover::after {
+  opacity: 1;
+}
+
+/* Hover lift */
 .service-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-12px);
+  box-shadow: 0 35px 80px rgba(15, 23, 42, 0.25);
+  
 }
 
-/* IMAGE LAYER */
+/* ============================= */
+/*  IMAGE LAYER                  */
+/* ============================= */
+
 .card-image {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.15);
-  transition: all 0.7s ease;
+  transform: scale(1.1);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .service-card:hover .card-image {
   opacity: 1;
-  transform: scale(1.3); /* ZOOM EFFECT */
+  transform: scale(1.25);
 }
 
 .card-image img {
@@ -712,42 +758,61 @@
   object-fit: cover;
 }
 
-/* LIGHT BRAND OVERLAY (image clear rahe) */
+/* Dark overlay for text readability */
 .card-image::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    135deg,
-    rgba(3, 58, 105, 0.25),
-    rgba(176, 224, 233, 0.25)
+    180deg,
+    rgba(15, 23, 42, 0.65),
+    rgba(15, 23, 42, 0.85)
   );
 }
 
-/* CONTENT */
+/* ============================= */
+/*  CARD CONTENT                 */
+/* ============================= */
+
 .card-content {
   position: relative;
   z-index: 2;
   height: 100%;
-  padding: 28px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
 }
 
-/* ICON */
+/* ============================= */
+/*  ICON BADGE                   */
+/* ============================= */
+
 .card-icon {
-  font-size: 36px;
-  color: var(--secondary-color);
-  margin-bottom: 14px;
-  transition: all 0.4s ease;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    331deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: #ffffff;
+  font-size: 26px;
+  margin-bottom: 18px;
+  transition: transform 0.4s ease;
 }
 
 .service-card:hover .card-icon {
-  color: #ffffff;
-  transform: translateY(-4px);
+  transform: rotate(8deg) scale(1.05);
 }
 
-/* TITLE */
+/* ============================= */
+/*  TITLE & TEXT                 */
+/* ============================= */
+
 .card-content h3 {
   font-size: 22px;
   font-weight: 700;
@@ -755,15 +820,17 @@
   transition: color 0.4s ease;
 }
 
-/* DESC */
 .card-content p {
   margin-top: 6px;
   font-size: 14px;
-  color: #4b6b88;
+  color: #475569;
   transition: color 0.4s ease;
 }
 
-/* BULLETS */
+/* ============================= */
+/*  SERVICE POINTS               */
+/* ============================= */
+
 .service-points {
   margin-top: auto;
   list-style: none;
@@ -771,26 +838,47 @@
 }
 
 .service-points li {
-  position: relative;
-  padding-left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 14px;
-  margin-bottom: 6px;
-  color: #4b6b88;
+  margin-bottom: 8px;
+  color: #475569;
   transition: all 0.4s ease;
 }
 
 .service-points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--secondary-color);
+  content: "✓";
+  font-weight: bold;
+  color: #38bdf8;
 }
 
-/* HOVER TEXT */
+/* ============================= */
+/*  CTA LINK                     */
+/* ============================= */
+
+.service-cta {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #38bdf8;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.service-card:hover .service-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================= */
+/*  HOVER TEXT COLOR             */
+/* ============================= */
+
 .service-card:hover h3,
 .service-card:hover p,
 .service-card:hover .service-points li {
@@ -798,24 +886,1264 @@
 }
 
 .service-card:hover .service-points li::before {
-  background: #ffffff;
+  color: #ffffff;
 }
-/* Swiper bullets */
+
+/* ============================= */
+/*  SWIPER PAGINATION            */
+/* ============================= */
+
 .service-swiper .swiper-pagination {
-  margin-top: 40px;
   position: relative;
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 
 .service-swiper .swiper-pagination-bullet {
   width: 10px;
   height: 10px;
-  background: var(--secondary-color);
+  background: rgba(99, 102, 241, 0.35);
   opacity: 1;
-  transition: all 0.3s ease;
+  border-radius: 50%;
+  transition: all 0.35s ease;
+}
+
+.service-swiper .swiper-pagination-bullet:hover {
+  background: rgba(99, 102, 241, 0.65);
 }
 
 .service-swiper .swiper-pagination-bullet-active {
-  width: 26px;
+  width: 28px;
+  height: 10px;
   border-radius: 20px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  transform: scale(1.05);
+}
+.service-section .swiper-horizontal{
+  padding: 20px;
+}
+
+.tech-box-layout:hover .tech-image{
+  background-color: var(--primary-color);
+}
+
+/* missionvission */
+
+/* ================= SECTION ================= */
+.pp-section {
+  background: #f7f7f7;
+  padding: 40px 0;
+}
+
+.pp-container {
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* ================= HEADING ================= */
+.pp-heading {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.pp-badge {
+  color: #e11d2e;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.pp-heading h2 {
+  font-size: 38px;
+  font-weight: 700;
+  color: #0a346b;
+  margin-top: 10px;
+}
+
+/* ================= GRID ================= */
+.pp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  align-items: stretch; /* KEY FIX */
+}
+
+.pp-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-align: center;
+}
+
+/* ================= IMAGE CARD ================= */
+.pp-image-card {
+  position: relative;
+  height: 260px; /* FIXED HEIGHT */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.pp-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp-image-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+}
+
+.pp-image-card h3 {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  z-index: 2;
+}
+
+/* ================= INFO CARD ================= */
+.pp-info-card {
+  background: #ffffff;
+  padding: 40px 28px;
+  margin-top: 30px;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+   align-items: center;
+  flex-grow: 1; /* KEY FIX */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pp-info-icon {
+  font-size: 34px;
+  width: 60px;
+  margin-bottom: 14px;
+}
+
+.pp-info-card p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ================= CENTER CORE CARD ================= */
+.pp-core {
+  background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+  padding: 70px 40px;
+  border-radius: 14px;
+  color: #ffffff;
+  height: 100%; /* IMPORTANT */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pp-core-icon {
+  font-size: 40px;
+  margin-bottom: 18px;
+}
+
+.pp-core h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pp-core-desc {
+  font-size: 15px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.pp-core-list {
+  background: #ffffff;
+  color: #333;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: left;
+}
+
+.pp-core-list li {
+  padding-left: 24px;
+  margin-bottom: 12px;
+  position: relative;
+  font-weight: 500;
+}
+
+.pp-core-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .pp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-info-card {
+    width: 100%;
+  }
+}
+
+/* client css */
+
+/* Section Background */
+.kodeti-client-section {
+  background: linear-gradient(
+    180deg,
+    #f4faff 0%,
+    #ffffff 100%
+  );
+}
+
+/* Grid */
+.kodeti-client-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .kodeti-client-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Card */
+.kodeti-client-card {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-right: 1px solid #dbeafe;
+  border-bottom: 1px solid #dbeafe;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+/* Logo */
+.kodeti-client-card img {
+  max-height: 42px;
+  opacity: 0.65;
+  filter: grayscale(100%);
+  transition: all 0.4s ease;
+}
+
+/* Hover Effect */
+.kodeti-client-card:hover {
+  background: #f0fbff;
+  box-shadow: 0 10px 30px rgba(24, 193, 214, 0.25);
+}
+
+.kodeti-client-card:hover img {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+
+/* portfolio css */
+
+/* ===== Container ===== */
+.portfolio-page-container {
+  position: relative;
+}
+
+/* ===== Grid ===== */
+.portfolio-page-grid {
+  width: 100%;
+}
+
+/* ===== Card ===== */
+.portfolio-page-card {
+    background: #78c0d42e;
+    border: 1px solid var(--primary-color);
+      border-radius: 16px;
+  padding: 14px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.portfolio-page-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== Card Image ===== */
+.portfolio-page-card-image {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.portfolio-page-card-image img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* ===== Card Content ===== */
+.portfolio-page-card-content {
+  position: relative;
+  padding: 18px 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Title */
+.portfolio-page-card-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 2px;
+}
+
+/* Category */
+.portfolio-page-card-category {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ===== Arrow Button ===== */
+.portfolio-page-card-arrow {
+  
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
   background: var(--primary-color);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.portfolio-page-card-arrow:hover {
+  background: var(--secondary-color);
+  transform: rotate(-45deg);
+  color: #000;
+}
+
+
+/* news css  */
+
+
+
+
+
+.news-card {
+  background: #ffffff;
+  border-radius: 24px;
+  transition: all 0.3s ease;
+}
+
+.news-card:hover {
+  box-shadow: 0 25px 50px rgba(3, 58, 105, 0.15);
+}
+
+/* Date badge */
+.news-date {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Text colors */
+.news-author,
+.news-desc {
+  color: rgba(3, 58, 105, 0.7);
+}
+
+.news-title {
+  color: var(--primary-color);
+}
+
+/* Read more */
+.news-link {
+  color: var(--primary-color);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.news-link:hover {
+  color: #000;
+}
+
+/* blog page css */
+
+:root {
+  --primary-color: #033a69;
+  --secondary-color: #b0e0e9;
+}
+
+/* ===== Blog Section ===== */
+
+
+
+/* Card */
+.blog-card {
+  background: #ffffff;
+  border: 1px solid rgba(3, 58, 105, 0.15);
+  border-radius: 24px;
+  transition: all 0.35s ease;
+}
+
+.blog-card:hover {
+  box-shadow: 0 22px 45px rgba(3, 58, 105, 0.18);
+}
+
+/* Image */
+.blog-image {
+  border-radius: 20px;
+}
+
+/* Badge */
+.blog-badge {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Meta */
+.blog-meta {
+  color: rgba(3, 58, 105, 0.7);
+}
+
+.blog-meta-icon {
+  color: var(--primary-color);
+}
+
+/* Title */
+.blog-title {
+  color: var(--primary-color);
+}
+
+/* Link */
+.blog-link {
+  color: var(--primary-color);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.blog-link:hover {
+  color: #000;
+}
+
+/* contact page css */
+
+:root {
+  --primary-color: #033a69;
+  --secondary-color: #b0e0e9;
+}
+
+/* ===== Contact Section ===== */
+
+/* Headings */
+.contact-badge {
+  color: var(--primary-color);
+}
+
+.contact-heading {
+  color: var(--primary-color);
+}
+
+.contact-text {
+  color: rgba(3, 58, 105, 0.75);
+}
+
+/* Info cards */
+.contact-icon-box {
+  background-color: rgba(176, 224, 233, 0.45);
+  color: var(--primary-color);
+}
+
+.contact-label {
+  color: var(--primary-color);
+}
+
+/* Social icons */
+.contact-social {
+  background: #ffffff;
+  color: var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.contact-social:hover {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Form */
+.contact-form {
+  background: #ffffff;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(3, 58, 105, 0.25);
+  outline: none;
+  font-size: 14px;
+}
+
+.input-field:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(3, 58, 105, 0.18);
+}
+
+/* Button */
+.contact-btn {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+}
+
+/* faq page css */
+
+/* Card */
+.faq-page-card {
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 25px 70px rgba(37, 99, 235, 0.18);
+  padding-top: 2rem;
+}
+
+/* Header */
+.faq-page-header {
+  padding: 0 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faq-page-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Icon */
+.faq-page-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(37, 99, 235, 0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq-page-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Plus */
+.faq-page-plus {
+  width: 40px;
+  height: 40px;
+  background: var(--primary-color);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Body */
+.faq-page-body {
+  padding: 0 24px 24px;
+}
+
+/* Item */
+.faq-page-item {
+  padding: 20px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Question */
+.faq-page-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  color: #334155;
+  background: transparent;
+}
+
+/* Toggle */
+.faq-page-toggle {
+  width: 36px;
+  height: 36px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.faq-page-toggle.open {
+  transform: rotate(180deg);
+}
+
+/* Answer */
+.faq-page-answer {
+  margin-top: 12px;
+  color: #475569;
+  max-width: 720px;
+}
+
+/* CTA */
+.faq-page-cta {
+  margin-top: 60px;
+  padding: 48px;
+  text-align: center;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.faq-page-cta span {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.faq-page-cta button {
+  margin-top: 24px;
+  padding: 16px 40px;
+  border-radius: 12px;
+  background: var(--primary-color);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.banner-border{
+  border-color: var(--secondary-color);
+}
+
+/* logo portfolio css */
+
+/* Outer container */
+.logo-portfolio-box {
+  background: #f3f8f7;
+  border: 1px solid #b8d6d2;
+  border-radius: 30px;
+  padding: 10px;
+}
+
+/* Grid cell */
+.logo-cell {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Vertical dividers */
+.logo-cell:not(:nth-child(4n))::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 15%;
+  width: 1px;
+  height: 70%;
+  background: #d4e7e4;
+}
+
+/* Horizontal dividers */
+.logo-cell:nth-child(-n + 4)::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: #d4e7e4;
+}
+
+/* Logo image */
+.logo-cell img {
+  max-height: 65px;
+  max-width: 140px;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+/* Subtle hover */
+.logo-cell:hover img {
+  transform: scale(1.08);
+}
+
+/* logo design service css */
+
+
+/* Section */
+.lds-section {
+  position: relative;
+  padding: 60px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+
+
+
+
+/* Badge */
+.lds-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(176, 224, 233, 0.4);
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+/* Heading */
+.lds-heading {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1.2;
+}
+
+/* Card */
+.lds-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px;
+box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;  overflow: hidden;
+  transition: transform 0.45s ease;
+  cursor: pointer;
+}
+
+/* Lift */
+.lds-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Gradient hover background */
+.lds-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 0;
+}
+
+.lds-card:hover::before {
+  opacity: 1;
+}
+
+/* Pink circular shape */
+.lds-card::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: -45px;
+  bottom: -45px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 1;
+}
+
+.lds-card:hover::after {
+  opacity: 1;
+}
+
+/* Content above gradient */
+.lds-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Icon */
+.lds-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(176, 224, 233, 0.5);
+  margin-bottom: 16px;
+  transition: background 0.45s ease;
+}
+
+.lds-card:hover .lds-icon {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Title */
+.lds-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+  transition: color 0.45s ease;
+}
+
+/* Description */
+.lds-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+  transition: color 0.45s ease;
+}
+
+/* Text hover */
+.lds-card:hover .lds-card-title,
+.lds-card:hover .lds-card-desc {
+  color: #ffffff;
+}
+
+
+
+/* Icon box */
+.lds-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--secondary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 22px;
+  margin-bottom: 16px;
+  transition: all 0.45s ease;
+}
+
+/* Icon hover */
+.lds-card:hover .lds-icon {
+  background: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* why choose for logo design */
+
+
+
+
+/* ===============================
+   PARENT SECTION
+================================ */
+.why-logo-section {
+  background: #ffffff;
+}
+
+/* ===============================
+   LEFT CONTENT
+================================ */
+.why-logo-section .why-logo-left h2 {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1.3;
+}
+
+.why-logo-section .why-logo-left h2 span {
+  color: var(--secondary-color);
+}
+
+.why-logo-section .why-logo-left p {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+}
+
+.why-logo-section .portfolio-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.why-logo-section .portfolio-link:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   RIGHT IMAGE
+================================ */
+.why-logo-section .why-logo-right img {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+}
+
+/* ===============================
+   CARDS
+================================ */
+.why-logo-section .why-logo-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+}
+
+.why-logo-section .why-logo-card img {
+  width: 65px;
+  margin: 0 auto 18px;
+}
+
+.why-logo-section .why-logo-card h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.why-logo-section .why-logo-card p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.why-logo-section .why-logo-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 55px rgba(3, 58, 105, 0.2);
+}
+
+
+/* logo design company css */
+:root {
+  --primary-color: #033a69;
+  --secondary-color: #b0e0e9;
+}
+
+/* ===============================
+   PARENT SECTION
+================================ */
+.logo-company-section {
+  background: #ffffff;
+}
+
+/* ===============================
+   CONTENT
+================================ */
+.logo-company-section .logo-company-content h2 {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+
+.logo-company-section .logo-company-content h2 span {
+  color: var(--secondary-color);
+}
+
+.logo-company-section .logo-company-content p {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.logo-company-section .brand-name {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* ===============================
+   BULLET POINTS
+================================ */
+.logo-company-section .logo-company-points {
+  margin-top: 20px;
+}
+
+.logo-company-section .logo-company-points li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #333;
+}
+
+.logo-company-section .logo-company-points li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* ===============================
+   IMAGE
+================================ */
+.logo-company-section .logo-company-image img {
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+}
+
+
+.logo-company-section .logo-company-points li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.logo-company-section .logo-company-points li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.logo-heading{
+  font-size: 35px !important;
+}
+
+
+.admin-login {
+  background: var(--light-color);
+   min-height: calc(100vh + 80px) ;     
+  display: flex;           
+  justify-content: center; 
+  align-items: center;     
+  padding: 0 20px;         
+}
+
+
+.login-card {
+  min-height: 520px; 
+}
+
+.login-image img {
+  border-radius: 0; 
+}
+
+.login-form h1 {
+  color: var(--primary-color);
+}
+
+.login-form .subtitle {
+  color: #666;
+}
+
+/* Inputs / Buttons fine tuning (optional) */
+.login-form input {
+  border-color: #d1d5de; /* subtle custom border */
+}
+
+.login-form button {
+  background-color: var(--primary-color);
+}
+.login-form{
+  background-color: #fff;
+}
+.login-form button:hover {
+  background-color: #022f55;
+}
+
+/* Responsive tweaks if needed */
+@media (max-width: 768px) {
+  .login-card {
+    min-height: auto;
+  }
+}
+
+/* Fine-tune shadow & hover effect */
+.app-admin-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-admin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+.admin-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(3, 58, 105, 0.5);
+  border-radius: 10px;
+}
+.admin-sidebar {
+  background-color: var(--primary-color);
+}
+
+.app-admin-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-admin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+.admin-layout-container{
+ padding-top: 80px;
+}
+
+
+
+/* Table header */
+table thead th {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Buttons */
+.bg-primary-color{
+  background-color: var(--primary-color);
+}
+/* Dropdown wrapper */
+.dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dropdown menu initially hidden */
+.dropdown-menu {
+  display: none;
+  flex-direction: column;
+}
+
+/* Open state */
+.dropdown.open .dropdown-menu {
+  display: flex;
+}
+
+/* Submenu hover effect */
+.dropdown-menu div {
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu div:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Active link highlight */
+.admin-sidebar .active {
+  background-color: rgba(255, 255, 255, 0.3);
+  font-weight: 600;
+}
+.admin-card {
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+.admin-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: all 0.2s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.input-field {
+  border: 1px solid #ccc;
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(3, 58, 105, 0.2);
+}
+
+.admin-btn {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.admin-btn:hover {
+  background-color: #025086;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+.admin-table th {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+.admin-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.bg-gray-200 {
+  background-color: #e2e8f0; /* Selected row highlight */
 }

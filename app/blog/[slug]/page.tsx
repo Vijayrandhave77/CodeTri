@@ -6,9 +6,9 @@ const BlogDetail = () => {
     <>
       <CommonBanner
         title="Blog Detail"
-        imageUrl="/img/aboutbanner.png"
+        imageUrl="/img/banner.jpeg"
         lineColor="border-green-500"
-        height="h-[280px] md:h-[400px]"
+        height="h-[400px] "
         subtitle="We are dedicated to providing the best service with our professional team."
       />
 

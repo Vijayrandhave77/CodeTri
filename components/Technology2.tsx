@@ -32,7 +32,7 @@ const Technology2 = () => {
           <h2 className="lg:hidden text-[var(--secondary-color)] font-bold tracking-widest uppercase text-sm mb-2">Frontend Stack</h2>
           {frontend.map((tech, index) => (
             <div key={index} className="tech-box-layout flex items-center p-4 w-full max-w-[340px] lg:w-80 group cursor-pointer">
-              <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center p-2.5">
+              <div className="tech-image w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center p-2.5">
                 <img src={tech.img} alt={tech.name} className="w-full h-full object-contain" />
               </div>
               <span className="flex-1 px-5 text-sm font-bold text-gray-200 tracking-wider uppercase">
@@ -74,7 +74,7 @@ const Technology2 = () => {
           <h2 className="lg:hidden text-[var(--secondary-color)] font-bold tracking-widest uppercase text-sm mb-2">Backend Stack</h2>
           {backend.map((tech, index) => (
             <div key={index} className="tech-box-layout flex items-center p-4 w-full max-w-[340px] lg:w-80 flex-row lg:flex-row-reverse group cursor-pointer">
-              <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center p-2.5">
+              <div className="tech-image w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center p-2.5">
                 <img src={tech.img} alt={tech.name} className="w-full h-full object-contain" />
               </div>
               <span className="flex-1 px-5 text-sm font-bold text-gray-200 text-left lg:text-right tracking-wider uppercase">

@@ -6,7 +6,7 @@ const RefundPolicy = () => {
     <>
      <CommonBanner 
         title="Refund Policy "
-        imageUrl="/img/aboutbanner.png" 
+        imageUrl="/img/banner.jpeg" 
         lineColor="border-green-500"
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
@@ -18,7 +18,7 @@ const RefundPolicy = () => {
         </h1>
 
         <p className="text-gray-600 mb-8">
-          At <span className="font-semibold text-gray-900">Kodetri Technology</span>, 
+          At <span className="font-bold text-gray-900">Kodetri Technology</span>, 
           we aim to maintain transparency and fairness in all our business practices.
           This Refund Policy explains the circumstances under which refunds may be
           requested and processed.
@@ -26,7 +26,7 @@ const RefundPolicy = () => {
 
         <div className="space-y-6">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Nature of Services
             </h2>
             <p className="text-gray-600">
@@ -38,7 +38,7 @@ const RefundPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Eligibility for Refund
             </h2>
             <p className="text-gray-600">
@@ -50,7 +50,7 @@ const RefundPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Non-Refundable Cases
             </h2>
             <p className="text-gray-600">
@@ -61,7 +61,7 @@ const RefundPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Refund Review Process
             </h2>
             <p className="text-gray-600">
@@ -72,7 +72,7 @@ const RefundPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Refund Method
             </h2>
             <p className="text-gray-600">
@@ -83,7 +83,7 @@ const RefundPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Policy Updates
             </h2>
             <p className="text-gray-600">
@@ -94,7 +94,7 @@ const RefundPolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
               Contact Information
             </h2>
             <p className="text-gray-600">

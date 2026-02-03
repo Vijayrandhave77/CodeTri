@@ -21,9 +21,9 @@ export default function page() {
     <div>
       <CommonBanner 
         title="Dynamic Website Services" 
-        imageUrl="/img/aboutbanner.png" 
+        imageUrl="/img/banner.jpeg" 
         lineColor="border-green-500"
-        height="h-[500px]"
+        height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
       />
       <DynamicWebsiteSection />

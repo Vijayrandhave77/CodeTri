@@ -19,18 +19,19 @@ export default function InvestmentBenefits() {
       <div className="AssetLayoutContainer max-w-7xl mx-auto">
         
         <div className="CoreValueHeader text-center mb-20">
-          <h2 className="InvestmentMainTitle text-slate-900 text-4xl md:text-5xl font-black mb-6">
+          <h2 className="InvestmentMainTitle text-[#033a69] text-4xl md:text-5xl font-black mb-6">
             Why You Should Invest in Android Development
           </h2>
-          <div className="TitleAccentBar h-1.5 w-24 bg-slate-900 mx-auto"></div>
+          <div className="TitleAccentBar h-1.5 w-24 bg-[#033a69] mx-auto"></div>
         </div>
 
         <div className="BenefitsMasonryGrid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {benefits.map((item, index) => (
             <div key={index} 
-                 className="StrategicAssetCard group bg-white border-2 border-slate-900 p-8 rounded-xl transition-all duration-300 hover:bg-slate-900 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1">
+                 className="StrategicAssetCard group bg-white border-2 border-[#033a69] p-8 rounded-xl transition-all duration-300 hover:bg-[#033a69] shadow-[8px_8px_0px_0px_#033a69]
+] hover:shadow-none hover:translate-x-1 hover:translate-y-1">
               
-              <div className="IconAura mb-6 text-slate-900 group-hover:text-white transition-colors duration-300">
+              <div className="IconAura mb-6 text-[#033a69] group-hover:text-white transition-colors duration-300">
                 {/* FIX: Use React.cloneElement correctly */}
                 {React.cloneElement(item.icon as React.ReactElement, { 
                 //   size: 40, 
@@ -38,7 +39,7 @@ export default function InvestmentBenefits() {
                 })}
               </div>
 
-              <h3 className="AssetTitle text-slate-900 group-hover:text-white text-xl font-bold mb-4 transition-colors duration-300">
+              <h3 className="AssetTitle text-[#033a69] group-hover:text-white text-xl font-bold mb-4 transition-colors duration-300">
                 {item.title}
               </h3>
               
@@ -50,8 +51,8 @@ export default function InvestmentBenefits() {
         </div>
 
         <div className="ConsultationTrigger mt-20 text-center">
-          <a href="/get-started" 
-             className="ExecutiveActionBtn inline-block px-12 py-5 bg-slate-900 text-white font-black rounded-lg uppercase tracking-widest text-sm hover:bg-slate-800 transition-all shadow-xl">
+          <a href="/contact" 
+             className="ExecutiveActionBtn inline-block px-12 py-5 bg-[#033a69] text-white font-black rounded-lg uppercase tracking-widest text-sm hover:bg-slate-800 transition-all shadow-xl">
             Start Your Development Saga
           </a>
         </div>

@@ -11,7 +11,7 @@ export default function AppDevelopmentPricing() {
       <div className="PricingGridConstraint max-w-7xl mx-auto">
         
         <div className="InformationHeader text-center mb-16">
-          <h2 className="ServiceMainHeading text-slate-900 text-4xl md:text-5xl font-extrabold mb-4">
+          <h2 className="ServiceMainHeading text-[#033a69] text-4xl md:text-5xl font-extrabold mb-4">
             Android App Development Cost in India
           </h2>
           <p className="ServiceSubHeading text-slate-500 text-lg">
@@ -22,10 +22,10 @@ export default function AppDevelopmentPricing() {
         <div className="TierDistributionGrid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {plans.map((plan, index) => (
             <div key={index} 
-                 className={`InvestmentModule bg-white border-2 border-slate-900 rounded-2xl p-8 flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl ${plan.highlight ? 'relative shadow-xl' : 'shadow-md'}`}>
+                 className={`InvestmentModule bg-white border-2 border-[#033a69] rounded-2xl p-8 flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl ${plan.highlight ? 'relative shadow-xl' : 'shadow-md'}`}>
               
               {plan.highlight && (
-                <div className="SelectionRibbon absolute -top-4 right-6 bg-slate-900 text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-widest">
+                <div className="SelectionRibbon absolute -top-4 right-6 bg-[#033a69] text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-widest">
                   Recommended
                 </div>
               )}
@@ -54,7 +54,7 @@ export default function AppDevelopmentPricing() {
               </ul>
 
               <a href="/contact" 
-                 className="ActionLink text-center py-4 bg-slate-900 text-white rounded-lg font-bold text-sm tracking-wide transition-all duration-300 hover:bg-slate-800 hover:shadow-lg active:scale-95">
+                 className="ActionLink text-center py-4 bg-[#033a69] text-white rounded-lg font-bold text-sm tracking-wide transition-all duration-300 hover:bg-[#b0e0e9] hover:text-[#000] hover:shadow-lg active:scale-95">
                 Contact Us Now
               </a>
             </div>

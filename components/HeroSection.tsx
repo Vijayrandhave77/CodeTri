@@ -41,7 +41,7 @@ export default function HeroSection() {
               href="/contact"
               className="px-8 py-3 rounded-xl font-semibold text-white bg-[#064268] hover:bg-[#032A43] transition shadow-lg shadow-[#06426833]"
             >
-              Get a Quote
+              Contact Us
             </Link>
 
             <Link

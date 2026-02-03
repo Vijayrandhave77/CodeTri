@@ -12,18 +12,19 @@ import {
 
 const ContactUs = () => {
   return (
-    <section className="bg-[#F5F9FF]">
+    <section className="contact-section">
       <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-12">
+        {/* Left */}
         <div>
-          <span className="text-sm font-semibold uppercase tracking-wide text-[#0B5ED7]">
+          <span className="contact-badge text-sm font-semibold uppercase tracking-wide">
             Get in Touch
           </span>
 
-          <h2 className="mt-3 text-4xl font-bold text-gray-900 leading-tight">
+          <h2 className="contact-heading mt-3 text-4xl font-bold leading-tight">
             Contact Our IT & Software Development Experts
           </h2>
 
-          <p className="mt-4 text-gray-600 max-w-lg text-sm leading-relaxed">
+          <p className="contact-text mt-4 max-w-lg text-lg leading-relaxed">
             Get in touch with Kodetri Technologies for reliable IT services,
             custom software development, web development, and digital solutions.
             Whether you are a startup or an established business, our expert
@@ -33,68 +34,48 @@ const ContactUs = () => {
           <div className="w-full h-px bg-gray-200 my-10" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            <div className="flex gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#E6F0FF] text-[#0B5ED7]">
-                <FaMapMarkerAlt />
+            {[
+              {
+                icon: <FaMapMarkerAlt />,
+                title: "Head Office",
+                text: "IT Services Company",
+              },
+              {
+                icon: <FaEnvelope />,
+                title: "Email Support",
+                text: "support@kodeti.com\nhello@kodeti.com",
+              },
+              {
+                icon: <FaPhoneAlt />,
+                title: "Let’s Talk",
+                text: "+91 98765 43210\n+91 98765 43211",
+              },
+              {
+                icon: <FaClock />,
+                title: "Working Hours",
+                text: "Monday – Friday\n09:00 AM – 05:00 PM",
+              },
+            ].map((item, i) => (
+              <div key={i} className="flex gap-4">
+                <div className="contact-icon-box w-12 h-12 flex items-center justify-center rounded-full">
+                  {item.icon}
+                </div>
+                <div>
+                  <h4 className="contact-label text-sm font-semibold uppercase">
+                    {item.title}
+                  </h4>
+                  <p className="contact-text text-sm whitespace-pre-line">
+                    {item.text}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 className="text-sm font-semibold text-gray-900 uppercase">
-                  Head Office
-                </h4>
-                <p className="text-sm text-gray-600">IT Services Company</p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#E6F0FF] text-[#0B5ED7]">
-                <FaEnvelope />
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-gray-900 uppercase">
-                  Email Support
-                </h4>
-                <p className="text-sm text-gray-600">
-                  support@kodeti.com <br />
-                  hello@kodeti.com
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#E6F0FF] text-[#0B5ED7]">
-                <FaPhoneAlt />
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-gray-900 uppercase">
-                  Let’s Talk
-                </h4>
-                <p className="text-sm text-gray-600">
-                  +91 98765 43210 <br />
-                  +91 98765 43211
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#E6F0FF] text-[#0B5ED7]">
-                <FaClock />
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-gray-900 uppercase">
-                  Working Hours
-                </h4>
-                <p className="text-sm text-gray-600">
-                  Monday – Friday <br />
-                  09:00 AM – 05:00 PM
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="w-full h-px bg-gray-200 my-10" />
 
           <div>
-            <p className="font-semibold text-gray-900 mb-4">
+            <p className="contact-label font-semibold mb-4">
               Connect With Us on Social Media
             </p>
             <div className="flex gap-4">
@@ -102,7 +83,7 @@ const ContactUs = () => {
                 (Icon, index) => (
                   <div
                     key={index}
-                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-sm text-[#0B5ED7] hover:bg-[#0B5ED7] hover:text-white transition cursor-pointer"
+                    className="contact-social w-10 h-10 flex items-center justify-center rounded-full shadow-sm cursor-pointer"
                   >
                     <Icon size={14} />
                   </div>
@@ -112,8 +93,9 @@ const ContactUs = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6">
+        {/* Right Form */}
+        <div className="contact-form rounded-2xl shadow-xl p-8">
+          <h3 className="contact-heading text-2xl font-bold mb-6">
             Request a Free Consultation
           </h3>
 
@@ -131,11 +113,11 @@ const ContactUs = () => {
               rows={4}
               placeholder="Message"
               className="md:col-span-2 input-field resize-none"
-            ></textarea>
+            />
 
             <button
               type="submit"
-              className="md:col-span-2 mt-2 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-[#0B5ED7] to-[#22D3EE] hover:opacity-90 transition"
+              className="contact-btn md:col-span-2 mt-2 py-3 rounded-full text-white font-semibold hover:opacity-90 transition"
             >
               Send Message
             </button>
@@ -143,31 +125,14 @@ const ContactUs = () => {
         </div>
       </div>
 
+      {/* Map */}
       <div className="w-full h-[420px] grayscale">
         <iframe
-          title="map"
-          src="https://www.google.com/maps?q=London&output=embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235526.95019136052!2d75.69868990981365!3d22.724204647147786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fcad1b410ddb%3A0x96ec4da356240f4!2sIndore%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1769433988059!5m2!1sen!2sin"
           className="w-full h-full border-0"
           loading="lazy"
-        ></iframe>
+        />
       </div>
-
-      <style>
-        {`
-          .input-field {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1px solid #dbeafe;
-            outline: none;
-            font-size: 14px;
-          }
-          .input-field:focus {
-            border-color: #0B5ED7;
-            box-shadow: 0 0 0 2px rgba(11,94,215,0.15);
-          }
-        `}
-      </style>
     </section>
   );
 };

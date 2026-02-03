@@ -21,15 +21,18 @@ export default function Blog() {
 
   return (
     <section className="p-5 pb-10">
-      <div className="text-center mb-10">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#064268]">
-          Stay Updated With Our Latest Blogs
-        </h2>
-        <p className="mt-3 text-[#555555] max-w-2xl mx-auto">
-          Explore expert insights, development guides, and the latest technology
+    
+
+        <div className="package-heading text-center mb-16">
+      <h2 className="package-title-heading">          Stay Updated With Our Latest Blogs
+</h2>
+          <p className="package-desc-heading">
+            Explore expert insights, development guides, and the latest technology
           trends from the team at Kodetri Technologies.
-        </p>
-      </div>
+          </p>
+          <span className="package-heading-line"></span>
+          
+        </div>
 
       <div className="grid md:grid-cols-3 gap-6">
         {blogs.map((blog, index) => (

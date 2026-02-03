@@ -9,7 +9,7 @@ const StaticWebsiteSection = ({heading,desc1,desc2,desc3,desc4}:any) => {
 
           {/* LEFT CONTENT */}
           <div className="lg:col-span-6">
-            <h2 className="text-3xl lg:text-4xl font-bold text-[#064268] mb-6">
+            <h2 className="text-3xl lg:text-4xl font-bold text-[#033a69] mb-6">
               {heading || "What is a Static Website?"}
             </h2>
 
