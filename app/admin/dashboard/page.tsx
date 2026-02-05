@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import Card from "../components/Card";
 
 const dummyContacts = [
@@ -14,25 +13,6 @@ const dummyPortfolio = [
 ];
 
 export default function DashboardPage() {
-  const [selectedContacts, setSelectedContacts] = useState<number[]>([]);
-  const [selectedPortfolio, setSelectedPortfolio] = useState<number[]>([]);
-
-  const toggleAll = (data: any[], selected: number[], setSelected: any) => {
-    if (selected.length === data.length) {
-      setSelected([]);
-    } else {
-      setSelected(data.map((item) => item.id));
-    }
-  };
-
-  const toggleOne = (id: number, selected: number[], setSelected: any) => {
-    setSelected(
-      selected.includes(id)
-        ? selected.filter((item) => item !== id)
-        : [...selected, id]
-    );
-  };
-
   return (
     <div className="space-y-6">
       {/* Top Cards */}
@@ -45,20 +25,11 @@ export default function DashboardPage() {
 
       {/* Tables */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Contact Table */}
+        {/* Contact Preview */}
         <div className="bg-white rounded-lg shadow-md overflow-hidden">
           <table className="min-w-full">
             <thead className="bg-primary-color text-white">
               <tr>
-                <th className="p-3">
-                  <input
-                    type="checkbox"
-                    checked={selectedContacts.length === dummyContacts.length}
-                    onChange={() =>
-                      toggleAll(dummyContacts, selectedContacts, setSelectedContacts)
-                    }
-                  />
-                </th>
                 <th className="p-3 text-left">Name</th>
                 <th className="p-3 text-left">Email</th>
                 <th className="p-3 text-left">Message</th>
@@ -67,15 +38,6 @@ export default function DashboardPage() {
             <tbody>
               {dummyContacts.map((item) => (
                 <tr key={item.id} className="border-b hover:bg-gray-50">
-                  <td className="p-3">
-                    <input
-                      type="checkbox"
-                      checked={selectedContacts.includes(item.id)}
-                      onChange={() =>
-                        toggleOne(item.id, selectedContacts, setSelectedContacts)
-                      }
-                    />
-                  </td>
                   <td className="p-3">{item.name}</td>
                   <td className="p-3">{item.email}</td>
                   <td className="p-3">{item.message}</td>
@@ -85,20 +47,11 @@ export default function DashboardPage() {
           </table>
         </div>
 
-        {/* Portfolio Table */}
+        {/* Portfolio Preview */}
         <div className="bg-white rounded-lg shadow-md overflow-hidden">
           <table className="min-w-full">
             <thead className="bg-primary-color text-white">
               <tr>
-                <th className="p-3">
-                  <input
-                    type="checkbox"
-                    checked={selectedPortfolio.length === dummyPortfolio.length}
-                    onChange={() =>
-                      toggleAll(dummyPortfolio, selectedPortfolio, setSelectedPortfolio)
-                    }
-                  />
-                </th>
                 <th className="p-3 text-left">Project</th>
                 <th className="p-3 text-left">Technology</th>
               </tr>
@@ -106,15 +59,6 @@ export default function DashboardPage() {
             <tbody>
               {dummyPortfolio.map((item) => (
                 <tr key={item.id} className="border-b hover:bg-gray-50">
-                  <td className="p-3">
-                    <input
-                      type="checkbox"
-                      checked={selectedPortfolio.includes(item.id)}
-                      onChange={() =>
-                        toggleOne(item.id, selectedPortfolio, setSelectedPortfolio)
-                      }
-                    />
-                  </td>
                   <td className="p-3">{item.title}</td>
                   <td className="p-3">{item.tech}</td>
                 </tr>

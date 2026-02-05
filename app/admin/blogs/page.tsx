@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
 
 const dummyBlogs = [
@@ -9,32 +10,76 @@ const dummyBlogs = [
 ];
 
 export default function BlogsPage() {
+  const [selected, setSelected] = useState<number[]>([]);
+
+  const toggleAll = () => {
+    setSelected(
+      selected.length === dummyBlogs.length
+        ? []
+        : dummyBlogs.map((b) => b.id)
+    );
+  };
+
+  const toggleOne = (id: number) => {
+    setSelected(
+      selected.includes(id)
+        ? selected.filter((i) => i !== id)
+        : [...selected, id]
+    );
+  };
+
   return (
     <div className="overflow-x-auto">
+      {/* Header */}
       <div className="mb-6 flex justify-between items-center">
         <h2 className="text-2xl font-semibold text-dark-color">Blogs</h2>
-        <a
-          href="/admin/blogs/create"
-          className="bg-primary-color hover:bg-primary-color/80 text-white px-4 py-2 rounded"
-        >
-          + Create Blog
-        </a>
+
+        <div className="flex gap-3">
+          {selected.length > 0 && (
+            <button className="admin-btn-danger">
+              Delete Selected ({selected.length})
+            </button>
+          )}
+
+          <a
+            href="/admin/blogs/create"
+            className="admin-btn"
+          >
+            + Create Blog
+          </a>
+        </div>
       </div>
 
+      {/* Table */}
       <table className="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
         <thead className="bg-primary-color text-white">
           <tr>
+            <th className="py-3 px-4">
+              <input
+                type="checkbox"
+                checked={selected.length === dummyBlogs.length}
+                onChange={toggleAll}
+              />
+            </th>
             <th className="py-3 px-6 text-left">Title</th>
             <th className="py-3 px-6 text-left">Date</th>
             <th className="py-3 px-6 text-center">Actions</th>
           </tr>
         </thead>
+
         <tbody>
           {dummyBlogs.map((blog) => (
             <tr key={blog.id} className="border-b hover:bg-gray-100">
+              <td className="py-3 px-4">
+                <input
+                  type="checkbox"
+                  checked={selected.includes(blog.id)}
+                  onChange={() => toggleOne(blog.id)}
+                />
+              </td>
               <td className="py-3 px-6">{blog.title}</td>
               <td className="py-3 px-6">{blog.date}</td>
-              <td className="py-3 px-6 text-center flex justify-center gap-2">
+              <td className="py-3 px-6 flex justify-center gap-3">
                 <button className="text-blue-600 hover:text-blue-800">
                   <FiEdit />
                 </button>

@@ -2147,3 +2147,40 @@ table thead th {
 .bg-gray-200 {
   background-color: #e2e8f0; /* Selected row highlight */
 }
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dropdown-menu {
+  display: none;
+}
+
+.dropdown.open .dropdown-menu {
+  display: block;
+}
+
+.submenu {
+  padding: 10px 48px;
+  cursor: pointer;
+}
+
+.submenu:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.submenu.trash {
+  color: #ffdddd;
+}
+
+.active {
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+}
