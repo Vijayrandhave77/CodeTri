@@ -9,6 +9,7 @@ import CommonBanner from "@/components/about-us/CommonBanner";
 import ServicesSection from "@/components/services/ServicesSection";
 import GetInTouch from "@/components/about-us/GetInTouch";
 import TrustedClients from "@/components/about-us/Trustedclient";
+import Whatwedo from "@/components/about-us/whatwedo";
 
 export default function page() {
   return (
@@ -24,7 +25,7 @@ export default function page() {
       <AboutCompany />
       <MissionVission />
       <TrustedClients/>
-      <ServicesSection />
+       <Whatwedo/>
       <GetInTouch />
     </div>
   );

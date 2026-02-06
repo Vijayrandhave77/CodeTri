@@ -10,14 +10,13 @@ export default function page() {
   return (
     <div>
       <CommonBanner 
-        title="About Us" 
-        imageUrl="/img/aboutbanner.png" 
+        title="Services" 
+        imageUrl="/img/banner.jpeg" 
         lineColor="border-green-500"
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
       />
       <ServicesSection />
-      <ServiceGrid />
     </div>
   );
 }

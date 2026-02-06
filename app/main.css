@@ -1,7 +1,16 @@
 :root {
   --primary-color: #033a69;
   --secondary-color: #b0e0e9;
+   --gradient-primary: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
 }
+
+
+
+
 
 /* package design */
 
@@ -40,7 +49,7 @@
   width: 70px;
   height: 4px;
   border-radius: 4px;
-  background: linear-gradient(to right, #064268, #9fd7e5);
+background-image: var(--gradient-primary);
 }
 
 /* Grid */
@@ -528,7 +537,7 @@
 
 /* BUTTON */
 .about-btn {
-  background: linear-gradient(90deg, #4f46e5, #38bdf8);
+  background: var(--gradient-primary);
   color: #fff;
   padding: 0.75rem 2.5rem;
   border-radius: 8px;
@@ -538,7 +547,7 @@
 
 .about-btn:hover {
   transform: translateY(-2px);
-  background: linear-gradient(90deg, #4338ca, #0ea5e9);
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
 }
 
 /* RESPONSIVE */
@@ -587,11 +596,8 @@
 
 /* FAQ Card */
 .faq-card {
-  background: linear-gradient(
-    136deg,
-    var(--primary-color),
-    var(--secondary-color)
-  );
+  background: var(--gradient-primary)
+  ;
   backdrop-filter: blur(12px);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
 }
@@ -618,7 +624,7 @@
 
 
 .tech-container {
-  background: radial-gradient(circle at center, var(--primary-color) 0%, #41b9ca 100%);
+  background: var(--gradient-primary);
   min-height: 100vh;
   width: 100%;
 }
@@ -706,11 +712,8 @@
   inset: 0;
   border-radius: 22px;
   border: 1.5px solid transparent;
-  background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.9),
-    rgba(99, 102, 241, 0.9)
-  ) border-box;
+  background: var(--gradient-primary)
+   border-box;
   -webkit-mask:
     linear-gradient(#fff 0 0) padding-box,
     linear-gradient(#fff 0 0);
@@ -791,11 +794,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
-    331deg,
-    var(--primary-color),
-    var(--secondary-color)
-  );
+  background: var(--gradient-primary)
+  ;
   color: #ffffff;
   font-size: 26px;
   margin-bottom: 18px;
@@ -916,7 +916,7 @@
   width: 28px;
   height: 10px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  background: var(--gradient-primary);
   transform: scale(1.05);
 }
 .service-section .swiper-horizontal{
@@ -1036,7 +1036,7 @@
 
 /* ================= CENTER CORE CARD ================= */
 .pp-core {
-  background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+  background: var(--gradient-primary);
   padding: 70px 40px;
   border-radius: 14px;
   color: #ffffff;
@@ -1416,11 +1416,7 @@
 
 /* Button */
 .contact-btn {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--secondary-color)
-  );
+  background: var(--gradient-primary);
 }
 
 /* faq page css */
@@ -1610,7 +1606,7 @@
 /* Section */
 .lds-section {
   position: relative;
-  padding: 60px 0;
+  padding: 80px 0;
   background: #ffffff;
   overflow: hidden;
 }
@@ -1660,7 +1656,7 @@ box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;  overflow: hidden;
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background: var(--gradient-primary);
   opacity: 0;
   transition: opacity 0.45s ease;
   z-index: 0;
@@ -1932,4 +1928,375 @@ box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;  overflow: hidden;
 
 .logo-heading{
   font-size: 35px !important;
+}
+
+/* wordpress development css */
+
+/* SECTION */
+.wpdev-section {
+  padding: 50px 0;
+  background: #ffffff;
+}
+
+.wpdev-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* GRID */
+.wpdev-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* IMAGE */
+.wpdev-image-wrap {
+  position: relative;
+  max-width: 480px;
+}
+
+.wpdev-image {
+  width: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* FLOAT CARD */
+.wpdev-float-card {
+  position: absolute;
+  bottom: -25px;
+  left: -25px;
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 6px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  animation: floatUp 1.2s ease;
+}
+
+.wpdev-float-card h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+.wpdev-float-card p {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.wpdev-stars {
+  color: #facc15;
+  font-size: 14px;
+}
+
+/* CONTENT */
+.wpdev-content {
+  max-width: 520px;
+}
+
+.wpdev-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.wpdev-desc {
+  font-size: 16px;
+  color: #475569;
+  margin-bottom: 14px;
+}
+
+
+/* BUTTON */
+.wpdev-btn {
+  margin-top: 24px;
+  background: var(--primary-color);
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.wpdev-btn:hover {
+  background: var(--secondary-color);
+  transform: translateY(-3px);
+  color: #000;
+}
+
+/* ANIMATION */
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .wpdev-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .wpdev-image-wrap {
+    margin: auto;
+  }
+
+  .wpdev-float-card {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* wordpress development service */
+
+
+
+/* SECTION */
+.wpds-section {
+  padding: 50px 0;
+  background: #f8fafc;
+}
+
+.wpds-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+
+
+/* GRID */
+.wpds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* CARD */
+.wpds-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 42px 28px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+
+  border-bottom: 4px solid var(--primary-color);
+}
+
+
+
+.wpds-card:hover::after {
+  width: 100%;
+}
+
+/* HOVER EFFECT */
+.wpds-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* ICON */
+.wpds-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color:var(--primary-color);
+}
+
+/* TEXT */
+.wpds-card h3 {
+  font-size: 20px;
+  color: var(--primary-color);
+  margin-bottom: 14px;
+}
+
+.wpds-card p {
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* wordpress development portfolio */
+
+/* WRAPPER */
+.wp-portfolio-wrapper {
+  padding: 50px 0;
+  background: #ffffff;
+}
+
+/* CONTAINER */
+.wp-portfolio-container {
+  max-width: 1200px;
+  margin: auto;
+  border-radius: 30px;
+  position: relative;
+}
+
+/* HEADER */
+.wp-portfolio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.wp-portfolio-header h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.3;
+}
+
+.wp-portfolio-header h2 span {
+  color: var(--primary-color);
+}
+
+
+
+/* SLIDER */
+.wp-portfolio-slider {
+  position: relative;
+}
+
+/* CARD */
+.wp-portfolio-card {
+  background: #ffffff;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid var(--primary-color);
+}
+
+.wp-portfolio-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+/* NAV BUTTONS */
+.wp-portfolio-prev,
+.wp-portfolio-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background: var(--primary-color);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  font-size: 18px;
+}
+
+.wp-portfolio-prev {
+  left: -24px;
+}
+
+.wp-portfolio-next {
+  right: -24px;
+}
+
+/* service page css */
+
+/* ===== Services Section ===== */
+.services-page-section {
+  background-color: #f8fafc;
+}
+
+.services-page-card {
+  background-color: #ffffff;
+  border-radius: 40px;
+  padding: 44px 32px;
+  border: 1.5px solid #cbd5e1;
+
+  /* ✅ CENTER FULL CONTENT */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.35s ease;
+}
+
+
+
+
+/* Hover state */
+.services-page-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary-color);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* ===== Icon ===== */
+.services-page-card__icon {
+  width: 64px;
+  height: 64px;
+  background: var(--gradient-primary);
+  color: #ffffff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+/* ===== Title ===== */
+.services-page-card__title {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+/* ===== Description ===== */
+.services-page-card__desc {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #000;
+  margin-bottom: 26px;
+}
+
+/* ===== Button ===== */
+.services-page-card__btn {
+  background-color: transparent;
+  color: var(--primary-color);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.services-page-card__btn:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
 }

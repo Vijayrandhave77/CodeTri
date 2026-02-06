@@ -5,7 +5,25 @@ const AndroidAppSection = () => {
     <section className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          
+            {/* RIGHT IMAGES */}
+          <div className="lg:col-span-6 relative">
+            <Image
+              src="/img/android-dev-main.jpg"
+              alt="Android App Development India"
+              width={600}
+              height={460}
+              className="rounded-2xl shadow-lg object-cover w-full"
+            />
+            <div className="absolute -bottom-10 -right-5 w-3/5 hidden lg:block">
+              <Image
+                src="/img/android-interface.jpg"
+                alt="Android Interface Design"
+                width={420}
+                height={260}
+                className="rounded-2xl shadow-xl object-cover border-4 border-white"
+              />
+            </div>
+          </div>
           {/* LEFT CONTENT */}
           <div className="lg:col-span-6">
             <h2 className="text-3xl lg:text-4xl font-bold text-[#033a69] mb-6">
@@ -39,25 +57,7 @@ const AndroidAppSection = () => {
             </p>
           </div>
 
-          {/* RIGHT IMAGES */}
-          <div className="lg:col-span-6 relative">
-            <Image
-              src="/img/android-dev-main.jpg"
-              alt="Android App Development India"
-              width={600}
-              height={460}
-              className="rounded-2xl shadow-lg object-cover w-full"
-            />
-            <div className="absolute -bottom-10 -right-5 w-3/5 hidden lg:block">
-              <Image
-                src="/img/android-interface.jpg"
-                alt="Android Interface Design"
-                width={420}
-                height={260}
-                className="rounded-2xl shadow-xl object-cover border-4 border-white"
-              />
-            </div>
-          </div>
+        
 
         </div>
       </div>

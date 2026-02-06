@@ -13,7 +13,7 @@ const logos = [
 
 const LogoDesignPortfolio = () => {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-10 bg-white">
         <div className="package-heading text-center mb-16">
           <h2 className="package-title-heading">Our Logo Design Portfolio
 </h2>

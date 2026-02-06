@@ -18,56 +18,65 @@ const suitedFor = [
 
 const StaticWebsiteSingleVisualTimeline = () => {
   return (
-    <section className="py-28 bg-gradient-to-b from-white to-slate-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-20">
+    <section className="py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-6">
 
-       {/* HEADER */}
-<div className="text-center max-w-3xl mx-auto mb-20">
-  <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">
-    Static Websites Are Ideal For
-  </h2>
-  <p className="mt-4 text-lg text-gray-600 leading-relaxed">
-    Businesses that value speed, security, and simplicity —
-    without the need for frequent content updates.
-  </p>
-</div>
-
+        {/* HEADER */}
+        <div className="text-center max-w-3xl mx-auto mb-28">
+          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">
+            Static Websites Are Ideal For
+          </h2>
+          <p className="mt-4 text-lg text-gray-600">
+            Businesses that value speed, security, and simplicity.
+          </p>
+        </div>
 
         {/* TIMELINE */}
         <div className="relative">
 
-          {/* MAIN LINE */}
-          <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-gradient-to-r from-sky-200 via-sky-500 to-sky-200" />
+          {/* HORIZONTAL LINE */}
+          <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-sky-300" />
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-24">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-10">
+
             {suitedFor.map((item, index) => {
               const isTop = index % 2 === 0;
-              return (
-                <div
-                  key={index}
-                  className={`relative flex flex-col items-center text-center ${
-                    isTop ? "-translate-y-12" : "translate-y-12"
-                  }`}
-                >
-                  {/* CONNECTOR */}
-                  <div
-                    className={`absolute ${
-                      isTop ? "bottom-[-40px]" : "top-[-40px]"
-                    } w-px h-10 bg-sky-300`}
-                  />
 
-                  {/* NODE */}
-                  <div className="relative">
-                    <div className="absolute inset-0 rounded-full bg-sky-400 blur-xl opacity-30" />
-                    <div className="relative w-16 h-16 rounded-full bg-sky-600 text-white flex items-center justify-center text-2xl shadow-xl">
+              return (
+                <div key={index} className="relative flex flex-col items-center">
+
+                  {/* TOP CONTENT */}
+                  {isTop && (
+                    <>
+                      <h3 className="mb-6 text-sm font-semibold text-gray-900 text-center max-w-[140px]">
+                        {item.title}
+                      </h3>
+
+                      {/* VERTICAL LINE */}
+                      <span className="absolute top-[40%] h-16 w-px bg-sky-300" />
+                    </>
+                  )}
+
+                  {/* ICON */}
+                  <div className="relative z-10">
+                    <div className="absolute inset-0 rounded-full bg-[#033a69] blur-xl opacity-30" />
+                    <div className="relative w-16 h-16 rounded-full bg-[#033a69] text-white flex items-center justify-center text-2xl shadow-lg">
                       {item.icon}
                     </div>
                   </div>
 
-                  {/* TITLE */}
-                  <h3 className="mt-6 text-base font-semibold text-gray-900 leading-tight">
-                    {item.title}
-                  </h3>
+                  {/* BOTTOM CONTENT */}
+                  {!isTop && (
+                    <>
+                      {/* VERTICAL LINE */}
+                      <span className="absolute bottom-[40%] h-16 w-px bg-sky-300" />
+
+                      <h3 className="mt-6 text-sm font-semibold text-gray-900 text-center max-w-[140px]">
+                        {item.title}
+                      </h3>
+                    </>
+                  )}
+
                 </div>
               );
             })}
