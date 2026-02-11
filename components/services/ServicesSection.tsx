@@ -70,11 +70,7 @@ const ServicesSection = () => {
     <section >
       <div className="max-w-7xl mx-auto px-4 py-20">
         <div className="text-center mb-16">
-<<<<<<< HEAD
-          <h2 className="text-4xl font-extrabold text-gray-900 tracking-tight">
-=======
           <h2 className="text-4xl font-extrabold text-gray-900 tracking-tight ">
->>>>>>> 6bc736c968bcc8e28da542d933037aa39d065c29
             What we do?
           </h2>
           <div className="mt-4 h-1 w-20 bg-[#0d6efd] mx-auto"></div>
