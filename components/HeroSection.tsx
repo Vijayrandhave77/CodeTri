@@ -39,14 +39,14 @@ export default function HeroSection() {
           <div className="mt-10 flex gap-6">
             <Link
               href="/contact"
-              className="px-8 py-3 rounded-xl font-semibold text-white bg-[#064268] hover:bg-[#032A43] transition shadow-lg shadow-[#06426833]"
+              className="px-6 py-2 md:px-8 md:py-3 rounded-xl font-semibold text-white bg-[#064268] hover:bg-[#032A43] transition shadow-lg shadow-[#06426833]"
             >
               Contact Us
             </Link>
 
             <Link
               href="/portfolio"
-              className="px-8 py-3 rounded-xl font-semibold text-[#064268] border border-[#064268] hover:bg-[#064268] hover:text-white transition shadow-md"
+              className="px-6 py-2 md:px-8 md:py-3 rounded-xl font-semibold text-[#064268] border border-[#064268] hover:bg-[#064268] hover:text-white transition shadow-md"
             >
               Our Work
             </Link>
