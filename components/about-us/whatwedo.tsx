@@ -32,34 +32,10 @@ const services = [
     icon: <Smartphone size={32} strokeWidth={1.5} />,
   },
   {
-    title: "IT Consulting",
-    description:
-      "We provide expert advice to help you navigate the complex technology landscape and optimize your operations.",
-    icon: <Handshake size={32} strokeWidth={1.5} />,
-  },
-  {
     title: "Graphic Designing",
     description:
       "Graphics deliver stronger than words; that's why we are here to showcase your ideas and elements.",
     icon: <Layers size={32} strokeWidth={1.5} />,
-  },
-  {
-    title: "Digital Marketing",
-    description:
-      "Online presence is not fruitful if it is not done in a proper manner. We deliver your business to your audience.",
-    icon: <TrendingUp size={32} strokeWidth={1.5} />,
-  },
-  {
-    title: "Data Analytics",
-    description:
-      "Turn your data into actionable insights to drive business growth and make informed strategic decisions.",
-    icon: <BarChart4 size={32} strokeWidth={1.5} />,
-  },
-  {
-    title: "Cyber Security",
-    description:
-      "One of our top priorities is implementing technology solutions which consider the cybersecurity risks.",
-    icon: <ShieldAlert size={32} strokeWidth={1.5} />,
   },
 ];
 
@@ -79,7 +55,7 @@ const Whatwedo = () => {
 
         {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-20 items-stretch">
-          {services.map((service, index) => {
+          {services.map((service: any, index: any) => {
             const isSelected = hoveredIndex === index;
 
             return (
