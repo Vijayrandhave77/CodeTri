@@ -37,7 +37,8 @@ export default function DashboardPage() {
             </thead>
             <tbody>
               {dummyContacts.map((item) => (
-                <tr key={item.id} className="border-b hover:bg-gray-50">
+                <tr key={item.id} className="border-b last:border-b-0 hover:bg-gray-50">
+
                   <td className="p-3">{item.name}</td>
                   <td className="p-3">{item.email}</td>
                   <td className="p-3">{item.message}</td>
@@ -58,7 +59,8 @@ export default function DashboardPage() {
             </thead>
             <tbody>
               {dummyPortfolio.map((item) => (
-                <tr key={item.id} className="border-b hover:bg-gray-50">
+                <tr key={item.id} className="border-b last:border-b-0 hover:bg-gray-50">
+
                   <td className="p-3">{item.title}</td>
                   <td className="p-3">{item.tech}</td>
                 </tr>

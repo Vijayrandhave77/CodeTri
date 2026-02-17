@@ -36,7 +36,7 @@ export default function PortfolioTrashPage() {
 
         <tbody>
           {trashPortfolio.map((item) => (
-            <tr key={item.id} className="border-b hover:bg-gray-100">
+            <tr key={item.id} className="border-b last:border-b-0 hover:bg-gray-100">
               <td className="px-4 text-center">
                 <input type="checkbox" />
               </td>
@@ -44,12 +44,12 @@ export default function PortfolioTrashPage() {
               <td className="py-3 px-6 text-gray-600">
                 {item.deletedAt}
               </td>
-              <td className="py-3 px-6 flex justify-center gap-4">
-                <button className="text-green-600 hover:text-green-800 flex items-center gap-1">
-                  <FiRotateCcw /> Restore
+              <td className="py-3 px-6 flex justify-center gap-3">
+                <button className="text-green-600">
+                  <FiRotateCcw />
                 </button>
-                <button className="text-red-600 hover:text-red-800 flex items-center gap-1">
-                  <FiTrash2 /> Delete
+                <button className="text-red-600">
+                  <FiTrash2 />
                 </button>
               </td>
             </tr>

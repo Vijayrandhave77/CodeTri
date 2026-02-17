@@ -19,7 +19,7 @@ export default function ContactTrashPage() {
       </h2>
 
       <table className="min-w-full bg-white shadow-md rounded-lg">
-        <thead className="bg-red-600 text-white">
+        <thead className="bg-primary-color text-white">
           <tr>
             <th className="py-3 px-4">
               <input type="checkbox" />
@@ -33,7 +33,7 @@ export default function ContactTrashPage() {
 
         <tbody>
           {trashContacts.map((item) => (
-            <tr key={item.id} className="border-b hover:bg-red-50">
+            <tr key={item.id} className="border-b last:border-b-0 hover:bg-red-50">
               <td className="px-4 text-center">
                 <input type="checkbox" />
               </td>

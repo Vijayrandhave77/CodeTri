@@ -66,7 +66,7 @@ export default function TrashBlogsPage() {
 
         <tbody>
           {trashedBlogs.map((blog) => (
-            <tr key={blog.id} className="border-b hover:bg-gray-100">
+            <tr key={blog.id} className="border-b last:border-b-0 hover:bg-gray-100">
               <td className="py-3 px-4 text-center">
                 <input
                   type="checkbox"
