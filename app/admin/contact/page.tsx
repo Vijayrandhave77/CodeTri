@@ -20,7 +20,7 @@ export default function ContactPage() {
         </thead>
         <tbody>
           {dummyContacts.map((contact) => (
-            <tr key={contact.id} className="border-b hover:bg-gray-100">
+            <tr key={contact.id} className="border-b last:border-b-0 hover:bg-gray-100">
               <td className="py-3 px-6">{contact.name}</td>
               <td className="py-3 px-6">{contact.email}</td>
               <td className="py-3 px-6">{contact.message}</td>

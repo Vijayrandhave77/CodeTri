@@ -54,7 +54,7 @@ export default function BlogsPage() {
       <table className="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
         <thead className="bg-primary-color text-white">
           <tr>
-            <th className="py-3 px-4">
+            <th className="py-3 px-4 text-left">
               <input
                 type="checkbox"
                 checked={selected.length === dummyBlogs.length}
@@ -69,7 +69,8 @@ export default function BlogsPage() {
 
         <tbody>
           {dummyBlogs.map((blog) => (
-            <tr key={blog.id} className="border-b hover:bg-gray-100">
+           <tr key={blog.id} className="border-b last:border-b-0 hover:bg-gray-50">
+
               <td className="py-3 px-4">
                 <input
                   type="checkbox"

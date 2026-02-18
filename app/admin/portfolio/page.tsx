@@ -43,7 +43,7 @@ export default function PortfolioPage() {
 
         <tbody>
           {dummyPortfolio.map((item) => (
-            <tr key={item.id} className="border-b hover:bg-gray-50">
+            <tr key={item.id} className="border-b last:border-b-0 hover:bg-gray-50">
               <td className="px-4 text-center">
                 <input
                   type="checkbox"

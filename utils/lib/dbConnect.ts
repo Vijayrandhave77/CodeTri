@@ -1,21 +1,41 @@
+// import mongoose from "mongoose";
+
+// export default async function dbConnect() {
+//   mongoose.connect(
+//     `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASS}@kodetritechnologies.o4cvr9a.mongodb.net/${process.env.DB_NAME}?retryWrites=true&w=majority&appName=Kodetritechnologies`,
+
+//   );
+
+//   const db = mongoose.connection;
+
+//   db.on("connected", () => {
+//     console.log("mongodb server is connected");
+//   });
+
+//   db.on("error", (err) => {
+//     console.log(err);
+//   });
+
+//   db.on("disconnected", () => {
+//     console.log("mongodb server is disconnected");
+//   });
+// }
 import mongoose from "mongoose";
 
+let isConnected = false;
+
 export default async function dbConnect() {
-  mongoose.connect(
-    `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASS}@kodetritechnologies.o4cvr9a.mongodb.net/${process.env.DB_NAME}?retryWrites=true&w=majority&appName=Kodetritechnologies`,
-  );
+  if (isConnected) return;
 
-  const db = mongoose.connection;
+  try {
+    const db = await mongoose.connect(
+      "mongodb://127.0.0.1:27017/kodetri"
+    );
 
-  db.on("connected", () => {
-    console.log("mongodb server is connected");
-  });
+    isConnected = db.connections[0].readyState === 1;
 
-  db.on("error", (err) => {
-    console.log(err);
-  });
-
-  db.on("disconnected", () => {
-    console.log("mongodb server is disconnected");
-  });
+    console.log("MongoDB Local Connected ✅");
+  } catch (error) {
+    console.error("MongoDB Local Connection Error ❌", error);
+  }
 }
