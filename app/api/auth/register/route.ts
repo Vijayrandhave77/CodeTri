@@ -43,8 +43,6 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-
-    // Check if admin already exists
     const existingAdmin = await Admin.findOne({ email });
 
     if (existingAdmin) {
@@ -54,11 +52,10 @@ export async function POST(req: Request) {
       );
     }
 
-    // Create admin
     const newAdmin = await Admin.create({
       name,
       email,
-      password, // hashed automatically by pre-save hook
+      password, 
     });
 
     return NextResponse.json({

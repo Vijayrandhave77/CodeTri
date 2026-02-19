@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { generateToken} from "@/utils/lib/jwt";
+import { generateToken } from "@/utils/lib/jwt";
 import dbConnect from "@/utils/lib/dbConnect";
 import Admin from "@/models/Admin";
+
 export async function POST(req: Request) {
   await dbConnect();
 
@@ -29,12 +30,13 @@ export async function POST(req: Request) {
     },
   });
 
-  response.cookies.set("adminToken", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-  });
+ response.cookies.set("adminToken", token, {
+  httpOnly: true,
+  secure: false, // keep false in development
+  sameSite: "lax",
+  path: "/",
+});
+
 
   return response;
 }
