@@ -1,26 +1,126 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
-
-const dummyBlogs = [
-  { id: 1, title: "My First Blog", date: "2026-02-01" },
-  { id: 2, title: "React Tips", date: "2026-02-02" },
-  { id: 3, title: "Next.js Admin Panel", date: "2026-02-03" },
-];
+type Blog = {
+  _id: string;
+  title: string;
+  content: string;
+  meta_title?: string;
+  meta_description?: string;
+  slug?: string;
+  tags?: string;
+  category?: string;
+  image?: string;
+};
 
 export default function BlogsPage() {
-  const [selected, setSelected] = useState<number[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
+
+    const [blogs, setBlogs] = useState<Blog[]>([]);
+    const router = useRouter();
+    useEffect(() => {
+      const getallblog = async () => {
+        try {
+          const res = await fetch("/api/blog");
+          const data = await res.json();
+          console.log("API data:", data);
+          setBlogs(data.data);
+        } catch (error) {
+          console.error("Error fetching blogs:", error);
+        }
+      };
+      getallblog(); // ✅ CALL IT
+    }, []);
+
+const handleDelete = async (id: string) => {
+  const confirmDelete = confirm("Are you sure you want to delete this blog?");
+  if (!confirmDelete) return;
+
+  try {
+    const res = await fetch(`/api/blog/${id}`, {
+      method: "DELETE",
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.message || "Delete failed");
+      return;
+    }
+
+    // ✅ Remove blog instantly from UI
+    setBlogs((prevBlogs) =>
+      prevBlogs.filter((blog) => blog._id !== id)
+    );
+
+    alert("Blog deleted successfully");
+
+  } catch (error) {
+    console.error(error);
+    alert("Something went wrong");
+  }
+};
+
+
+
+    // console.log("blogs", blogs)
+
+      const handleEdit = (id: number) =>{
+        router.push(`/admin/blogs/edit/${id}`);
+      }
+const handleBulkDelete = async () => {
+  if (selected.length === 0) return;
+
+  const confirmDelete = confirm(
+    `Delete ${selected.length} selected blogs?`
+  );
+  if (!confirmDelete) return;
+
+  try {
+    const res = await fetch("/api/blog/bulk-delete", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ids: selected,
+        action: "delete", // soft delete
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.message || "Bulk delete failed");
+      return;
+    }
+
+    // ✅ Instantly remove from UI
+    setBlogs((prev) =>
+      prev.filter((blog) => !selected.includes(blog._id))
+    );
+
+    setSelected([]);
+
+  } catch (error) {
+    console.error(error);
+    alert("Something went wrong");
+  }
+};
 
   const toggleAll = () => {
-    setSelected(
-      selected.length === dummyBlogs.length
-        ? []
-        : dummyBlogs.map((b) => b.id)
-    );
-  };
+  setSelected(
+    selected.length === blogs.length
+      ? []
+      : blogs.map((b) => b._id)
+  );
+};
 
-  const toggleOne = (id: number) => {
+
+  const toggleOne = (id: string) => {
+
     setSelected(
       selected.includes(id)
         ? selected.filter((i) => i !== id)
@@ -36,10 +136,14 @@ export default function BlogsPage() {
 
         <div className="flex gap-3">
           {selected.length > 0 && (
-            <button className="admin-btn-danger">
+            <button
+              onClick={handleBulkDelete}
+              className="admin-btn-danger"
+            >
               Delete Selected ({selected.length})
             </button>
           )}
+
 
           <a
             href="/admin/blogs/create"
@@ -57,7 +161,7 @@ export default function BlogsPage() {
             <th className="py-3 px-4 text-left">
               <input
                 type="checkbox"
-                checked={selected.length === dummyBlogs.length}
+                checked={selected.length === blogs.length}
                 onChange={toggleAll}
               />
             </th>
@@ -68,29 +172,31 @@ export default function BlogsPage() {
         </thead>
 
         <tbody>
-          {dummyBlogs.map((blog) => (
-           <tr key={blog.id} className="border-b last:border-b-0 hover:bg-gray-50">
-
+          {blogs.map((blog: any) => (
+            <tr key={blog._id} className="border-b last:border-b-0 hover:bg-gray-50">
               <td className="py-3 px-4">
                 <input
                   type="checkbox"
-                  checked={selected.includes(blog.id)}
-                  onChange={() => toggleOne(blog.id)}
+                  checked={selected.includes(blog._id)}
+                  onChange={() => toggleOne(blog._id)}
                 />
               </td>
               <td className="py-3 px-6">{blog.title}</td>
-              <td className="py-3 px-6">{blog.date}</td>
+              <td className="py-3 px-6">
+                {new Date(blog.createdAt).toLocaleDateString()}
+              </td>
               <td className="py-3 px-6 flex justify-center gap-3">
-                <button className="text-blue-600 hover:text-blue-800">
+                <button className="text-blue-600 hover:text-blue-800" onClick={() => handleEdit(blog._id)}>
                   <FiEdit />
                 </button>
-                <button className="text-red-600 hover:text-red-800">
+                <button className="text-red-600 hover:text-red-800"  onClick={() => handleDelete(blog._id)}>
                   <FiTrash2 />
                 </button>
               </td>
             </tr>
           ))}
         </tbody>
+
       </table>
     </div>
   );
