@@ -77,7 +77,32 @@ export async function POST(req: Request) {
   }
 }
 
+export async function GET(req: Request) {
+  try {
+    await dbConnect();
 
+    const { searchParams } = new URL(req.url);
+    const trash = searchParams.get("trash");
+
+    let blogs;
+
+    if (trash === "true") {
+      // ✅ Only trashed blogs
+      blogs = await Blog.find({ deletedAt: { $ne: null } }).sort({ deletedAt: -1 });
+    } else {
+      // ✅ Normal blogs
+      blogs = await Blog.find({ deletedAt: null }).sort({ createdAt: -1 });
+    }
+
+    return NextResponse.json({ data: blogs }, { status: 200 });
+
+  } catch (error) {
+    return NextResponse.json(
+      { message: "Error fetching blogs" },
+      { status: 500 }
+    );
+  }
+}
 
 
 
@@ -139,22 +164,4 @@ export async function POST(req: Request) {
 //   }
 // }
 
-export async function GET() {
-  try {
-    await dbConnect();
 
-    const blogs = await Blog.find({ deletedAt: null });
-
-    return NextResponse.json({
-      success: true,
-      data: blogs,
-    });
-  } catch (error: any) {
-    console.error("BLOG FETCH ERROR 👉", error);
-
-    return NextResponse.json(
-      { success: false, message: "Failed to fetch blogs" },
-      { status: 500 }
-    );
-  }
-}

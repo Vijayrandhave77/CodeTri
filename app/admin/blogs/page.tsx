@@ -16,9 +16,9 @@ type Blog = {
 };
 
 export default function BlogsPage() {
-  const [selected, setSelected] = useState<number[]>([]);
-    const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
 
+    const [blogs, setBlogs] = useState<Blog[]>([]);
     const router = useRouter();
     useEffect(() => {
       const getallblog = async () => {
@@ -70,16 +70,57 @@ const handleDelete = async (id: string) => {
       const handleEdit = (id: number) =>{
         router.push(`/admin/blogs/edit/${id}`);
       }
+const handleBulkDelete = async () => {
+  if (selected.length === 0) return;
+
+  const confirmDelete = confirm(
+    `Delete ${selected.length} selected blogs?`
+  );
+  if (!confirmDelete) return;
+
+  try {
+    const res = await fetch("/api/blog/bulk-delete", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ids: selected,
+        action: "delete", // soft delete
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.message || "Bulk delete failed");
+      return;
+    }
+
+    // ✅ Instantly remove from UI
+    setBlogs((prev) =>
+      prev.filter((blog) => !selected.includes(blog._id))
+    );
+
+    setSelected([]);
+
+  } catch (error) {
+    console.error(error);
+    alert("Something went wrong");
+  }
+};
 
   const toggleAll = () => {
-    setSelected(
-      selected.length === blogs.length
-        ? []
-        : blogs.map((b: any) => b._id)
-    );
-  };
+  setSelected(
+    selected.length === blogs.length
+      ? []
+      : blogs.map((b) => b._id)
+  );
+};
 
-  const toggleOne = (id: number) => {
+
+  const toggleOne = (id: string) => {
+
     setSelected(
       selected.includes(id)
         ? selected.filter((i) => i !== id)
@@ -95,10 +136,14 @@ const handleDelete = async (id: string) => {
 
         <div className="flex gap-3">
           {selected.length > 0 && (
-            <button className="admin-btn-danger">
+            <button
+              onClick={handleBulkDelete}
+              className="admin-btn-danger"
+            >
               Delete Selected ({selected.length})
             </button>
           )}
+
 
           <a
             href="/admin/blogs/create"
