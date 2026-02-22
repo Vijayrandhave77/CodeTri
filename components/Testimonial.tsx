@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 
 const testimonials = [
   {
@@ -49,6 +49,14 @@ export default function Testimonial() {
     []
   );
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      next();
+    }, 5000); // Change testimonial every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [next]);
+
   return (
     <section className="py-20">
       <div className="max-w-7xl mx-auto px-4 lg:px-6">
@@ -82,14 +90,15 @@ export default function Testimonial() {
           <div data-aos="fade-right" className="relative flex flex-col items-center lg:items-start">
             <div className="bg-gradient-to-b from-[#E3F0FF] to-[#B8DCFF] rounded-2xl p-4 shadow-xl">
               <div className="bg-white p-3 rounded-xl">
-                <Image
-                  src={testimonials[active].image}
-                  alt={testimonials[active].name}
-                  width={260}
-                  height={300}
-                  priority
-                  className="h-[300px] w-[260px] rounded-lg object-cover"
-                />
+                <div className="relative h-[300px] w-[260px] rounded-lg overflow-hidden">
+                  <Image
+                    src={testimonials[active].image}
+                    alt={testimonials[active].name}
+                    fill
+                    priority
+                    className="object-cover"
+                  />
+                </div>
               </div>
 
               <div className="text-center mt-3">
@@ -132,13 +141,14 @@ export default function Testimonial() {
                       : "border-gray-200 opacity-70"
                     }`}
                 >
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    width={80}
-                    height={80}
-                    className="object-cover"
-                  />
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
                 </button>
               ))}
             </div>

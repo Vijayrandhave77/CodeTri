@@ -76,11 +76,18 @@ export default function Faq() {
                   </span>
                 </button>
 
-                {activeIndex === index && (
-                  <p className="mt-3 px-2 text-sm leading-relaxed text-white/90">
-                    {item.a}
-                  </p>
-                )}
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${activeIndex === index
+                      ? "grid-rows-[1fr] opacity-100 mt-3"
+                      : "grid-rows-[0fr] opacity-0 mt-0"
+                    }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-2 text-sm leading-relaxed text-white/90">
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
