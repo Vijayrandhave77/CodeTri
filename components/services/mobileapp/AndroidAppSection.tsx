@@ -8,7 +8,7 @@ const AndroidAppSection = () => {
             {/* RIGHT IMAGES */}
           <div className="lg:col-span-6 relative">
             <Image
-              src="/img/android-dev-main.jpg"
+              src="/img/anroid.jpg"
               alt="Android App Development India"
               width={600}
               height={460}
@@ -16,7 +16,7 @@ const AndroidAppSection = () => {
             />
             <div className="absolute -bottom-10 -right-5 w-3/5 hidden lg:block">
               <Image
-                src="/img/android-interface.jpg"
+                src="/img/anroid3.jpg"
                 alt="Android Interface Design"
                 width={420}
                 height={260}

@@ -41,7 +41,7 @@ const IPhoneAppSection = () => {
           {/* RIGHT IMAGES */}
           <div className="lg:col-span-6 relative">
             <Image
-              src="/img/iphone-dev-main.jpg" 
+              src="/img/iphoneapp.jpg" 
               alt="iPhone App Development"
               width={600}
               height={460}
@@ -49,7 +49,7 @@ const IPhoneAppSection = () => {
             />
             <div className="absolute -bottom-10 -right-5 w-3/5 hidden lg:block">
               <Image
-                src="/img/ios-ui-design.jpg"
+                src="/img/iphone-2.jpg"
                 alt="iOS Design"
                 width={420}
                 height={260}

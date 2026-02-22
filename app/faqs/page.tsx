@@ -1,113 +1,139 @@
-"use client";
-
+"use client"
 import CommonBanner from "@/components/about-us/CommonBanner";
 import { useState } from "react";
 
+export default function FAQPageSection() {
+  const [activeFAQ, setActiveFAQ] = useState(null);
+
 const faqData = [
   {
-    title: "Online Marketing Questions",
-    icon: "https://cdn-icons-png.flaticon.com/512/2983/2983788.png",
-    questions: [
-      {
-        q: "What is the best way to increase website traffic?",
-        a: "SEO, content marketing, PPC advertising, and social media together increase quality traffic.",
-      },
-      {
-        q: "How can online marketing improve lead generation?",
-        a: "Targeted campaigns, landing pages, analytics, and automation improve lead quality.",
-      },
-    ],
+    question: "What services does your IT company provide?",
+    answer:
+      "We provide web development, mobile app development, UI/UX design, custom software development, e-commerce solutions, and website maintenance services.",
   },
   {
-    title: "Web Development Questions",
-    icon: "https://cdn-icons-png.flaticon.com/512/841/841364.png",
-    questions: [
-      {
-        q: "Which technologies do you use?",
-        a: "We use React, Next.js, Node.js, MongoDB, and modern frameworks.",
-      },
-      {
-        q: "Do you provide custom admin dashboards?",
-        a: "Yes, we design scalable and secure custom dashboards.",
-      },
-    ],
+    question: "Which technologies do you specialize in?",
+    answer:
+      "We specialize in modern technologies including React.js, Next.js, Node.js, Express.js, MongoDB, WordPress, and cloud-based solutions.",
+  },
+  {
+    question: "Do you develop custom websites?",
+    answer:
+      "Yes, we design and develop fully customized websites tailored to your business goals, branding, and target audience.",
+  },
+  {
+    question: "Do you build e-commerce websites?",
+    answer:
+      "Yes, we build secure and scalable e-commerce websites with payment gateway integration, product management, and user-friendly admin panels.",
+  },
+  {
+    question: "Can you redesign my existing website?",
+    answer:
+      "Absolutely. We can redesign your existing website to improve performance, UI/UX, responsiveness, and SEO optimization.",
+  },
+  {
+    question: "Do you provide SEO-friendly websites?",
+    answer:
+      "Yes, all our websites follow SEO best practices including optimized structure, fast loading speed, mobile responsiveness, and clean code.",
+  },
+  {
+    question: "How long does it take to develop a website?",
+    answer:
+      "The timeline depends on the project complexity. A basic website may take 1–2 weeks, while complex or custom platforms may take 4–8 weeks or more.",
+  },
+  {
+    question: "Do you offer website maintenance and support?",
+    answer:
+      "Yes, we provide ongoing maintenance, security updates, bug fixes, and performance optimization services.",
+  },
+  {
+    question: "Will my website be mobile responsive?",
+    answer:
+      "Yes, every website we develop is fully responsive and optimized for mobile, tablet, and desktop devices.",
+  },
+  {
+    question: "Do you provide hosting and domain services?",
+    answer:
+      "Yes, we assist with domain registration, hosting setup, and server configuration to ensure smooth website deployment.",
+  },
+  {
+    question: "Can you develop mobile applications?",
+    answer:
+      "Yes, we develop high-performance mobile applications for Android and iOS platforms using modern frameworks.",
+  },
+  {
+    question: "How much does a website development project cost?",
+    answer:
+      "The cost depends on features, design complexity, and project scope. Contact us for a customized quotation based on your requirements.",
+  },
+  {
+    question: "Do you sign NDA for projects?",
+    answer:
+      "Yes, we respect client confidentiality and are happy to sign a Non-Disclosure Agreement (NDA) before starting the project.",
+  },
+  {
+    question: "How can I start a project with your company?",
+    answer:
+      "You can contact us through our website’s contact form, email, or phone. Our team will schedule a consultation to understand your requirements.",
   },
 ];
 
-export default function FAQPage() {
-  const [open, setOpen] = useState<string | null>(null);
-
-  const toggle = (key: string) => {
-    setOpen(open === key ? null : key);
+  const handleFAQToggle = (index) => {
+    setActiveFAQ(activeFAQ === index ? null : index);
   };
 
   return (
     <>
-      <CommonBanner
-        title="Faq's"
-        imageUrl="/img/banner.jpeg"
-        lineColor="border-primary"
+    <CommonBanner 
+        title="Faq's" 
+        imageUrl="/img/banner.jpeg" 
+        lineColor="border-green-500"
         height="h-[400px]"
-        subtitle="We are dedicated to providing the best service with our professional team."
+        subtitle=" We are dedicated to providing the best service with our professional team."
       />
+    <section className="faq-page-section">
+      <div className="faq-page-container">
+        <div className="faq-page-header">
+          <span className="faq-page-badge">
+            KODETRI TECHNOLOGIES
+          </span>
+          <h2 className="faq-page-title">
+            Frequently Asked Questions
+          </h2>
+        </div>
 
-      <section className="faq-page py-24">
-        <div className="max-w-5xl mx-auto px-5 space-y-20">
-          {faqData.map((section, sIdx) => (
-            <div key={sIdx} className="faq-page-card">
-              {/* Header */}
-              <div className="faq-page-header">
-                <div className="flex items-center gap-4">
-                  <div className="faq-page-icon">
-                    <img src={section.icon} alt="" />
-                  </div>
-                  <h3>{section.title}</h3>
+        <div className="faq-page-list">
+          {faqData.map((item, index) => (
+            <div
+              key={index}
+              className={`faq-page-item ${
+                activeFAQ === index ? "faq-page-item-active" : ""
+              }`}
+            >
+              <div
+                className="faq-page-question-row"
+                onClick={() => handleFAQToggle(index)}
+              >
+                <p className="faq-page-question-text">
+                  {item.question}
+                </p>
+                <span className="faq-page-toggle-icon">
+                  {activeFAQ === index ? "-" : "+"}
+                </span>
+              </div>
+
+              {activeFAQ === index && (
+                <div className="faq-page-answer">
+                  <p className="faq-page-answer-text">
+                    {item.answer}
+                  </p>
                 </div>
-                <span className="faq-page-plus">+</span>
-              </div>
-
-              {/* Body */}
-              <div className="faq-page-body">
-                {section.questions.map((item, qIdx) => {
-                  const key = `${sIdx}-${qIdx}`;
-                  const isOpen = open === key;
-
-                  return (
-                    <div key={key} className="faq-page-item">
-                      <button
-                        onClick={() => toggle(key)}
-                        className="faq-page-question"
-                      >
-                        <span>{item.q}</span>
-                        <span
-                          className={`faq-page-toggle ${
-                            isOpen ? "open" : ""
-                          }`}
-                        >
-                          {isOpen ? "−" : "+"}
-                        </span>
-                      </button>
-
-                      {isOpen && (
-                        <p className="faq-page-answer">{item.a}</p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              )}
             </div>
           ))}
-
-          {/* CTA */}
-          <div className="faq-page-cta">
-            <p>
-              Can’t find the answer?{" "}
-              <span>Contact us for more info.</span>
-            </p>
-            <button>Contact Us →</button>
-          </div>
         </div>
-      </section>
+      </div>
+    </section>
     </>
   );
 }

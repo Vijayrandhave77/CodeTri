@@ -26,7 +26,8 @@ const CommonBanner = ({
       </div>
 
       
-      <div className="container mx-auto px-10 relative z-10">
+      <div className="container mx-auto px-3 md:px-10
+ relative z-10">
         <div className="max-w-lg">
           <h1 className="text-4xl md:text-4xl font-bold text-gray-800 mb-4">
             {title}
@@ -35,7 +36,7 @@ const CommonBanner = ({
           
           <div className={`banner-border w-24 border-t-4 ${lineColor}`}></div>
           
-          <p className="mt-4 text-gray-600 text-lg">
+          <p className="mt-4 text-gray-600 text-lg banner-text">
            {subtitle}
           </p>
         </div>

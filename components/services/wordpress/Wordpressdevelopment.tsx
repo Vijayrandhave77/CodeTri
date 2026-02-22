@@ -10,7 +10,7 @@ const Wordpressdevelopment = () => {
           {/* IMAGE COLUMN */}
           <div className="wpdev-image-wrap">
             <img
-              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+              src="/img/wordpress.jpg"
               alt="WordPress Team Discussion"
               className="wpdev-image"
             />
