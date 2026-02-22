@@ -1,8 +1,9 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Calendar, User, Tag } from "lucide-react";
 import Link from "next/link";
+import Pagination from "@/components/Common/Pagination";
 
 const blogs = [
   {
@@ -29,9 +30,50 @@ const blogs = [
     date: "Dec 05, 2025",
     slug: "cyber-security-startups"
   },
+  {
+    tag: "Strategy",
+    title: "Strategic Planning for Technical Debt Management",
+    image: "https://images.unsplash.com/photo-1454165833767-0e96ef69c331?q=80&w=1200",
+    author: "Priya Das",
+    date: "Jan 10, 2026",
+    slug: "strategic-planning-tech-debt"
+  },
+  {
+    tag: "Cloud",
+    title: "Migrating to Serverless: A Practical Guide for Enterprises",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200",
+    author: "Siddharth Malhotra",
+    date: "Feb 02, 2026",
+    slug: "migrating-to-serverless"
+  },
+  {
+    tag: "UI/UX",
+    title: "The Psychology of Color in Enterprise Software",
+    image: "https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?q=80&w=1200",
+    author: "Ananya Iyer",
+    date: "Feb 15, 2026",
+    slug: "psychology-of-color-ui"
+  },
+  {
+    tag: "Mobile",
+    title: "React Native vs Flutter: Choosing the Right Stack for 2026",
+    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200",
+    author: "Rohan Kapoor",
+    date: "Mar 01, 2026",
+    slug: "react-native-vs-flutter-2026"
+  },
 ];
 
 const Blogcard = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
+
+  const totalPages = Math.ceil(blogs.length / itemsPerPage);
+  const currentBlogs = blogs.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   return (
     <section className="py-24 bg-gray-50 relative overflow-hidden">
       {/* Decorative Elements */}
@@ -50,7 +92,7 @@ const Blogcard = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {blogs.map((blog, index) => (
+          {currentBlogs.map((blog, index) => (
             <article
               key={index}
               className="group bg-white rounded-[2rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.12)] transition-all duration-500 hover:-translate-y-3 flex flex-col h-full"
@@ -115,11 +157,16 @@ const Blogcard = () => {
           ))}
         </div>
 
-        <div className="mt-20 text-center" data-aos="fade-up">
-          <button className="px-12 py-5 bg-[#064268] text-white font-bold rounded-2xl shadow-xl hover:bg-[#4DB7FF] transition-all duration-300 hover:shadow-[#4DB7FF]/40 active:scale-95 group">
-            Explore More Articles
-            <span className="inline-block ml-3 transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </button>
+        {/* Pagination */}
+        <div data-aos="fade-up">
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={(page) => {
+              setCurrentPage(page);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         </div>
       </div>
     </section>

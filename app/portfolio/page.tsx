@@ -1,8 +1,9 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import CommonBanner from "@/components/about-us/CommonBanner";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import Pagination from "@/components/Common/Pagination";
 
 const portfolioPageProjects = [
   {
@@ -35,9 +36,28 @@ const portfolioPageProjects = [
     category: "LMS, Web Application",
     image: "/img/static.webp",
   },
+  {
+    title: "Travel Booking System",
+    category: "Web Development, API Integration",
+    image: "/img/static.webp",
+  },
+  {
+    title: "FinTech Dashboard",
+    category: "React, Data Analysis",
+    image: "/img/static.webp",
+  },
 ];
 
 const PortfolioSection = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
+
+  const totalPages = Math.ceil(portfolioPageProjects.length / itemsPerPage);
+  const currentProjects = portfolioPageProjects.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   return (
     <div className="bg-white">
       <CommonBanner
@@ -65,7 +85,7 @@ const PortfolioSection = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {portfolioPageProjects.map((item, index) => (
+            {currentProjects.map((item, index) => (
               <div
                 key={index}
                 className="group relative bg-white rounded-[2rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.05)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.15)] transition-all duration-500 hover:-translate-y-3 cursor-pointer"
@@ -127,11 +147,15 @@ const PortfolioSection = () => {
             ))}
           </div>
 
-          <div className="mt-20 text-center" data-aos="fade-up">
-            <button className="px-12 py-5 bg-[#064268] text-white font-bold rounded-2xl shadow-xl hover:bg-[#4DB7FF] transition-all duration-300 hover:shadow-[#4DB7FF]/40 active:scale-95 group">
-              View All Projects
-              <span className="inline-block ml-3 transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </button>
+          <div data-aos="fade-up">
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={(page) => {
+                setCurrentPage(page);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
           </div>
         </div>
       </section>
