@@ -1,120 +1,88 @@
+"use client";
 import React from "react";
 
 const StaticWebsitePricing = () => {
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
+  const tiers = ["Basic", "Business", "Professional", "Creative", "Extra Creative"];
+  const pricingData = [
+    { label: "Price", values: ["₹2,990", "₹6,990", "₹14,990", "₹29,990", "₹59,990"], isHighlight: true },
+    { label: "Design Quality", values: ["Basic", "Business", "Professional", "Creative", "Highly Animated"] },
+    { label: "Home Page", values: ["✔", "✔", "✔", "✔", "✔"] },
+    { label: "Number of Pages", values: ["5", "7", "15", "15", "15"] },
+    { label: "Navigation System", values: ["✔", "✔", "✔", "✔", "✔"] },
+    { label: "Domain", values: ["—", ".in", ".com / .in / .net", ".com / .in / .net / .org", ".com / .in / .net / .org"] },
+    { label: "Web Space (1 Year)", values: ["100 MB", "1 GB", "5 GB", "Unlimited", "Unlimited"] },
+    { label: "Email Accounts", values: ["1", "1", "2", "5", "5"] },
+    { label: "Inquiry Page", values: ["1", "1", "1", "1", "1"] },
+    { label: "Mobile & Tablet Friendly", values: ["—", "✔", "✔", "✔", "✔"] },
+    { label: "Social Media Integration", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "Google Map Integration", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "Live Chat", values: ["—", "—", "—", "✔", "✔"] },
+    { label: "WhatsApp Integration", values: ["—", "—", "✔", "✔", "✔"] },
+  ];
 
-        {/* Heading */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-[#033a69]">
-            Static Website Design Packages
+  return (
+    <section className="py-24 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+
+        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+          <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
+            AFFORDABLE PLANS
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6">
+            Static Website <span className="text-[#4DB7FF]">Packages</span>
           </h2>
-          <p className="mt-4 text-gray-600 max-w-3xl mx-auto">
-            Kodetri offers affordable static website design packages in India,
-            designed for startups and small businesses with a focus on quality
-            and performance.
+          <p className="text-gray-600 text-lg">
+            Kodetri offers affordable static website design packages in India, designed for startups and small businesses.
           </p>
+          <div className="w-24 h-1 bg-[#4DB7FF] mx-auto mt-8 rounded-full" />
         </div>
 
-        {/* Bordered Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full border border-gray-300 text-sm text-center">
-            <thead className="bg-[#033a69] text-white">
-              <tr>
-                <th className="border border-gray-300 px-4 py-4 text-left">
-                  Features
-                </th>
-                <th className="border border-gray-300 px-4 py-4">Basic</th>
-                <th className="border border-gray-300 px-4 py-4">Business</th>
-                <th className="border border-gray-300 px-4 py-4">
-                  Professional
-                </th>
-                <th className="border border-gray-300 px-4 py-4">Creative</th>
-                <th className="border border-gray-300 px-4 py-4">
-                  Extra Creative
-                </th>
+        <div className="overflow-x-auto rounded-3xl shadow-2xl border border-gray-100" data-aos="fade-up">
+          <table className="w-full text-sm text-center border-collapse">
+            <thead>
+              <tr className="bg-[#064268] text-white">
+                <th className="px-6 py-6 text-left font-bold uppercase tracking-wider">Features</th>
+                {tiers.map((tier) => (
+                  <th key={tier} className="px-4 py-6 font-bold uppercase tracking-wider">{tier}</th>
+                ))}
               </tr>
             </thead>
 
-            <tbody className="text-gray-700">
-              {/* Price */}
-              <tr className="bg-slate-100 font-semibold text-[#033a69]">
-                <td className="border border-gray-300 px-4 py-4 text-left">
-                  Price
-                </td>
-                <td className="border border-gray-300">₹2,990</td>
-                <td className="border border-gray-300">₹6,990</td>
-                <td className="border border-gray-300">₹14,990</td>
-                <td className="border border-gray-300">₹29,990</td>
-                <td className="border border-gray-300">₹59,990</td>
-              </tr>
-
-              <tr>
-                <td className="border border-gray-300 px-4 py-3 text-left">
-                  Design Quality
-                </td>
-                <td className="border border-gray-300">Basic</td>
-                <td className="border border-gray-300">Business</td>
-                <td className="border border-gray-300">Professional</td>
-                <td className="border border-gray-300">Creative</td>
-                <td className="border border-gray-300 text-[#0d6efd] font-medium">
-                  Highly Animated
-                </td>
-              </tr>
-
-              {[
-                ["Home Page", "✔", "✔", "✔", "✔", "✔"],
-                ["Number of Pages", "5", "7", "15", "15", "15"],
-                ["Navigation System", "✔", "✔", "✔", "✔", "✔"],
-                ["Domain", "—", ".in", ".com / .in / .net", ".com / .in / .net / .org", ".com / .in / .net / .org"],
-                ["Web Space (Free for 1 Year)", "100 MB", "1 GB", "5 GB", "Unlimited", "Unlimited"],
-                ["Email Accounts", "1", "1", "2", "5", "5"],
-                ["Inquiry Page", "1", "1", "1", "1", "1"],
-                ["Mobile & Tablet Friendly", "—", "✔", "✔", "✔", "✔"],
-                ["Social Media Integration", "—", "—", "✔", "✔", "✔"],
-                ["Google Map Integration", "—", "—", "✔", "✔", "✔"],
-                ["Live Chat", "—", "—", "—", "✔", "✔"],
-                ["WhatsApp Integration", "—", "—", "✔", "✔", "✔"],
-              ].map((row, index) => (
-                <tr key={index} className={index % 2 === 0 ? "bg-slate-50" : ""}>
-                  <td className="border border-gray-300 px-4 py-3 text-left">
-                    {row[0]}
-                  </td>
-                  {row.slice(1).map((cell, i) => (
-                    <td key={i} className="border border-gray-300">
-                      {cell}
+            <tbody className="text-gray-700 bg-white">
+              {pricingData.map((row, idx) => (
+                <tr
+                  key={idx}
+                  className={`
+                    border-b border-gray-50 transition-colors duration-200 hover:bg-gray-50/50
+                    ${row.isHighlight ? "bg-[#f0f9ff] font-bold text-[#064268]" : ""}
+                  `}
+                >
+                  <td className="px-6 py-4 text-left font-medium border-r border-gray-50">{row.label}</td>
+                  {row.values.map((val, i) => (
+                    <td key={i} className={`px-4 py-4 border-r border-gray-50 last:border-0 ${val === "✔" ? "text-green-500 font-bold text-lg" : ""}`}>
+                      {val}
                     </td>
                   ))}
                 </tr>
               ))}
 
-              <tr className="bg-slate-100">
-                <td className="border border-gray-300 px-4 py-3 text-left font-medium">
-                  Extra Pages
-                </td>
-                <td className="border border-gray-300" colSpan={5}>
-                  ₹500 per additional page
+              <tr className="bg-gray-50/50 text-gray-900 font-medium">
+                <td className="px-6 py-6 text-left font-bold text-[#064268]">Extra Pages</td>
+                <td className="px-4 py-6 text-center" colSpan={5}>
+                  Add more pages for just <span className="text-[#4DB7FF] font-bold">₹500</span> per page
                 </td>
               </tr>
 
-              {/* CTA */}
-              <tr className="bg-[#033a69] text-white">
-                <td className="border border-gray-300 px-4 py-4 text-left font-semibold">
-                  Get Started
-                </td>
-                {[1, 2, 3, 4, 5].map((_, i) => (
-                  <td
-                    key={i}
-                    className="border border-gray-300 px-4 py-4"
-                  >
-                    <button className="bg-[#0d6efd] hover:bg-blue-700 transition px-5 py-2 rounded-md font-medium">
+              <tr className="bg-[#064268]/5">
+                <td className="px-6 py-8 text-left font-bold text-[#064268]">Start Your Site</td>
+                {tiers.map((tier, i) => (
+                  <td key={i} className="px-4 py-8">
+                    <button className="w-full bg-[#064268] text-white py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:bg-[#4DB7FF] hover:shadow-lg hover:shadow-[#4DB7FF]/30 active:scale-95">
                       Get Quote
                     </button>
                   </td>
                 ))}
               </tr>
-
             </tbody>
           </table>
         </div>

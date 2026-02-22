@@ -25,8 +25,8 @@ span a {
 }
 
 :root {
-  --primary-color: #033a69;
-  --secondary-color: #b0e0e9;
+  --primary-color: #064268;
+  --secondary-color: #4DB7FF;
   --dark-color: #222222;
   --light-color: #f5f5f5;
 
@@ -68,6 +68,25 @@ span a {
     transform: translateY(0px);
   }
 }
+
+@keyframes float-3d {
+  0% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0); }
+  25% { transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateY(-15px); }
+  50% { transform: perspective(1000px) rotateX(0deg) rotateY(10deg) translateY(0); }
+  75% { transform: perspective(1000px) rotateX(-5deg) rotateY(5deg) translateY(15px); }
+  100% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0); }
+}
+
+.animate-3d-float {
+  animation: float-3d 8s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-3d-float-reverse {
+  animation: float-3d 10s ease-in-out infinite reverse;
+  transform-style: preserve-3d;
+}
+
 /* 
  .blog a{
   color: ;
@@ -423,7 +442,7 @@ background: var(--primary-color);
   position: absolute;
   width: 60px;
   height: 60px;
-  background: #b0e0e91f;
+  background: #4DB7FF1f;
 border-radius: 10px 20px 30px 40px;
   z-index: 0;
 }

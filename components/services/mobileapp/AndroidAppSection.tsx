@@ -1,63 +1,61 @@
+"use client";
+import React from "react";
 import Image from "next/image";
 
 const AndroidAppSection = () => {
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            {/* RIGHT IMAGES */}
-          <div className="lg:col-span-6 relative">
+    <section className="py-24 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+          {/* LEFT IMAGES */}
+          <div className="relative group order-2 lg:order-1" data-aos="fade-right">
+            <div className="absolute inset-0 bg-[#4DB7FF] opacity-5 rounded-3xl transform rotate-3 scale-[1.05] transition-transform duration-500 group-hover:rotate-6"></div>
             <Image
               src="/img/android-dev-main.jpg"
-              alt="Android App Development India"
+              alt="Android App Development"
               width={600}
               height={460}
-              className="rounded-2xl shadow-lg object-cover w-full"
+              className="relative rounded-3xl shadow-2xl object-cover w-full z-10 transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <div className="absolute -bottom-10 -right-5 w-3/5 hidden lg:block">
-              <Image
-                src="/img/android-interface.jpg"
-                alt="Android Interface Design"
-                width={420}
-                height={260}
-                className="rounded-2xl shadow-xl object-cover border-4 border-white"
-              />
+            <div className="absolute -bottom-8 -right-8 w-1/2 hidden lg:block z-20" data-aos="zoom-in" data-aos-delay="200">
+              <div className="p-2 bg-white rounded-3xl shadow-2xl border border-gray-100">
+                <Image
+                  src="/img/android-interface.jpg"
+                  alt="Android Interface Design"
+                  width={420}
+                  height={260}
+                  className="rounded-2xl object-cover"
+                />
+              </div>
             </div>
           </div>
-          {/* LEFT CONTENT */}
-          <div className="lg:col-span-6">
-            <h2 className="text-3xl lg:text-4xl font-bold text-[#033a69] mb-6">
-              Leading Android App Development Company in India
-            </h2>
 
-            <p className="text-gray-600 mb-4 leading-relaxed">
-              As a top-rated Android development agency in India, <strong>Kodetri</strong> 
-              excels in creating bespoke mobile solutions for startups, global 
-              enterprises, and international brands. We transform complex ideas into 
-              user-centric mobile applications.
-            </p>
+          {/* RIGHT CONTENT */}
+          <div className="space-y-8 order-1 lg:order-2" data-aos="fade-left">
+            <div>
+              <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
+                ANDROID EXPERTISE
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight">
+                Top Android <span className="text-[#4DB7FF]">Development</span> Agency
+              </h2>
+            </div>
 
-            <p className="text-gray-600 mb-4 leading-relaxed">
-              Our seasoned developers harness <strong>cutting-edge Android technologies</strong> 
-              to build secure, scalable, and robust apps. We focus on optimizing 
-              performance to ensure your business experiences maximum user engagement 
-              and sustainable growth.
-            </p>
+            <div className="space-y-4 text-gray-600 text-lg leading-relaxed">
+              <p>
+                As a top-rated Android development agency, <span className="text-[#064268] font-bold">Kodetri</span> excels in creating bespoke mobile solutions. We transform complex ideas into user-centric applications that drive growth.
+              </p>
+              <p>
+                Our seasoned developers harness <span className="text-[#4DB7FF] font-medium">cutting-edge technologies</span> to build secure, scalable, and robust apps, ensuring maximum user engagement.
+              </p>
+            </div>
 
-            <p className="text-gray-600 mb-4 leading-relaxed">
-              From MVP development for new ventures to complex ecosystem integrations 
-              for established firms, our services are customized to align with your 
-              industry’s unique requirements and modern standards.
-            </p>
-
-            <p className="text-gray-600 leading-relaxed">
-              Trust <strong>Kodetri</strong> to provide end-to-end Android application 
-              services that empower your digital presence. We deliver excellence 
-              that helps your business thrive in a competitive mobile landscape.
-            </p>
+            <button className="inline-flex items-center justify-center px-8 py-4 bg-[#064268] text-white font-bold rounded-xl hover:bg-[#4DB7FF] transition-all duration-300 shadow-lg hover:shadow-[#4DB7FF]/30 group">
+              Start Your Android Project
+              <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
           </div>
-
-        
 
         </div>
       </div>

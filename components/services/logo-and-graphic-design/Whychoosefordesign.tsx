@@ -48,7 +48,7 @@ const WhyChooseForDesign = () => {
 
         {/* Heading */}
         <div className="text-center mb-14 max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold text-[#033a69] mb-4">
+          <h2 className="text-4xl font-bold text-[#064268] mb-4">
             Reasons to Invest in Logo Design
           </h2>
           <p className="text-gray-600 leading-relaxed">
@@ -63,22 +63,25 @@ const WhyChooseForDesign = () => {
             return (
               <div
                 key={index}
-                className="group bg-[#b0e0e9] rounded-xl p-8 text-center
-                transition-all duration-300 hover:bg-[#033a69]
-                hover:shadow-2xl cursor-pointer"
+                className="group bg-white rounded-2xl p-8 hover:-translate-y-2
+                transition-all duration-300 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)]
+                hover:shadow-[0_20px_40px_rgba(6,66,104,0.08)] cursor-pointer relative overflow-hidden"
               >
+                {/* Hover Accent Bar */}
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#064268] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
                 {/* Icon */}
-                <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full border-2 border-[#00C2CB] group-hover:border-white">
-                  <Icon className="text-2xl text-[#00C2CB] group-hover:text-white" />
+                <div className="w-16 h-16 mb-6 flex items-center justify-center rounded-2xl bg-[#f0f9ff] group-hover:bg-[#064268] transition-colors duration-300">
+                  <Icon className="text-3xl text-[#4DB7FF] group-hover:text-white transition-colors duration-300" />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg font-semibold mb-3 text-[#0A2540] group-hover:text-white">
+                <h3 className="text-xl font-bold mb-3 text-[#064268]">
                   {item.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm text-[#0A2540]/70 leading-relaxed group-hover:text-white">
+                <p className="text-[#0A2540]/70 leading-relaxed group-hover:text-[#0A2540] transition-colors duration-300">
                   {item.desc}
                 </p>
               </div>

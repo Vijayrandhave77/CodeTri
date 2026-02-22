@@ -1,3 +1,4 @@
+"use client";
 import React from 'react';
 import { Search, Map, PenTool, Code2, ShieldCheck, Rocket } from 'lucide-react';
 
@@ -42,59 +43,72 @@ export default function DevelopmentWorkflowSimple() {
   ];
 
   return (
-    <section className="DevelopmentCycleWrapper py-20 bg-white px-6">
-      <div className="DevelopmentWidthConstraint max-w-5xl mx-auto">
-        
-        <div className="SectionIntroHeader text-center mb-16">
-          <h2 className="SectionMainTitle text-[#033a69] text-3xl md:text-5xl font-black mb-3">
-            Our Development Process
+    <section className="py-24 bg-gray-50 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+
+        <div className="text-center mb-20 max-w-3xl mx-auto" data-aos="fade-up">
+          <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
+            OUR PROCESS
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6">
+            Development <span className="text-[#4DB7FF]">Workflow</span>
           </h2>
-          <p className="SectionSubDescription text-slate-500 text-base md:text-lg">
+          <p className="text-gray-600 text-lg">
             A streamlined approach from initial concept to market leader.
           </p>
+          <div className="w-24 h-1 bg-[#4DB7FF] mx-auto mt-8 rounded-full" />
         </div>
 
         {/* Timeline Container */}
-        <div className="VerticalTimelineFlow relative">
-          
-          {/* Central Vertical Line */}
-          <div className="CentralConnectingRail absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-[#033a69] -translate-x-1/2"></div>
+        <div className="relative">
 
-          {/* Reduced spacing from space-y-12 to space-y-4 for a "closer" look */}
-          <div className="PhaseEntryList space-y-4 relative">
+          {/* Central Vertical Line */}
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#064268] via-[#4DB7FF] to-[#064268] -translate-x-1/2 hidden md:block"></div>
+
+          <div className="space-y-12 relative">
             {workflowPhases.map((phase, index) => (
-              <div key={index} className={`PhaseEntryRow flex flex-col md:flex-row items-center w-full ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                
-                {/* Content Card (Shadow Removed, Border Kept Simple) */}
-                <div className="PhaseInformationBox w-[calc(100%-3rem)] ml-auto md:ml-0 md:w-[42%] bg-white border-2 border-[#033a69] p-6 rounded-lg transition-colors duration-300 hover:bg-slate-50">
-                  <span className="EntrySequence text-[#033a69] font-bold text-[10px] uppercase tracking-[0.2em] mb-1 block">
+              <div
+                key={index}
+                className={`flex flex-col md:flex-row items-center w-full ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
+                data-aos={index % 2 === 0 ? "fade-left" : "fade-right"}
+              >
+
+                {/* Content Card */}
+                <div
+                  className="w-full md:w-[45%] group bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_20px_40px_rgba(6,66,104,0.08)] transition-all duration-300 relative overflow-hidden"
+                >
+                  {/* Hover Accent Bar */}
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#064268] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                  <span className="text-[#4DB7FF] font-bold text-xs uppercase tracking-[0.2em] mb-3 block">
                     {phase.label}
                   </span>
-                  <h3 className="EntryHeadline text-[#033a69] text-lg font-bold mb-2">
+                  <h3 className="text-[#064268] text-xl font-bold mb-4 group-hover:text-[#4DB7FF] transition-colors duration-300">
                     {phase.title}
                   </h3>
-                  <p className="EntryNarrative text-slate-600 text-sm leading-relaxed">
+                  <p className="text-gray-600 leading-relaxed text-sm">
                     {phase.desc}
                   </p>
                 </div>
 
-                {/* Central Icon Node (Made Bigger: w-16 h-16 and icon size 28) */}
-                <div className="PhaseIconAnchor absolute left-6 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-white border-2 border-[#033a69] rounded-full z-10">
-                  <div className="text-[#033a69]">
-                    {React.cloneElement(phase.icon as React.ReactElement, { size: 28, strokeWidth: 2 })}
+                {/* Central Icon Node */}
+                <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center justify-center w-16 h-16 bg-white border-4 border-[#064268] rounded-full z-10 transition-transform duration-300 hover:scale-110">
+                  <div className="text-[#4DB7FF] group-hover:text-[#064268]">
+                    {React.cloneElement(phase.icon as React.ReactElement<any>, { size: 28 })}
                   </div>
                 </div>
 
                 {/* Spacer for Desktop Alignment */}
-                <div className="LayoutAlignmentSpacer hidden md:block md:w-[42%]"></div>
+                <div className="hidden md:block w-[45%]"></div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="FinalActionContainer mt-16 text-center">
-          <button className="ProjectInitiationBtn px-8 py-3 bg-[#033a69] text-white font-bold rounded hover:bg-slate-800 transition-colors duration-200">
-            Start Your Project
+        <div className="mt-20 text-center" data-aos="fade-up">
+          <button className="inline-flex items-center justify-center px-10 py-4 bg-[#064268] text-white font-bold rounded-xl hover:bg-[#4DB7FF] transition-all duration-300 shadow-lg hover:shadow-[#4DB7FF]/30 group">
+            Start Your Project Now
+            <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
           </button>
         </div>
 

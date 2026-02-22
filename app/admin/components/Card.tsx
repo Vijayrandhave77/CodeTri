@@ -11,7 +11,7 @@ export default function Card({ title, value, bgColor, textColor, gradient }: Car
     <div
       className="admin-card"
       style={{
-        background: gradient || bgColor || "linear-gradient(135deg, #033a69, #2563eb)",
+        background: gradient || bgColor || "linear-gradient(135deg, #064268, #2563eb)",
         color: textColor || "#fff",
       }}
     >

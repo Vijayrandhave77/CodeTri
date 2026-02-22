@@ -7,8 +7,8 @@ const Cta = () => {
   return (
     <section className="py-16">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#EAF4FF] to-[#D9EEFF] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          
+        <div data-aos="zoom-in-up" className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#EAF4FF] to-[#D9EEFF] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
           {/* Decorative blobs */}
           <div className="absolute top-0 right-0 w-56 h-56 bg-[#2EC4D6]/30 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#0B5ED7]/20 rounded-full blur-3xl" />
@@ -16,9 +16,11 @@ const Cta = () => {
           {/* Image Section */}
           <div className="relative z-10">
             <div className="relative w-full h-[320px] rounded-[36px] overflow-hidden ">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80"
                 alt="Indian IT professionals"
+                width={600}
+                height={400}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -34,7 +36,7 @@ const Cta = () => {
                   className="object-contain"
                 />
               </div>
-            
+
             </div>
           </div>
 
@@ -57,7 +59,7 @@ const Cta = () => {
 
             <Link
               href="/contact"
-              className="mt-7 inline-flex items-center gap-3 bg-[#033a69] text-white px-7 py-3 rounded-xl font-medium hover:bg-[#b0e0e9] transition shadow-lg"
+              className="mt-7 inline-flex items-center gap-3 bg-[#064268] text-white px-7 py-3 rounded-xl font-medium hover:bg-[#4DB7FF] transition shadow-lg"
             >
               Contact Us
               <ArrowRight size={18} />

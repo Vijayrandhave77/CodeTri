@@ -52,7 +52,7 @@ export default function Testimonial() {
   return (
     <section className="py-20">
       <div className="max-w-7xl mx-auto px-4 lg:px-6">
-        <div className="text-center mb-10">
+        <div data-aos="fade-up" className="text-center mb-10">
           <h2 className="text-4xl font-bold text-[#0A1A4F]">
             What Our Clients Say for Us?
           </h2>
@@ -79,7 +79,7 @@ export default function Testimonial() {
         </div>
 
         <div className="flex flex-col lg:flex-row items-center  gap-10 lg:gap-28">
-          <div className="relative flex flex-col items-center lg:items-start">
+          <div data-aos="fade-right" className="relative flex flex-col items-center lg:items-start">
             <div className="bg-gradient-to-b from-[#E3F0FF] to-[#B8DCFF] rounded-2xl p-4 shadow-xl">
               <div className="bg-white p-3 rounded-xl">
                 <Image
@@ -116,7 +116,7 @@ export default function Testimonial() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center lg:items-start">
+          <div data-aos="fade-left" className="flex flex-col items-center lg:items-start">
             <span className="mb-6 px-4 py-1 border border-violet-500 rounded-full text-sm">
               {active + 1} / {testimonials.length}
             </span>
@@ -127,10 +127,9 @@ export default function Testimonial() {
                   key={index}
                   onClick={() => setActive(index)}
                   className={`w-16 h-16 lg:w-20 lg:h-20 rounded-xl overflow-hidden border transition-transform
-                    ${
-                      active === index
-                        ? "border-violet-500 scale-105"
-                        : "border-gray-200 opacity-70"
+                    ${active === index
+                      ? "border-violet-500 scale-105"
+                      : "border-gray-200 opacity-70"
                     }`}
                 >
                   <Image

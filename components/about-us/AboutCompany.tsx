@@ -1,78 +1,95 @@
+"use client";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { MoveRight } from "lucide-react";
 
 const AboutCompany = () => {
   return (
-    <section className="py-16 px-6 md:px-12 lg:px-24 bg-white">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div className="space-y-6">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-[#003366] tracking-tight">
-            About Kodetri Technologies
-          </h2>
+    <section className="py-24 px-6 relative overflow-hidden bg-white">
+      {/* Background Decor */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#4DB7FF]/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
 
-          <div className="space-y-4 text-gray-700 leading-relaxed text-lg">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+
+        {/* TEXT CONTENT */}
+        <div data-aos="fade-right" className="space-y-8">
+          <div>
+            <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
+              OUR STORY
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6">
+              Empowering Businesses with <span className="text-[#4DB7FF]">Innovation</span>
+            </h2>
+            <div className="w-20 h-1.5 bg-[#4DB7FF] rounded-full"></div>
+          </div>
+
+          <div className="space-y-6 text-gray-600 leading-relaxed text-lg">
             <p>
-              <span className="font-bold text-[#003366]">
+              <span className="font-extrabold text-[#064268]">
                 Kodetri Technologies
               </span>{" "}
-              is a professional Indian IT services company founded in 2025,
-              providing innovative and reliable digital solutions for startups,
-              SMEs, and enterprises. We specialize in{" "}
-              <strong>
-                web development, mobile app development, UI/UX design
-              </strong>
-              , and <strong>custom software solutions</strong> using modern
-              technologies like React, Next.js, Node.js, and cloud platforms.
+              is a premier Indian IT services company founded with a vision to revolutionize the digital landscape. We provide innovative and reliable digital solutions for startups, SMEs, and enterprises globally.
             </p>
             <p>
-              At Kodetri, we turn ideas into high-quality digital products that
-              are <strong>scalable, secure, and user-friendly</strong>. Our
-              mission is to help businesses strengthen their online presence,
-              streamline operations, and achieve sustainable growth through
-              cutting-edge technology.
+              We specialize in <span className="text-[#064268] font-bold">web development, mobile applications, and UI/UX design</span>, utilizing modern technologies to build products that are scalable, secure, and user-centric.
             </p>
             <p>
-              Partner with Kodetri Technologies to get a dedicated team of
-              experts committed to delivering{" "}
-              <strong>
-                enterprise-grade applications, responsive websites
-              </strong>
-              , and <strong>mobile solutions</strong> tailored to your unique
-              business requirements.
+              At Kodetri, we don't just build software; we build <span className="text-[#4DB7FF] font-bold">partnerships</span>. Our mission is to help businesses strengthen their online presence and achieve sustainable growth through cutting-edge technology and a dedicated team of experts.
             </p>
           </div>
 
-          <div className="pt-4">
+          <div className="pt-4 flex flex-wrap gap-6 items-center">
             <Link href="/contact">
-              <button className="bg-[#003366] text-white px-8 py-3 rounded-md font-semibold hover:bg-cyan-600 transition-all duration-300 shadow-lg">
-                Get a Free Quote
+              <button className="inline-flex items-center justify-center px-10 py-4 bg-[#064268] text-white font-bold rounded-xl hover:bg-[#4DB7FF] transition-all duration-300 shadow-xl hover:shadow-[#4DB7FF]/30 group">
+                Start a Project
+                <MoveRight className="ml-3 transition-transform duration-300 group-hover:translate-x-2" size={20} />
               </button>
             </Link>
+            <div className="flex items-center gap-4">
+              <div className="flex -space-x-4">
+                {[1, 2, 3].map(i => (
+                  <div key={i} className="w-12 h-12 rounded-full border-4 border-white bg-gray-200 overflow-hidden">
+                    <div className="w-full h-full bg-[#064268]/10 animate-pulse"></div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[#064268] font-bold text-sm tracking-wide">
+                Trusted by 50+ Clients
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="relative">
-          <div className="relative z-10 rounded-xl overflow-hidden shadow-2xl border-l-8 border-[#003366]">
+        {/* IMAGE CONTENT */}
+        <div data-aos="fade-left" className="relative group">
+          {/* Main Image Frame */}
+          <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#064268]/20 to-transparent z-10 pointer-events-none"></div>
             <Image
               src="/img/aboutus.jpg"
-              alt="Kodetri Technologies Team at Work"
-              width={600}
-              height={400}
-              className="object-cover"
+              alt="Kodetri Technologies Team"
+              width={700}
+              height={500}
+              className="object-cover w-full h-[500px]"
+              priority
             />
           </div>
 
-          <div className="absolute -bottom-10 -left-10 z-20 hidden md:block w-64 h-48 rounded-lg overflow-hidden border-4 border-white shadow-xl">
+          {/* Secondary Floating Image */}
+          <div className="absolute -bottom-12 -left-12 z-20 hidden md:block w-72 h-56 rounded-3xl overflow-hidden border-[8px] border-white shadow-2xl transition-all duration-500 group-hover:-translate-y-4 group-hover:rotate-3">
             <Image
               src="/img/about us.png"
-              alt="Custom Software Development by Kodetri"
-              width={300}
-              height={200}
+              alt="IT Solutions"
+              width={350}
+              height={250}
               className="object-cover h-full w-full"
             />
           </div>
 
-          <div className="absolute top-10 right-10 -z-10 w-full h-full border-2 border-cyan-100 rounded-xl translate-x-4 translate-y-4"></div>
+          {/* Decorative Elements */}
+          <div className="absolute -top-10 -right-10 w-40 h-40 border-[16px] border-[#4DB7FF]/10 rounded-full lg:block hidden animate-spin-slow"></div>
+          <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-[#064268]/5 rounded-[3rem] -z-10 transform rotate-12 group-hover:rotate-45 transition-transform duration-700"></div>
         </div>
       </div>
     </section>

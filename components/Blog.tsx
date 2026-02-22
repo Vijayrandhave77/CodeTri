@@ -21,22 +21,24 @@ export default function Blog() {
 
   return (
     <section className="p-5 pb-10">
-    
 
-        <div className="package-heading text-center mb-16">
-      <h2 className="package-title-heading">          Stay Updated With Our Latest Blogs
-</h2>
-          <p className="package-desc-heading">
-            Explore expert insights, development guides, and the latest technology
+
+      <div data-aos="fade-up" className="package-heading text-center mb-16">
+        <h2 className="package-title-heading">          Stay Updated With Our Latest Blogs
+        </h2>
+        <p className="package-desc-heading">
+          Explore expert insights, development guides, and the latest technology
           trends from the team at Kodetri Technologies.
-          </p>
-          <span className="package-heading-line"></span>
-          
-        </div>
+        </p>
+        <span className="package-heading-line"></span>
+
+      </div>
 
       <div className="grid md:grid-cols-3 gap-6">
         {blogs.map((blog, index) => (
           <div
+            data-aos="fade-up"
+            data-aos-delay={index * 150}
             key={index}
             className="bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:-translate-y-1 will-change-transform p-5"
           >

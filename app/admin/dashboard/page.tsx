@@ -17,9 +17,9 @@ export default function DashboardPage() {
     <div className="space-y-6">
       {/* Top Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card title="Total Blogs" value={12} gradient="linear-gradient(135deg,#033a69,#2563eb)" />
+        <Card title="Total Blogs" value={12} gradient="linear-gradient(135deg,#064268,#2563eb)" />
         <Card title="Portfolio Items" value={8} gradient="linear-gradient(135deg,#2563eb,#00b4d8)" />
-        <Card title="Contact Messages" value={23} gradient="linear-gradient(135deg,#b0e0e9,#33cccc)" textColor="#222" />
+        <Card title="Contact Messages" value={23} gradient="linear-gradient(135deg,#4DB7FF,#33cccc)" textColor="#222" />
         <Card title="Pending Approvals" value={5} gradient="linear-gradient(135deg,#ff9900,#ffcc33)" />
       </div>
 
