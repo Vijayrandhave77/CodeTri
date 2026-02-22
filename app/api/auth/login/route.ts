@@ -11,12 +11,18 @@ export async function POST(req: Request) {
 
   const admin = await Admin.findOne({ email });
   if (!admin) {
-    return NextResponse.json({ message: "Invalid credentials" }, { status: 401 });
+    return NextResponse.json(
+      { message: "Invalid credentials" },
+      { status: 401 },
+    );
   }
 
   const isMatch = await bcrypt.compare(password, admin.password);
   if (!isMatch) {
-    return NextResponse.json({ message: "Invalid credentials" }, { status: 401 });
+    return NextResponse.json(
+      { message: "Invalid credentials" },
+      { status: 401 },
+    );
   }
 
   const token = generateToken({ id: admin._id, role: admin.role });
@@ -30,13 +36,12 @@ export async function POST(req: Request) {
     },
   });
 
- response.cookies.set("adminToken", token, {
-  httpOnly: true,
-  secure: false, // keep false in development
-  sameSite: "lax",
-  path: "/",
-});
-
+  response.cookies.set("adminToken", token, {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+    path: "/",
+  });
 
   return response;
 }
