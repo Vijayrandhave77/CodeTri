@@ -36,7 +36,7 @@ const ServicesSection = () => {
   return (
     <section>
       <div className="max-w-7xl mx-auto px-4 py-20">
-        <div className="text-center mb-16">
+        <div data-aos="fade-up" className="text-center mb-16">
           <h2 className="text-4xl font-extrabold text-gray-900 tracking-tight">
             What we do?
           </h2>
@@ -50,22 +50,22 @@ const ServicesSection = () => {
             return (
               <div
                 key={index}
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 className={`relative flex flex-col items-center text-center p-8 pt-16 transition-all duration-500 cursor-pointer border border-gray-100
-                  ${
-                    isSelected
-                      ? "bg-[#064268] text-white shadow-2xl scale-105 z-10"
-                      : "bg-white text-gray-500 hover:z-20"
+                  ${isSelected
+                    ? "bg-[#064268] text-white shadow-2xl scale-105 z-10"
+                    : "bg-white text-gray-500 hover:z-20"
                   }`}
               >
                 <div
                   className={`absolute -top-10 w-20 h-20 rounded-full flex items-center justify-center transition-all duration-500 border-4 
-                  ${
-                    isSelected
+                  ${isSelected
                       ? "bg-white text-[#064268] border-[#064268] shadow-lg"
                       : "bg-gray-50 text-gray-400 border-white shadow-sm"
-                  }`}
+                    }`}
                 >
                   {service.icon}
                 </div>
@@ -87,11 +87,10 @@ const ServicesSection = () => {
                 <Link
                   href="#"
                   className={`px-6 py-2 rounded-md font-bold text-[11px] uppercase tracking-tighter transition-all duration-300
-                  ${
-                    isSelected
+                  ${isSelected
                       ? "bg-[#26C6DA] text-white hover:bg-white hover:text-[#064268]"
                       : "bg-[#0d6efd] text-white hover:bg-[#064268]"
-                  }`}
+                    }`}
                 >
                   Read More
                 </Link>

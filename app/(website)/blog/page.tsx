@@ -1,20 +1,16 @@
-
-
 import CommonBanner from "@/components/about-us/CommonBanner";
 import Blogcard from "@/components/Blog/Blogcard";
 
-
 export default function page() {
   return (
-    <div>
-      <CommonBanner 
-        title="Blog's" 
-        imageUrl="/img/banner.jpeg" 
-        lineColor="border-green-500"
-        height="h-[400px]"
-        subtitle=" We are dedicated to providing the best service with our professional team."
+    <div className="bg-white">
+      <CommonBanner
+        title="Blogs"
+        imageUrl="/img/banner.jpeg"
+        height="h-[450px]"
+        subtitle="Stay updated with the latest trends, technologies, and insights from the world of digital excellence."
       />
-      <Blogcard/>
+      <Blogcard />
     </div>
   );
 }

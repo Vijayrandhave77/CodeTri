@@ -1,12 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiX, FiHome, FiInfo, FiServer, FiBriefcase, FiEdit } from "react-icons/fi";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <div className="md:hidden w-8 h-8"></div> // Placeholder to maintain layout
+    );
+  }
 
   return (
     <>
@@ -25,9 +36,8 @@ const MobileMenu = () => {
       )}
 
       <aside
-        className={`fixed top-0 right-0 h-full w-72 bg-white shadow-xl z-50 md:hidden transform transition-transform duration-300 ${
-          open ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0 h-full w-72 bg-white shadow-xl z-50 md:hidden transform transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         <div className="flex justify-between items-center p-5 border-b-[0.5px] border-black/10">
           <Image
@@ -50,47 +60,50 @@ const MobileMenu = () => {
           <Link
             onClick={() => setOpen(false)}
             href="/"
-            className="hover:text-[#064268]"
+            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
           >
+            <FiHome className="text-xl" />
             Home
           </Link>
           <Link
             onClick={() => setOpen(false)}
             href="/about"
-            className="hover:text-[#064268]"
+            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
           >
+            <FiInfo className="text-xl" />
             About
           </Link>
           <Link
             onClick={() => setOpen(false)}
             href="/services"
-            className="hover:text-[#064268]"
+            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
           >
+            <FiServer className="text-xl" />
             Services
           </Link>
           <Link
             onClick={() => setOpen(false)}
             href="/portfolio"
-            className="hover:text-[#064268]"
+            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
           >
+            <FiBriefcase className="text-xl" />
             Portfolio
           </Link>
           <Link
             onClick={() => setOpen(false)}
             href="/blog"
-            className="hover:text-[#064268]"
+            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
           >
+            <FiEdit className="text-xl" />
             Blog
           </Link>
 
           <Link
             onClick={() => setOpen(false)}
             href="/contact"
-            className="relative px-5 py-2 font-medium group rounded-lg overflow-hidden w-fit"
+            className="mt-4 px-6 py-3 text-center font-bold text-white bg-gradient-to-r from-[#064268] to-[#064268] rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
           >
-            <span className="absolute inset-0 bg-gradient-to-r from-[#064268] to-[#4DB7FF] rounded-lg"></span>
-            <span className="absolute inset-[2px] bg-gradient-to-r from-[#E9F3FA] to-white rounded-lg"></span>
-            <span className="relative text-[#064268]">Contact</span>
+            Contact Now
           </Link>
         </nav>
       </aside>

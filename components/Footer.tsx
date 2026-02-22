@@ -1,162 +1,154 @@
-import { FaLinkedin, FaInstagram } from "react-icons/fa";
-import { FiMapPin, FiMail, FiPhone } from "react-icons/fi";
-
+"use client";
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { FaLinkedinIn, FaInstagram, FaTwitter, FaFacebookF } from "react-icons/fa";
+import { FiMapPin, FiMail, FiPhone, FiArrowUpRight } from "react-icons/fi";
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  const footerLinks = [
+    {
+      title: "Company",
+      links: [
+        { label: "About Us", href: "/about" },
+        { label: "Our Services", href: "/services" },
+        { label: "Our Portfolio", href: "/portfolio" },
+        { label: "Latest News", href: "/news" },
+        { label: "Contact Us", href: "/contact" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { label: "Privacy Policy", href: "/privacy-policy" },
+        { label: "Terms of Service", href: "/terms-&-condition" },
+        { label: "Refund Policy", href: "/refund-&-return-policy" },
+        { label: "Help & FAQs", href: "/faqs" },
+        { label: "Blog Insights", href: "/blog" },
+      ],
+    },
+  ];
+
+  const socialLinks = [
+    { icon: FaLinkedinIn, href: "https://www.linkedin.com/public-profile", color: "hover:bg-[#0077B5]" },
+    { icon: FaInstagram, href: "https://www.instagram.com/kodetritechnologies", color: "hover:bg-[#E4405F]" },
+    { icon: FaTwitter, href: "#", color: "hover:bg-[#1DA1F2]" },
+    { icon: FaFacebookF, href: "#", color: "hover:bg-[#1877F2]" },
+  ];
+
   return (
-    <footer className=" footer bg-[#033a69] border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-6 lg:px-20 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          <div>
-               
-            <p className="text-white  leading-relaxed">
-Kodetri Technologies is a professional Indian IT services company founded in 2025, providing innovative and reliable digital solutions for startups.           </p>
-            <div className="flex items-center mt-3 space-x-5">
-              <a
-                href="https://www.linkedin.com/public-profile"
-                className="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-400 hover:bg-[#31b8c6] hover:text-slate-900 transition-all duration-300"
-              >
-                <FaLinkedin className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.instagram.com/kodetritechnologies"
-                className="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-400 hover:bg-[#31b8c6] hover:text-slate-900 transition-all duration-300"
-              >
-                <FaInstagram className="w-5 h-5" />
-              </a>
+    <footer className="relative bg-[#064268] pt-24 pb-12 overflow-hidden border-t border-white/5">
+      {/* Background Decorative Elements */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#4DB7FF]/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#4DB7FF]/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+
+          {/* Brand Column */}
+          <div data-aos="fade-up" className="space-y-8">
+            <Link href="/" className="inline-block transition-transform duration-300 hover:scale-105">
+              <div className="flex items-center gap-3">
+                <span className="text-3xl font-extrabold text-white tracking-tighter">
+                  KODETRI<span className="text-[#4DB7FF]">.</span>
+                </span>
+              </div>
+            </Link>
+            <p className="text-gray-300 leading-relaxed text-sm lg:text-base font-medium">
+              Empowering businesses through cutting-edge technology and strategic digital innovation. We turn complex challenges into seamless digital experiences.
+            </p>
+            <div className="flex items-center gap-4">
+              {socialLinks.map((social, idx) => (
+                <a
+                  key={idx}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white transition-all duration-300 ${social.color} hover:border-transparent hover:-translate-y-1 hover:shadow-lg`}
+                >
+                  <social.icon size={18} />
+                </a>
+              ))}
             </div>
           </div>
 
-          <div>
-            <h3 className="text-xl font-semibold mb-4 text-white">
-              Quick Links
+          {/* Link Columns */}
+          {footerLinks.map((group, groupIdx) => (
+            <div key={groupIdx} data-aos="fade-up" data-aos-delay={100 * (groupIdx + 1)} className="space-y-8">
+              <h3 className="text-white font-bold text-lg tracking-wide uppercase flex items-center gap-3">
+                <span className="w-6 h-[2px] bg-[#4DB7FF] rounded-full"></span>
+                {group.title}
+              </h3>
+              <ul className="space-y-4">
+                {group.links.map((link, idx) => (
+                  <li key={idx}>
+                    <Link
+                      href={link.href}
+                      className="group flex items-center text-gray-400 font-semibold hover:text-white transition-all duration-300 text-sm lg:text-base"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#4DB7FF]/40 mr-0 scale-0 group-hover:mr-3 group-hover:scale-100 transition-all duration-300"></span>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {/* Contact Column */}
+          <div data-aos="fade-up" data-aos-delay="300" className="space-y-8">
+            <h3 className="text-white font-bold text-lg tracking-wide uppercase flex items-center gap-3">
+              <span className="w-6 h-[2px] bg-[#4DB7FF] rounded-full"></span>
+              Join Us
             </h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="/about"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  Services
-                </a>
-              </li>
-                <li>
-                <a
-                  href="/news"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  News
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/contact"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  Contact
-                </a>
-              </li>
-            
-              <li>
-                <a
-                  href="/blog"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  Blogs
-                </a>
-              </li>
-            </ul>
-          </div>
+            <div className="space-y-6">
+              <div className="flex gap-4 group">
+                <div className="w-11 h-11 rounded-2xl bg-[#4DB7FF]/10 flex items-center justify-center text-[#4DB7FF] shrink-0 group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all duration-300">
+                  <FiMapPin size={20} />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-sm mb-1 uppercase tracking-widest">Office Location</p>
+                  <p className="text-gray-400 text-sm font-medium">Indore, MP, India (Remote)</p>
+                </div>
+              </div>
 
-          <div>
-            <h3 className="text-xl font-semibold mb-4 text-white">Policies</h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="/terms-&-condition"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  Terms & Conditions
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/privacy-policy"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/refund-&-return-policy"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  Refund Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/faqs"
-                  className="text-white hover:text-[#0d6efd] transition duration-200"
-                >
-                  FAQs
-                </a>
-              </li>
-            </ul>
-          </div>
+              <a href="mailto:kodetritechnologies@gmail.com" className="flex gap-4 group cursor-pointer">
+                <div className="w-11 h-11 rounded-2xl bg-[#4DB7FF]/10 flex items-center justify-center text-[#4DB7FF] shrink-0 group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all duration-300">
+                  <FiMail size={20} />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-sm mb-1 uppercase tracking-widest">Email Address</p>
+                  <p className="text-gray-400 text-sm font-medium break-all">kodetritechnologies@gmail.com</p>
+                </div>
+              </a>
 
-          <div>
-            <h3 className="text-xl font-semibold mb-4 text-white">
-              Contact Us
-            </h3>
-
-          <div className="mt-5 space-y-3 text-sm text-white">
-  {/* Address */}
-  <p className="flex items-center gap-3">
-    <FiMapPin className="text-lg text-[#b0e0e9]" />
-    <span>
-     Indore, Madhya Pradesh (Remote Office)
-    </span>
-  </p>
-
-  {/* Email */}
-  <a
-    href="mailto:kodetritechnologies@gmail.com"
-    className="flex items-center gap-3 hover:text-blue-300 transition"
-  >
-    <FiMail className="text-lg text-[#b0e0e9]" />
-    <span>
-      kodetritechnologies@gmail.com
-    </span>
-  </a>
-
-  {/* Phone */}
-  <a
-    href="tel:+918817854361"
-    className="flex items-center gap-3 hover:text-blue-300 transition"
-  >
-<FiPhone className="text-lg text-[#b0e0e9]" />
-    <span>
-       +91 8817854361
-    </span>
-  </a>
-</div>
+              <a href="tel:+918817854361" className="flex gap-4 group cursor-pointer">
+                <div className="w-11 h-11 rounded-2xl bg-[#4DB7FF]/10 flex items-center justify-center text-[#4DB7FF] shrink-0 group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all duration-300">
+                  <FiPhone size={20} />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-sm mb-1 uppercase tracking-widest">Call Expert</p>
+                  <p className="text-gray-400 text-sm font-medium">+91 88178-54361</p>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
-        <div className="border-t border-gray-200 mt-12 pt-8">
-          <p className="text-center text-white text-sm">
-            © {new Date().getFullYear()} Kodetri Technologies • All Rights
-            Reserved
+
+        {/* Bottom Copyright Section */}
+        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-gray-400 text-sm font-medium tracking-wide text-center md:text-left">
+            © {currentYear} <span className="text-white font-bold">Kodetri Technologies</span>. Transforming the Future, One Line of Code at a Time.
           </p>
+          <div className="flex items-center gap-8">
+            <Link href="/privacy-policy" className="text-gray-500 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors">Privacy</Link>
+            <Link href="/terms-&-condition" className="text-gray-500 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors">Terms</Link>
+            <Link href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-[#4DB7FF] hover:bg-[#4DB7FF] hover:text-[#064268] transition-all duration-300 group">
+              <FiArrowUpRight size={18} className="group-hover:rotate-45 transition-transform" />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

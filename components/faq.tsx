@@ -37,7 +37,7 @@ export default function Faq() {
       <div className="faq-overlay" />
 
       <div className="relative max-w-7xl mx-auto px-6 py-24 flex justify-end">
-        <div className="faq-card w-full max-w-xl rounded-2xl lg:p-10 p-6 text-white">
+        <div data-aos="fade-left" className="faq-card w-full max-w-xl rounded-2xl p-10 text-white">
           <h2 className="text-3xl font-semibold mb-6">
             Frequently Asked Questions
           </h2>
@@ -69,19 +69,25 @@ export default function Faq() {
                   {item.q}
 
                   <span
-                    className={`transition-transform duration-300 ${
-                      activeIndex === index ? "rotate-180" : "rotate-0"
-                    }`}
+                    className={`transition-transform duration-300 ${activeIndex === index ? "rotate-180" : "rotate-0"
+                      }`}
                   >
                     <FiChevronDown size={20} />
                   </span>
                 </button>
 
-                {activeIndex === index && (
-                  <p className="mt-3 px-2 text-sm leading-relaxed text-white/90">
-                    {item.a}
-                  </p>
-                )}
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${activeIndex === index
+                      ? "grid-rows-[1fr] opacity-100 mt-3"
+                      : "grid-rows-[0fr] opacity-0 mt-0"
+                    }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-2 text-sm leading-relaxed text-white/90">
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>

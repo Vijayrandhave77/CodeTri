@@ -177,6 +177,7 @@
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import Image from "next/image";
 import {
   FiCode,
   FiSmartphone,
@@ -219,13 +220,13 @@ const Homeservices = () => {
   const swiperRef = useRef<any>(null);
 
   return (
-   <section className="py-24 mb-10 bg-transparent">
+    <section className="py-24 mb-10 bg-transparent">
 
 
       <div className="max-w-7xl mx-auto px-6 h-full py-10">
 
         {/* HEADER */}
-        <div className="flex flex-col lg:flex-row justify-between items-center mb-10">
+        <div data-aos="fade-up" className="flex flex-col lg:flex-row justify-between items-center mb-10">
           <div>
             <span className="inline-flex items-center gap-2 text-sm font-semibold
                              svc-bg-soft px-4 py-2 rounded-full mb-4
@@ -257,6 +258,8 @@ const Homeservices = () => {
 
         {/* SLIDER */}
         <Swiper
+          data-aos="fade-up"
+          data-aos-delay="200"
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           modules={[Autoplay]}
           autoplay={{ delay: 3500, disableOnInteraction: false }}
@@ -277,12 +280,14 @@ const Homeservices = () => {
                 <div className="svc-glass-slide">
                   <div className="svc-glass-card p-8 text-white min-h-[420px] flex flex-col">
                     <div className="svc-card-media">
-  <img
-    src="img/aboutus.jpg"
-    alt={item.title}
-    className="svc-card-img"
-  />
-</div>
+                      <Image
+                        src="/img/aboutus.jpg"
+                        alt={item.title}
+                        width={400}
+                        height={300}
+                        className="svc-card-img object-cover"
+                      />
+                    </div>
 
                     {/* ICON */}
                     <div className="svc-glass-icon">

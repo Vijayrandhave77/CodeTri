@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 
 const testimonials = [
   {
@@ -49,10 +49,18 @@ export default function Testimonial() {
     []
   );
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      next();
+    }, 5000); // Change testimonial every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [next]);
+
   return (
     <section className="py-20">
       <div className="max-w-7xl mx-auto px-4 lg:px-6">
-        <div className="text-center mb-10">
+        <div data-aos="fade-up" className="text-center mb-10">
           <h2 className="text-4xl font-bold text-[#0A1A4F]">
             What Our Clients Say for Us?
           </h2>
@@ -79,17 +87,18 @@ export default function Testimonial() {
         </div>
 
         <div className="flex flex-col lg:flex-row items-center  gap-10 lg:gap-28">
-          <div className="relative flex flex-col items-center lg:items-start">
+          <div data-aos="fade-right" className="relative flex flex-col items-center lg:items-start">
             <div className="bg-gradient-to-b from-[#E3F0FF] to-[#B8DCFF] rounded-2xl p-4 shadow-xl">
               <div className="bg-white p-3 rounded-xl">
-                <Image
-                  src={testimonials[active].image}
-                  alt={testimonials[active].name}
-                  width={260}
-                  height={300}
-                  priority
-                  className="h-[300px] w-[260px] rounded-lg object-cover"
-                />
+                <div className="relative h-[300px] w-[260px] rounded-lg overflow-hidden">
+                  <Image
+                    src={testimonials[active].image}
+                    alt={testimonials[active].name}
+                    fill
+                    priority
+                    className="object-cover"
+                  />
+                </div>
               </div>
 
               <div className="text-center mt-3">
@@ -116,7 +125,7 @@ export default function Testimonial() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center lg:items-start">
+          <div data-aos="fade-left" className="flex flex-col items-center lg:items-start">
             <span className="mb-6 px-4 py-1 border border-violet-500 rounded-full text-sm">
               {active + 1} / {testimonials.length}
             </span>
@@ -127,19 +136,19 @@ export default function Testimonial() {
                   key={index}
                   onClick={() => setActive(index)}
                   className={`w-16 h-16 lg:w-20 lg:h-20 rounded-xl overflow-hidden border transition-transform
-                    ${
-                      active === index
-                        ? "border-violet-500 scale-105"
-                        : "border-gray-200 opacity-70"
+                    ${active === index
+                      ? "border-violet-500 scale-105"
+                      : "border-gray-200 opacity-70"
                     }`}
                 >
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    width={80}
-                    height={80}
-                    className="object-cover"
-                  />
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
                 </button>
               ))}
             </div>

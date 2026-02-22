@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import AosInit from "@/components/AosInit";
 
 export default function WebsiteLayout({
   children,
@@ -8,6 +9,7 @@ export default function WebsiteLayout({
 }>) {
   return (
     <>
+      <AosInit />
       <Header />
       {children}
       <Footer />

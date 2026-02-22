@@ -1,7 +1,8 @@
+"use client";
 import { FaReact, FaNodeJs } from "react-icons/fa";
 import { SiMongodb, SiNextdotjs } from "react-icons/si";
-import AnimateImage from "./animation/AnimateImage";
 import Link from "next/link";
+import Hero3DVisual from "./Hero3DVisual";
 
 export default function HeroSection() {
   return (
@@ -20,7 +21,7 @@ export default function HeroSection() {
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div className="relative z-20">
-          <h1 className="text-3xl md:text-4xl font-bold text-[#064268] leading-tight drop-shadow-sm">
+          <h1 data-aos="fade-up" className="text-3xl md:text-4xl font-bold text-[#064268] leading-tight drop-shadow-sm">
             Modern. Scalable. Clean-Code
             <span className="text-[#0D6EFD]">
               {" "}
@@ -28,7 +29,7 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className="mt-6 text-lg md:text-xl text-gray-600 max-w-xl leading-relaxed">
+          <p data-aos="fade-up" data-aos-delay="100" className="mt-6 text-lg md:text-xl text-gray-600 max-w-xl leading-relaxed">
             Kodetri Technologies is a results-driven software development
             company delivering high-performance web and mobile applications. We
             help startups and enterprises build secure, scalable and
@@ -36,7 +37,7 @@ export default function HeroSection() {
             UI/UX.
           </p>
 
-          <div className="mt-10 flex gap-6">
+          <div data-aos="fade-up" data-aos-delay="200" className="mt-10 flex gap-6">
             <Link
               href="/contact"
               className="px-6 py-2 md:px-8 md:py-3 rounded-xl font-semibold text-white bg-[#064268] hover:bg-[#032A43] transition shadow-lg shadow-[#06426833]"
@@ -53,10 +54,15 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative z-20 flex justify-center">
-          <div className="relative">
-            <div className="absolute inset-0 w-full h-full bg-[#0D6EFD33] blur-[90px] rounded-full"></div>
-            <AnimateImage />
+        <div data-aos="zoom-in" data-aos-delay="300" className="relative z-20 flex justify-center w-full min-h-[400px]">
+          <div className="relative w-full max-w-[500px] h-[400px] md:h-[500px]">
+            {/* Glow / Aura behind the 3D element */}
+            <div className="absolute inset-0 w-full h-full bg-[#0D6EFD33] blur-[100px] rounded-full pointer-events-none"></div>
+
+            {/* Elegant Custom 3D Component */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Hero3DVisual />
+            </div>
           </div>
         </div>
       </div>

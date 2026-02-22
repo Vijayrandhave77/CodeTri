@@ -78,7 +78,7 @@ const faqData = [
   },
 ];
 
-  const handleFAQToggle = (index) => {
+  const handleFAQToggle = (index:any) => {
     setActiveFAQ(activeFAQ === index ? null : index);
   };
 

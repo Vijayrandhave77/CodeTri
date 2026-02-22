@@ -1,133 +1,102 @@
+"use client";
 import React from "react";
 
 const DynamicWebsitePricing = () => {
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
+  const tiers = ["Basic", "Business", "Professional", "Creative", "Extra Creative"];
+  const pricingData = [
+    { label: "Price", values: ["₹4,490", "₹9,990", "₹19,990", "₹39,990", "₹79,990"], isHighlight: true },
+    { label: "Design Quality", values: ["Basic", "Business", "Professional", "Creative", "Highly Animated"] },
+    { label: "Home Page", values: ["✔", "✔", "✔", "✔", "✔"] },
+    { label: "Number of Pages", values: ["5", "8", "12", "15", "Unlimited"] },
+    { label: "Navigation System", values: ["✔", "✔", "✔", "✔", "Editable"] },
+    { label: "Domain (1 Year)", values: ["—", ".in", ".com/.net/.in", ".com/.net/.in", ".com/.net/.in"] },
+    { label: "Web Space (1 Year)", values: ["300 MB", "500 MB", "700 MB", "1 GB", "2 GB"] },
+    { label: "Email IDs (1 Year)", values: ["1", "2", "3", "5", "7"] },
+    { label: "Inquiry Page", values: ["✔", "✔", "✔", "✔", "✔"] },
+    { label: "Secure Admin Panel", values: ["✔", "✔", "✔", "✔", "✔"] },
+    { label: "Editable Content", values: ["✔", "✔", "✔", "✔", "✔"] },
+    { label: "Blog Page", values: ["✔", "✔", "With Comments", "With Comments", "With Comments"] },
+    { label: "Zoom Gallery", values: ["✔", "✔", "✔", "✔", "✔"] },
+    { label: "Editable Slider", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "Number of Sliders", values: ["1", "2", "3", "—", "Unlimited"] },
+    { label: "Parallax Effect", values: ["No", "1", "2", "3", "Unlimited"] },
+    { label: "Menu Creation", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "Free Android App", values: ["—", "—", "—", "✔", "✔"] },
+    { label: "Multiple Users", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "Mobile Friendly", values: ["—", "✔", "✔", "✔", "✔"] },
+    { label: "SEO Friendly", values: ["✔", "✔", "✔", "✔", "✔"] },
+    { label: "Forms", values: ["1", "1", "2", "2", "Multiple"] },
+    { label: "Social Integration", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "Google Map", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "WhatsApp Chat", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "Live Chat", values: ["—", "—", "—", "—", "✔"] },
+    { label: "SSL Certificate", values: ["—", "—", "—", "—", "✔"] },
+    { label: "On-Page SEO", values: ["—", "—", "—", "—", "✔"] },
+  ];
 
-        {/* Heading */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-[#033a69]">
-            Cost of Dynamic Website Design in India
+  return (
+    <section className="py-24 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+
+        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+          <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
+            PRICING TABLES
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6">
+            Dynamic Website <span className="text-[#4DB7FF]">Packages</span>
           </h2>
-          <p className="mt-4 text-gray-600 max-w-3xl mx-auto">
-            Explore Kodetri’s dynamic website design packages, carefully crafted
-            to meet your business needs at an affordable price. Our solutions
-            deliver flexibility, performance, and scalability without
-            compromising on quality.
+          <p className="text-gray-600 text-lg">
+            Scalable solutions carefully crafted to meet your business needs in India.
           </p>
+          <div className="w-24 h-1 bg-[#4DB7FF] mx-auto mt-8 rounded-full" />
         </div>
 
-        {/* Bordered Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full border border-gray-300 text-sm text-center">
-            <thead className="bg-[#033a69] text-white">
-              <tr>
-                <th className="border border-gray-300 px-4 py-4 text-left">
-                  Features
-                </th>
-                <th className="border border-gray-300 px-4 py-4">Basic</th>
-                <th className="border border-gray-300 px-4 py-4">Business</th>
-                <th className="border border-gray-300 px-4 py-4">
-                  Professional
-                </th>
-                <th className="border border-gray-300 px-4 py-4">Creative</th>
-                <th className="border border-gray-300 px-4 py-4">
-                  Extra Creative
-                </th>
+        <div className="overflow-x-auto rounded-3xl shadow-2xl border border-gray-100" data-aos="fade-up">
+          <table className="w-full text-sm text-center border-collapse">
+            <thead>
+              <tr className="bg-[#064268] text-white">
+                <th className="px-6 py-6 text-left font-bold uppercase tracking-wider">Features</th>
+                {tiers.map((tier) => (
+                  <th key={tier} className="px-4 py-6 font-bold uppercase tracking-wider">{tier}</th>
+                ))}
               </tr>
             </thead>
 
-            <tbody className="text-gray-700">
-
-              {/* Price */}
-              <tr className="bg-slate-100 font-semibold text-[#033a69]">
-                <td className="border border-gray-300 px-4 py-4 texsst-left">
-                  Price
-                </td>
-                <td className="border border-gray-300">₹4,490</td>
-                <td className="border border-gray-300">₹9,990</td>
-                <td className="border border-gray-300">₹19,990</td>
-                <td className="border border-gray-300">₹39,990</td>
-                <td className="border border-gray-300">₹79,990</td>
-              </tr>
-
-              <tr>
-                <td className="border border-gray-300 px-4 py-3 text-left">
-                  Design Quality
-                </td>
-                <td className="border border-gray-300">Basic</td>
-                <td className="border border-gray-300">Business</td>
-                <td className="border border-gray-300">Professional</td>
-                <td className="border border-gray-300">Creative</td>
-                <td className="border border-gray-300 text-[#0d6efd] font-medium">
-                  Highly Animated
-                </td>
-              </tr>
-
-              {[
-                ["Home Page", "✔", "✔", "✔", "✔", "✔"],
-                ["Number of Pages", "5", "8", "12", "15", "Unlimited"],
-                ["Navigation System", "✔", "✔", "✔", "✔", "Editable"],
-                ["Domain (Free for 1 Year)", "—", ".in", ".com / .net / .in", ".com / .net / .in", ".com / .net / .in"],
-                ["Web Space (Free for 1 Year)", "300 MB", "500 MB", "700 MB", "1 GB", "2 GB"],
-                ["Email IDs (Free for 1 Year)", "1", "2", "3", "5", "7"],
-                ["Inquiry Page", "✔", "✔", "✔", "✔", "✔"],
-                ["Secure Admin Panel", "✔", "✔", "✔", "✔", "✔"],
-                ["Editable Content", "✔", "✔", "✔", "✔", "✔"],
-                ["Blog Page", "✔", "✔", "With Comments", "With Comments", "With Comments"],
-                ["Zoom Gallery", "✔", "✔", "✔", "✔", "✔"],
-                ["Editable Slider", "—", "—", "✔", "✔", "✔"],
-                ["Number of Sliders", "1", "2", "3", "—", "Unlimited"],
-                ["Parallax Effect", "No", "1", "2", "3", "Unlimited"],
-                ["Menu Creation", "—", "—", "✔", "✔", "✔"],
-                ["Free Android App", "—", "—", "—", "✔", "✔"],
-                ["Multiple Users", "—", "—", "✔", "✔", "✔"],
-                ["Mobile & Tablet Friendly", "—", "✔", "✔", "✔", "✔"],
-                ["Search Engine Friendly", "✔", "✔", "✔", "✔", "✔"],
-                ["Forms", "1", "1", "2", "2", "Multiple"],
-                ["Social Media Integration", "—", "—", "✔", "✔", "✔"],
-                ["Google Map Integration", "—", "—", "✔", "✔", "✔"],
-                ["WhatsApp Chat Integration", "—", "—", "✔", "✔", "✔"],
-                ["Live Chat Integration", "—", "—", "—", "—", "✔"],
-                ["Free SSL Certificate", "—", "—", "—", "—", "✔"],
-                ["On-Page SEO Optimization", "—", "—", "—", "—", "✔"],
-              ].map((row, index) => (
-                <tr key={index} className={index % 2 === 0 ? "bg-slate-50" : ""}>
-                  <td className="border border-gray-300 px-4 py-3 text-left">
-                    {row[0]}
-                  </td>
-                  {row.slice(1).map((cell, i) => (
-                    <td key={i} className="border border-gray-300">
-                      {cell}
+            <tbody className="text-gray-700 bg-white">
+              {pricingData.map((row, idx) => (
+                <tr
+                  key={idx}
+                  className={`
+                    border-b border-gray-50 transition-colors duration-200 hover:bg-gray-50/50
+                    ${row.isHighlight ? "bg-[#f0f9ff] font-bold text-[#064268]" : ""}
+                  `}
+                >
+                  <td className="px-6 py-4 text-left font-medium border-r border-gray-50">{row.label}</td>
+                  {row.values.map((val, i) => (
+                    <td key={i} className={`px-4 py-4 border-r border-gray-50 last:border-0 ${val === "✔" ? "text-green-500 font-bold text-lg" : ""}`}>
+                      {val}
                     </td>
                   ))}
                 </tr>
               ))}
 
-              <tr className="bg-slate-100">
-                <td className="border border-gray-300 px-4 py-3 text-left font-medium">
-                  Extra Pages (Without Form)
-                </td>
-                <td className="border border-gray-300" colSpan={5}>
-                  ₹500 per additional page
+              <tr className="bg-gray-50/50">
+                <td className="px-6 py-6 text-left font-bold text-[#064268]">Extra Pages</td>
+                <td className="px-4 py-6 text-center font-medium" colSpan={5}>
+                  Starting from <span className="text-[#4DB7FF] font-bold">₹500</span> per additional page
                 </td>
               </tr>
 
-              {/* CTA */}
-              <tr className="bg-[#033a69] text-white">
-                <td className="border border-gray-300 px-4 py-4 text-left font-semibold">
-                  Get Started
-                </td>
-                {[1, 2, 3, 4, 5].map((_, i) => (
-                  <td key={i} className="border border-gray-300 px-4 py-4">
-                    <button className="bg-[#0d6efd] hover:bg-blue-700 transition px-5 py-2 rounded-md font-medium">
+              <tr className="bg-[#064268]/5">
+                <td className="px-6 py-8 text-left font-bold text-[#064268]">Ready to Grow?</td>
+                {tiers.map((_, i) => (
+                  <td key={i} className="px-4 py-8">
+                    <button className="w-full bg-[#064268] text-white py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:bg-[#4DB7FF] hover:shadow-lg hover:shadow-[#4DB7FF]/30 active:scale-95">
                       Get Quote
                     </button>
                   </td>
                 ))}
               </tr>
-
             </tbody>
           </table>
         </div>

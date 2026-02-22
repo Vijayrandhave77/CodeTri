@@ -3,13 +3,12 @@ import ContactUs from "@/components/contact/contactus";
 
 export default function page() {
   return (
-    <div>
+    <div className="bg-white">
       <CommonBanner
         title="Contact Us"
         imageUrl="/img/banner.jpeg"
-        lineColor="border-[#033a69]"
-        height="h-[400px]"
-        subtitle=" We are dedicated to providing the best service with our professional team."
+        height="h-[450px]"
+        subtitle="Have a question or a project in mind? Our expert team at Kodetri Technologies is here to provide strategic IT solutions tailored to your business goals."
       />
       <ContactUs />
     </div>

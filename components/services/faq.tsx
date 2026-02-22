@@ -39,7 +39,7 @@ export default function Faq() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
-    <section className="relative min-h-screen overflow-hidden mb-15">
+    <section className="relative min-h-screen overflow-hidden">
       {/* Professional Parallax Background */}
       <div
         className="absolute inset-0 bg-fixed bg-center bg-cover"
@@ -57,7 +57,7 @@ export default function Faq() {
         {/* FAQ CARD */}
         <div className="w-full max-w-xl rounded-2xl p-10 text-white
           bg-gradient-to-br from-[#0A3D91] via-[#0F6CBD] to-[#1FB6C9]">
-          
+
           <h2 className="text-3xl font-semibold mb-6">
             Frequently Asked Questions
           </h2>
