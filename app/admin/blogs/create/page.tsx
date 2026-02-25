@@ -19,8 +19,8 @@ export default function CreateBlogPage() {
     }
   };
 
-  const handleSubmit = async () =>{
-    try{
+  const handleSubmit = async () => {
+    try {
       setLoading(true)
       const formData = new FormData();
       formData.append("title", title);
@@ -31,33 +31,32 @@ export default function CreateBlogPage() {
       formData.append("tags", tags);
       formData.append("category", category);
 
-      if(featuredImage){
+      if (featuredImage) {
         formData.append("image", featuredImage);
       }
-      const res = await fetch('/api/blog' ,{
+      const res = await fetch('/api/blog', {
         method: "POST",
         body: formData,
       })
-      console.log("res",res)
+      console.log("res", res)
       const data = await res.json();
-      if(!res.ok)
-      {
-        alert(data.error || "Something went wrong" )
+      if (!res.ok) {
+        alert(data.error || "Something went wrong")
       }
       alert("Blog Created Successfully");
       setTitle("");
-    setContent("");
-    setMetaTitle("");
-    setMetaDescription("");
-    setSlug("");
-    setTags("");
-    setCategory("");
-    setFeaturedImage(null);
+      setContent("");
+      setMetaTitle("");
+      setMetaDescription("");
+      setSlug("");
+      setTags("");
+      setCategory("");
+      setFeaturedImage(null);
 
-    }catch(error){
+    } catch (error) {
       console.log("error")
       alert("Error in Creating Blog")
-    } finally{
+    } finally {
       setLoading(false)
     }
   };
@@ -69,7 +68,7 @@ export default function CreateBlogPage() {
       </h1>
 
       <div className="grid grid-cols-12 gap-6">
-                <div className="col-span-12 lg:col-span-8 space-y-6">
+        <div className="col-span-12 lg:col-span-8 space-y-6">
           {/* Blog Main Info */}
           <div className="admin-card p-6">
             <h3 className="font-semibold mb-4">Blog Details</h3>
@@ -90,19 +89,19 @@ export default function CreateBlogPage() {
               placeholder="Write your blog content here..."
               className="input-field"
               value={content}
-              onChange={(e)=>setContent(e.target.value)}
+              onChange={(e) => setContent(e.target.value)}
             />
           </div>
 
           {/* Publish Action */}
           <div className="flex justify-end">
-           <button
-  onClick={handleSubmit}
-  disabled={loading}
-  className="admin-btn w-40"
->
-  {loading ? "Publishing..." : "Publish Blog"}
-</button>
+            <button
+              onClick={handleSubmit}
+              disabled={loading}
+              className="admin-btn w-40"
+            >
+              {loading ? "Publishing..." : "Publish Blog"}
+            </button>
 
           </div>
         </div>
@@ -112,7 +111,7 @@ export default function CreateBlogPage() {
           <div className="admin-card p-5">
             <h3 className="font-semibold mb-4">SEO Settings</h3>
             <div className="space-y-3">
-             <input
+              <input
                 type="text"
                 placeholder="Meta Title"
                 className="input-field"
@@ -143,21 +142,21 @@ export default function CreateBlogPage() {
           <div className="admin-card p-5">
             <h3 className="font-semibold mb-4">Tags & Category</h3>
             <div className="space-y-3">
-             <input
-              type="text"
-              placeholder="Tags (comma separated)"
-              className="input-field"
-              value={tags}
-              onChange={(e) => setTags(e.target.value)}
-            />
+              <input
+                type="text"
+                placeholder="Tags (comma separated)"
+                className="input-field"
+                value={tags}
+                onChange={(e) => setTags(e.target.value)}
+              />
 
-            <input
-              type="text"
-              placeholder="Category"
-              className="input-field"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            />
+              <input
+                type="text"
+                placeholder="Category"
+                className="input-field"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              />
 
             </div>
           </div>

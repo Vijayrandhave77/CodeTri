@@ -78,8 +78,8 @@ export default function Faq() {
 
                 <div
                   className={`grid transition-all duration-300 ease-in-out ${activeIndex === index
-                      ? "grid-rows-[1fr] opacity-100 mt-3"
-                      : "grid-rows-[0fr] opacity-0 mt-0"
+                    ? "grid-rows-[1fr] opacity-100 mt-3"
+                    : "grid-rows-[0fr] opacity-0 mt-0"
                     }`}
                 >
                   <div className="overflow-hidden">

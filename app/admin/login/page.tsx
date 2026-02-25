@@ -103,7 +103,7 @@ export default function AdminLogin() {
             >
               {loading ? "Logging in..." : "Login"}
             </button>
-            {/* <p>Don't have an account <Link href="/register">Register</Link></p> */}
+            {/* <p>Don't have an account <Link href="/admin/register">Register</Link></p> */}
           </form>
         </div>
       </div>

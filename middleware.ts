@@ -5,9 +5,17 @@ export async function middleware(req: NextRequest) {
   const token = req.cookies.get("adminToken")?.value;
 
   if (req.nextUrl.pathname.startsWith("/admin")) {
+    // Allow access to login and register without token
+    if (
+      req.nextUrl.pathname === "/admin/login" ||
+      req.nextUrl.pathname === "/admin/register"
+    ) {
+      return NextResponse.next();
+    }
+
     if (!token) {
       console.log("No token found");
-      return NextResponse.redirect(new URL("/login", req.url));
+      return NextResponse.redirect(new URL("/admin/login", req.url));
     }
 
     try {
@@ -18,7 +26,7 @@ export async function middleware(req: NextRequest) {
       return NextResponse.next();
     } catch (err) {
       console.log("Invalid token");
-      return NextResponse.redirect(new URL("/login", req.url));
+      return NextResponse.redirect(new URL("/admin/login", req.url));
     }
   }
 

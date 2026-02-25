@@ -1,9 +1,16 @@
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import MobileMenu from "./MobileMenu";
 import { FiChevronDown } from "react-icons/fi";
+import { usePathname } from "next/navigation";
 
 const Header = () => {
+  const pathname = usePathname();
+  const isAdminPage = pathname.startsWith("/admin");
+
+  if (isAdminPage) return null;
+
   return (
     <header className="bg-white fixed w-full z-50 shadow-md">
       <div className="max-w-7xl mx-auto px-6 lg:px-20 flex justify-between items-center h-20">

@@ -16,22 +16,22 @@ export default function Home() {
   return (
     <div>
       <HeroSection />
-       <ServicesUI/>
-             <About />
+      <ServicesUI />
+      <About />
 
       <Package />
-     
-          <Technology2/>
+
+      <Technology2 />
 
       <Portfolio />
 
-     
+
       <Faq />
-       <Testimonial />
-             <Counter />
+      <Testimonial />
+      <Counter />
 
       <Blog />
-      <Cta/>
+      <Cta />
     </div>
   );
 }

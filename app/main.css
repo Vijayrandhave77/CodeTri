@@ -576,7 +576,8 @@
   background-size: 100% auto;
   background-position: center top;
   background-repeat: no-repeat;
-  background-color: #051432; /* Fallback for if image ends */
+  background-color: #051432;
+  /* Fallback for if image ends */
 
   /* IMPORTANT: Stable background that doesn't rescale on height change */
 }
@@ -2386,9 +2387,7 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
-.admin-layout-container {
-  padding-top: 80px;
-}
+
 
 
 

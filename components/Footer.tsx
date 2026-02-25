@@ -4,9 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaLinkedinIn, FaInstagram, FaTwitter, FaFacebookF } from "react-icons/fa";
 import { FiMapPin, FiMail, FiPhone, FiArrowUpRight } from "react-icons/fi";
+import { usePathname } from "next/navigation";
 
 const Footer = () => {
+  const pathname = usePathname();
+  const isAdminPage = pathname.startsWith("/admin");
   const currentYear = new Date().getFullYear();
+
+  if (isAdminPage) return null;
 
   const footerLinks = [
     {

@@ -42,7 +42,7 @@ export default function AdminRegister() {
       }
 
       alert("Admin created successfully");
-      router.push("/login");
+      router.push("/admin/login");
 
     } catch (err) {
       setError("Something went wrong");

@@ -1,67 +1,80 @@
+"use client";
 import React from 'react';
+import Tilt from 'react-parallax-tilt';
 
 const Hero3DVisual = () => {
     return (
-        <div className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center mt-10 lg:mt-0 perspective-[1000px]">
-
-            {/* Container holding the 3D items */}
-            <div className="relative w-full max-w-[380px] md:max-w-[450px] aspect-square flex items-center justify-center transform-gpu preserve-3d">
-
+        <div className="relative w-full h-full flex items-center justify-center perspective-[2000px]">
+            <Tilt
+                tiltMaxAngleX={10}
+                tiltMaxAngleY={10}
+                perspective={1000}
+                transitionSpeed={1500}
+                scale={1.02}
+                gyroscope={true}
+                className="relative w-full max-w-[450px] aspect-square flex items-center justify-center transform-gpu preserve-3d"
+            >
                 {/* Main Base Card (Dashboard Mockup) */}
-                <div className="absolute w-full h-[90%] bg-white/70 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_rgba(6,66,104,0.15)] border border-white/60 p-6 flex flex-col transform transition-transform duration-700 rotate-x-[15deg] rotate-y-[-20deg] animate-3d-float z-10">
-
-                    <div className="flex items-center gap-4 mb-8">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#0D6EFD] to-[#4DB7FF] shadow-inner shadow-white/50" />
-                        <div className="flex flex-col gap-2 w-full">
-                            <div className="h-3 w-40 bg-gray-200/80 rounded-full" />
-                            <div className="h-2 w-24 bg-gray-100/80 rounded-full" />
+                <div className="absolute w-[95%] h-[85%] bg-white/40 backdrop-blur-2xl rounded-3xl shadow-[0_40px_100px_rgba(6,66,104,0.12)] border border-white/40 p-8 flex flex-col transform transition-all duration-1000 rotate-x-[10deg] rotate-y-[-15deg] z-10 animate-3d-float">
+                    <div className="flex items-center gap-5 mb-10">
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0D6EFD] to-[#4DB7FF] shadow-lg shadow-[#0D6EFD33] flex items-center justify-center">
+                            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div className="flex flex-col gap-2.5 w-full">
+                            <div className="h-4 w-48 bg-[#06426815] rounded-full" />
+                            <div className="h-2.5 w-32 bg-[#0642680a] rounded-full" />
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-5 flex-1">
-                        <div className="bg-[#4DB7FF]/20 rounded-xl p-4 flex flex-col justify-end border border-[#4DB7FF]/30">
-                            <div className="h-20 w-full bg-[#0D6EFD]/20 rounded-lg mb-3" />
-                            <div className="h-2 w-full bg-[#0D6EFD]/30 rounded-full" />
+                    <div className="grid grid-cols-2 gap-6 flex-1">
+                        <div className="bg-gradient-to-b from-[#4DB7FF0a] to-transparent rounded-2xl p-5 flex flex-col justify-end border border-[#4DB7FF15]">
+                            <div className="h-24 w-full bg-gradient-to-t from-[#0D6EFD15] to-transparent rounded-xl mb-4" />
+                            <div className="h-2.5 w-full bg-[#0D6EFD25] rounded-full" />
                         </div>
-                        <div className="bg-[#4DB7FF]/10 rounded-xl p-4 flex flex-col justify-end border border-[#4DB7FF]/20">
-                            <div className="h-24 w-full bg-[#064268]/20 rounded-lg mb-3" />
-                            <div className="h-2 w-full bg-[#064268]/30 rounded-full" />
+                        <div className="bg-gradient-to-b from-[#06426808] to-transparent rounded-2xl p-5 flex flex-col justify-end border border-[#06426810]">
+                            <div className="h-28 w-full bg-gradient-to-t from-[#06426815] to-transparent rounded-xl mb-4" />
+                            <div className="h-2.5 w-full bg-[#06426815] rounded-full" />
                         </div>
                     </div>
 
-                    <div className="h-10 w-full bg-[#064268]/5 rounded-xl border border-[#064268]/10 mt-5" />
+                    <div className="h-12 w-full bg-white/50 rounded-2xl border border-[#0642680a] mt-6 flex items-center px-4 gap-3">
+                        <div className="w-6 h-6 rounded-full bg-[#0D6EFD22]" />
+                        <div className="h-2 w-32 bg-[#06426815] rounded-full" />
+                    </div>
                 </div>
 
                 {/* Floating Code Card */}
-                <div className="absolute -right-8 md:-right-16 top-10 md:top-16 w-64 bg-[#064268] backdrop-blur-md rounded-xl shadow-[0_30px_60px_rgba(0,0,0,0.3)] border border-white/10 p-5 transform rotate-x-[20deg] rotate-y-[-10deg] translate-z-[80px] md:translate-z-[120px] animate-3d-float-reverse z-20">
-                    <div className="flex gap-2 mb-4">
-                        <div className="w-3 h-3 rounded-full bg-red-400" />
-                        <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                        <div className="w-3 h-3 rounded-full bg-green-400" />
+                <div className="absolute -right-10 md:-right-20 top-12 md:top-20 w-72 bg-[#064268e6] backdrop-blur-xl rounded-2xl shadow-[0_40px_80px_rgba(0,0,0,0.4)] border border-white/10 p-6 transform translate-z-[150px] rotate-x-[15deg] rotate-y-[-5deg] animate-3d-float-reverse z-20 overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#0D6EFD33] blur-3xl rounded-full"></div>
+                    <div className="flex gap-2.5 mb-5 relative z-10">
+                        <div className="w-3.5 h-3.5 rounded-full bg-[#FF5F56]" />
+                        <div className="w-3.5 h-3.5 rounded-full bg-[#FFBD2E]" />
+                        <div className="w-3.5 h-3.5 rounded-full bg-[#27C93F]" />
                     </div>
-                    <div className="space-y-2 font-mono text-[11px] md:text-xs text-blue-200 leading-relaxed">
-                        <p><span className="text-pink-400">import</span> {"{"} Innovation {"}"} <span className="text-pink-400">from</span> <span className="text-green-300">'kodetri'</span>;</p>
-                        <p className="mt-2"><span className="text-pink-400">const</span> <span className="text-blue-100">project</span> = <span className="text-pink-400">await</span> Innovation.build();</p>
-                        <p className="mt-2"><span className="text-pink-400">if</span> (project.success) {"{"}</p>
-                        <p className="pl-4">project.scale<span className="text-yellow-300">()</span>;</p>
-                        <p>{"}"}</p>
+                    <div className="space-y-3 font-mono text-[11px] md:text-[13px] text-blue-100/90 leading-relaxed relative z-10">
+                        <p><span className="text-[#F97316]">import</span> {"{"} Tech {"}"} <span className="text-[#F97316]">from</span> <span className="text-[#10B981]">'kodetri'</span>;</p>
+                        <p className="mt-3"><span className="text-[#F97316]">const</span> <span className="text-white">app</span> = <span className="text-[#F97316]">await</span> Tech.scale();</p>
+                        <p className="mt-3 opacity-60">// Building future...</p>
+                        <p className=""><span className="text-[#F97316]">app</span>.deploy<span className="text-[#FDE047]">()</span>;</p>
                     </div>
                 </div>
 
                 {/* Floating Stat Card */}
-                <div className="absolute -left-6 md:-left-12 bottom-12 md:bottom-20 w-48 md:w-56 bg-white/90 backdrop-blur-md rounded-xl shadow-[0_25px_50px_rgba(6,66,104,0.2)] border border-white p-4 transform rotate-x-[5deg] rotate-y-[-25deg] translate-z-[50px] md:translate-z-[90px] animate-3d-float z-30">
-                    <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                            <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                <div className="absolute -left-10 md:-left-16 bottom-16 md:bottom-24 w-56 md:w-64 bg-white/95 backdrop-blur-xl rounded-2xl shadow-[0_30px_70px_rgba(6,66,104,0.25)] border border-white p-5 transform translate-z-[120px] rotate-x-[5deg] rotate-y-[-20deg] animate-3d-float z-30">
+                    <div className="flex items-center gap-5">
+                        <div className="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center group">
+                            <svg className="w-8 h-8 text-green-500 transform group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
                         </div>
                         <div>
-                            <p className="text-xs text-slate-500 font-bold tracking-wider uppercase">Performance</p>
-                            <p className="text-2xl font-black text-[#064268]">100%</p>
+                            <p className="text-[10px] text-slate-400 font-bold tracking-widest uppercase mb-1">Reliability</p>
+                            <div className="flex items-baseline gap-1">
+                                <p className="text-3xl font-black text-[#064268]">99.9</p>
+                                <span className="text-lg font-bold text-[#0D6EFD]">%</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-            </div>
+            </Tilt>
         </div>
     );
 };
