@@ -1,32 +1,3 @@
-// import { NextResponse } from "next/server";
-
-// import User from "@/models/Admin";
-// import dbConnect from "@/utils/lib/dbConnect";
-// import bcrypt from "bcryptjs";
-
-// export async function POST(req:any){
-//     try{
-//         await dbConnect();
-//         const {name, email, password} = await req.json();
-
-//         const existingUser = await User.findOne({email});
-//         if(existingUser){
-//             return
-//             NextResponse.json({message: "User already exists"},{status:400});
-//         };
-
-//         const hashedPassword = await bcrypt.hash(password,10);
-//         const user = await User.create({
-//              name,
-//             email,
-//             password: hashedPassword,
-//         } )
-//         return NextResponse.json({message:"User register SuccessFully"});
-//     }catch(error){
-//         return NextResponse.json({error: error.message},{status:500})
-//     }
-// }
-
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/lib/dbConnect";
 import Admin from "@/models/Admin";
@@ -40,7 +11,7 @@ export async function POST(req: Request) {
     if (!name || !email || !password) {
       return NextResponse.json(
         { message: "All fields are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
     const existingAdmin = await Admin.findOne({ email });
@@ -48,14 +19,14 @@ export async function POST(req: Request) {
     if (existingAdmin) {
       return NextResponse.json(
         { message: "Admin already exists" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const newAdmin = await Admin.create({
       name,
       email,
-      password, 
+      password,
     });
 
     return NextResponse.json({
@@ -69,7 +40,7 @@ export async function POST(req: Request) {
   } catch (error) {
     return NextResponse.json(
       { message: "Something went wrong" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

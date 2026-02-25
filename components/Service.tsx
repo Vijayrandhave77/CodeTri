@@ -43,20 +43,7 @@ const services = [
     icon: <FaBullhorn />,
     points: ["SEO Optimization", "Social Media", "Lead Generation"],
   },
-  {
-    title: "Web Development",
-    desc: "Modern & scalable web solutions",
-    image: "https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg",
-    icon: <FaCode />,
-    points: ["Responsive UI", "SEO Friendly", "Fast Performance"],
-  },
-  {
-    title: "Mobile App Development",
-    desc: "Android & iOS applications",
-    image: "https://images.pexels.com/photos/6078127/pexels-photo-6078127.jpeg",
-    icon: <FaMobileAlt />,
-    points: ["Flutter & React Native", "Secure APIs", "App Store Support"],
-  },
+
 ];
 
 export default function ServiceUI() {

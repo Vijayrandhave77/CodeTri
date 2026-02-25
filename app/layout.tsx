@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Hammersmith_One } from "next/font/google";
 import "./globals.css";
-import "./main.css"
-import Header from "@/components/Header";
-import Footer from "../components/Footer";
+import "./main.css";
 import Script from "next/script";
-import AosInit from "@/components/AosInit";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "Kodetri Technologies",
     images: [
       {
-        url: "/sublogo.png", // Using sublogo.png as OG image as it's available
+        url: "/sublogo.png",
         width: 800,
         height: 600,
         alt: "Kodetri Technologies Logo",
@@ -101,50 +98,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased`}
       >
-        <AosInit />
-        <Header />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "Kodetri Technologies",
-              "url": "https://code-tri.vercel.app",
-              "logo": "https://code-tri.vercel.app/sublogo.png",
-              "sameAs": [
-                "https://www.facebook.com/kodetri",
-                "https://www.linkedin.com/company/kodetri",
-                "https://twitter.com/kodetri"
-              ],
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "telephone": "+91-XXXXXXXXXX",
-                "contactType": "customer service",
-                "areaServed": "IN",
-                "availableLanguage": "en"
-              }
-            })
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": "Kodetri Technologies",
-              "url": "https://code-tri.vercel.app",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://code-tri.vercel.app/blog?q={search_term_string}",
-                "query-input": "required name=search_term_string"
-              }
-            })
-          }}
-        />
         {children}
-        <Footer />
       </body>
     </html>
   );

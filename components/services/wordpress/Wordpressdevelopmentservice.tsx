@@ -106,7 +106,6 @@ const Wordpressdevelopmentservice = () => {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

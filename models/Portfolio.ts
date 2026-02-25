@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import mongoosePaginate from "mongoose-paginate-v2";
 
 const portfolioSchema = new mongoose.Schema(
   {
@@ -35,12 +36,12 @@ const portfolioSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // creates createdAt & updatedAt
-  }
+    timestamps: true,
+  },
 );
 
+portfolioSchema.plugin(mongoosePaginate);
 const Portfolio =
-  mongoose.models.Portfolio ||
-  mongoose.model("Portfolio", portfolioSchema);
+  mongoose.models.Portfolio || mongoose.model("Portfolio", portfolioSchema);
 
 export default Portfolio;
