@@ -1,6 +1,7 @@
 import dbConnect from "@/utils/lib/dbConnect";
 import Contact from "@/models/Contact";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import generateOptions from "@/utils/helpers/generateOptions";
 
 export async function POST(req: Request) {
   try {
@@ -12,7 +13,7 @@ export async function POST(req: Request) {
     if (!name || !email || !message) {
       return NextResponse.json(
         { success: false, message: "Required fields missing" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -23,24 +24,25 @@ export async function POST(req: Request) {
       message,
     });
 
-    return NextResponse.json(
-      { success: true, data: inquiry },
-      { status: 201 }
-    );
+    return NextResponse.json({ success: true, data: inquiry }, { status: 201 });
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Inquiry submission failed" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-export async function GET() {
+
+export async function GET(req: NextRequest) {
   try {
     await dbConnect();
 
-    const inquiries = await Contact.find({
-      deletedAt: null,
-    }).sort({ createdAt: -1 });
+    const options = generateOptions(req);
+
+    const inquiries = await (Contact as any).paginate(
+      { deletedAt: null },
+      options,
+    );
 
     return NextResponse.json({
       success: true,
@@ -49,7 +51,7 @@ export async function GET() {
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Failed to fetch inquiries" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

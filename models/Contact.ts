@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import mongoosePaginate from "mongoose-paginate-v2";
 
 const contactSchema = new mongoose.Schema(
   {
@@ -34,9 +35,10 @@ const contactSchema = new mongoose.Schema(
       default: null,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
+contactSchema.plugin(mongoosePaginate);
 const Contact =
   mongoose.models.Contact || mongoose.model("Contact", contactSchema);
 

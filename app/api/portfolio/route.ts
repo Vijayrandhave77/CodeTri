@@ -1,16 +1,16 @@
 import cloudinary from "@/utils/cloudinary";
 import Portfolio from "@/models/Portfolio";
 import dbConnect from "@/utils/lib/dbConnect";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import generateOptions from "@/utils/helpers/generateOptions";
 
-
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     await dbConnect();
 
-    const portfolios = await Portfolio.find({
-      deletedAt: null,
-    }).sort({ createdAt: -1 });
+     const options = generateOptions(req);
+
+    const portfolios = await (Portfolio as any).paginate({ deletedAt: null }, options);
 
     return NextResponse.json({
       success: true,
@@ -19,7 +19,7 @@ export async function GET() {
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Failed to fetch portfolio" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -64,12 +64,12 @@ export async function POST(req: Request) {
 
     return NextResponse.json(
       { success: true, data: portfolio },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Upload failed" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
