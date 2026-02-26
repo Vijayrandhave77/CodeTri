@@ -10,7 +10,7 @@ export default function AdminLayout({
 }) {
   const toggleSidebar = () => {};
   return (
-    <div className="flex min-h-screen bg-light-color admin-layout-container">
+    <div className="flex min-h-screen bg-light-color ">
       <Sidebar />
       <div className="flex-1 flex flex-col">
         <AdminHeader toggleSidebar={toggleSidebar} />

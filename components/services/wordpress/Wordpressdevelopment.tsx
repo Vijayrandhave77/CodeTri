@@ -13,7 +13,7 @@ const Wordpressdevelopment = () => {
           <div className="relative group" data-aos="fade-right">
             <div className="absolute inset-0 bg-[#4DB7FF] opacity-10 rounded-3xl transform rotate-3 scale-[1.05] transition-transform duration-500 group-hover:rotate-6"></div>
             <Image
-              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80"
+              src="/img/wordpress.jpg"
               alt="WordPress Team Discussion"
               width={600}
               height={400}

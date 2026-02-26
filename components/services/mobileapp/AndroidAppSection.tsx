@@ -12,7 +12,7 @@ const AndroidAppSection = () => {
           <div className="relative group order-2 lg:order-1" data-aos="fade-right">
             <div className="absolute inset-0 bg-[#4DB7FF] opacity-5 rounded-3xl transform rotate-3 scale-[1.05] transition-transform duration-500 group-hover:rotate-6"></div>
             <Image
-              src="/img/android-dev-main.jpg"
+              src="/img/anroid.jpg"
               alt="Android App Development"
               width={600}
               height={460}
@@ -21,7 +21,7 @@ const AndroidAppSection = () => {
             <div className="absolute -bottom-8 -right-8 w-1/2 hidden lg:block z-20" data-aos="zoom-in" data-aos-delay="200">
               <div className="p-2 bg-white rounded-3xl shadow-2xl border border-gray-100">
                 <Image
-                  src="/img/android-interface.jpg"
+                  src="/img/anroid3.jpg"
                   alt="Android Interface Design"
                   width={420}
                   height={260}

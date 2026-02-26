@@ -22,8 +22,8 @@ export default function Sidebar() {
 
   return (
     <aside className="admin-sidebar w-64 bg-primary-color text-white flex flex-col min-h-screen sticky top-0">
-      <div className="p-6 text-2xl font-bold border-b border-primary-color/50">
-        Codetri Admin
+      <div className="p-6 text-2xl font-bold  border-primary-color/50">
+        KODETRI
       </div>
 
       <nav className="flex-1 overflow-y-auto">

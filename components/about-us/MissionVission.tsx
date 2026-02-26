@@ -9,7 +9,7 @@ export default function MissionVision() {
       title: "Our Mission",
       desc: "To deliver scalable, secure, and user-centric technology solutions by combining modern development practices, cutting-edge tools, and a dedicated team of experts.",
       icon: Rocket,
-      image: "/img/mission.jpg",
+      image: "/img/ourmission.jpg",
     },
     {
       title: "Our Core Values",

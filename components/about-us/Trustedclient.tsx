@@ -3,7 +3,7 @@ import React from "react";
 import Image from "next/image";
 
 const clients = [
-  "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg",
+  "/img/client/vellymeta.jpg",
   "https://upload.wikimedia.org/wikipedia/commons/4/4e/Stripe_Logo%2C_revised_2016.svg",
   "https://upload.wikimedia.org/wikipedia/commons/c/ca/Walmart_logo.svg",
   "https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg",
