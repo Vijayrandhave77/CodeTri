@@ -6,6 +6,7 @@ import Link from "next/link";
 import Pagination from "@/components/Common/Pagination";
 import BasicProvider from "@/utils/BasicProvider";
 import { useSearchParams } from "next/navigation";
+import { formatDate } from "@/utils/helpers/dateHelper";
 
 const Blogcard = () => {
   const basicProvider: any = BasicProvider();
@@ -71,11 +72,7 @@ const Blogcard = () => {
                 <div className="flex items-center gap-5 text-gray-400 text-xs font-bold tracking-widest uppercase mb-4">
                   <span className="flex items-center gap-1.5 group-hover:text-[#4DB7FF] transition-colors">
                     <Calendar size={14} />
-                    {blog?.date}
-                  </span>
-                  <span className="flex items-center gap-1.5 group-hover:text-[#4DB7FF] transition-colors">
-                    <User size={14} />
-                    {blog?.author}
+                    {formatDate(blog?.createdAt)}
                   </span>
                 </div>
 
