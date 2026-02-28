@@ -18,105 +18,105 @@ type Blog = {
 export default function BlogsPage() {
   const [selected, setSelected] = useState<string[]>([]);
 
-    const [blogs, setBlogs] = useState<Blog[]>([]);
-    const router = useRouter();
-    useEffect(() => {
-      const getallblog = async () => {
-        try {
-          const res = await fetch("/api/blog");
-          const data = await res.json();
-          console.log("API data:", data);
-          setBlogs(data.data);
-        } catch (error) {
-          console.error("Error fetching blogs:", error);
-        }
-      };
-      getallblog(); // ✅ CALL IT
-    }, []);
-
-const handleDelete = async (id: string) => {
-  const confirmDelete = confirm("Are you sure you want to delete this blog?");
-  if (!confirmDelete) return;
-
-  try {
-    const res = await fetch(`/api/blog/${id}`, {
-      method: "DELETE",
-    });
-
-    const data = await res.json();
-
-    if (!res.ok) {
-      alert(data.message || "Delete failed");
-      return;
-    }
-
-    // ✅ Remove blog instantly from UI
-    setBlogs((prevBlogs) =>
-      prevBlogs.filter((blog) => blog._id !== id)
-    );
-
-    alert("Blog deleted successfully");
-
-  } catch (error) {
-    console.error(error);
-    alert("Something went wrong");
-  }
-};
-
-
-
-    // console.log("blogs", blogs)
-
-      const handleEdit = (id: number) =>{
-        router.push(`/admin/blogs/edit/${id}`);
+  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const router = useRouter();
+  useEffect(() => {
+    const getallblog = async () => {
+      try {
+        const res = await fetch("/api/blog");
+        const data = await res.json();
+        console.log("API data:", data);
+        setBlogs(data.data);
+      } catch (error) {
+        console.error("Error fetching blogs:", error);
       }
-const handleBulkDelete = async () => {
-  if (selected.length === 0) return;
+    };
+    getallblog(); // ✅ CALL IT
+  }, []);
 
-  const confirmDelete = confirm(
-    `Delete ${selected.length} selected blogs?`
-  );
-  if (!confirmDelete) return;
+  const handleDelete = async (id: string) => {
+    const confirmDelete = confirm("Are you sure you want to delete this blog?");
+    if (!confirmDelete) return;
 
-  try {
-    const res = await fetch("/api/blog/bulk-delete", {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        ids: selected,
-        action: "delete", // soft delete
-      }),
-    });
+    try {
+      const res = await fetch(`/api/blog/${id}`, {
+        method: "DELETE",
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    if (!res.ok) {
-      alert(data.message || "Bulk delete failed");
-      return;
+      if (!res.ok) {
+        alert(data.message || "Delete failed");
+        return;
+      }
+
+      // ✅ Remove blog instantly from UI
+      setBlogs((prevBlogs) =>
+        prevBlogs.filter((blog) => blog._id !== id)
+      );
+
+      alert("Blog deleted successfully");
+
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong");
     }
+  };
 
-    // ✅ Instantly remove from UI
-    setBlogs((prev) =>
-      prev.filter((blog) => !selected.includes(blog._id))
-    );
 
-    setSelected([]);
 
-  } catch (error) {
-    console.error(error);
-    alert("Something went wrong");
+  // console.log("blogs", blogs)
+
+  const handleEdit = (id: number) => {
+    router.push(`/admin/blogs/edit/${id}`);
   }
-};
+  const handleBulkDelete = async () => {
+    if (selected.length === 0) return;
+
+    const confirmDelete = confirm(
+      `Delete ${selected.length} selected blogs?`
+    );
+    if (!confirmDelete) return;
+
+    try {
+      const res = await fetch("/api/blog/bulk-delete", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ids: selected,
+          action: "delete", // soft delete
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.message || "Bulk delete failed");
+        return;
+      }
+
+      // ✅ Instantly remove from UI
+      setBlogs((prev) =>
+        prev.filter((blog) => !selected.includes(blog._id))
+      );
+
+      setSelected([]);
+
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong");
+    }
+  };
 
   const toggleAll = () => {
-  setSelected(
-    selected.length === blogs.length
-      ? []
-      : blogs.map((b) => b._id)
-  );
-};
+    setSelected(
+      selected.length === blogs.length
+        ? []
+        : blogs.map((b) => b._id)
+    );
+  };
 
 
   const toggleOne = (id: string) => {
@@ -189,7 +189,7 @@ const handleBulkDelete = async () => {
                 <button className="text-blue-600 hover:text-blue-800" onClick={() => handleEdit(blog._id)}>
                   <FiEdit />
                 </button>
-                <button className="text-red-600 hover:text-red-800"  onClick={() => handleDelete(blog._id)}>
+                <button className="text-red-600 hover:text-red-800" onClick={() => handleDelete(blog._id)}>
                   <FiTrash2 />
                 </button>
               </td>

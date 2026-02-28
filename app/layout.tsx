@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Hammersmith_One } from "next/font/google";
 import "./globals.css";
 import "./main.css";
 import Script from "next/script";
-import AosInit from "@/components/AosInit";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,8 +21,57 @@ const hammersmithOne = Hammersmith_One({
 });
 
 export const metadata: Metadata = {
-  title: "Kodetri Technologies",
-  description: "Innovation in Every Line of Code",
+  title: {
+    default: "Kodetri Technologies | Custom Software & Web Design India",
+    template: "%s | Kodetri Technologies",
+  },
+  description: "Kodetri Technologies provides high-quality custom software development, professional web design, and mobile app solutions in India. Innovation in every line of code.",
+  keywords: ["Software Development India", "Web Design Company India", "Mobile App Development", "IT Consulting India", "Full Stack Development", "Kodetri Technologies"],
+  authors: [{ name: "Kodetri Technologies", url: "https://code-tri.vercel.app" }],
+  creator: "Kodetri Technologies",
+  publisher: "Kodetri Technologies",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  metadataBase: new URL("https://code-tri.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Kodetri Technologies | Custom Software & Web Design India",
+    description: "Empowering businesses with cutting-edge web and mobile applications. Partner with the best development agency in India.",
+    url: "https://code-tri.vercel.app",
+    siteName: "Kodetri Technologies",
+    images: [
+      {
+        url: "/sublogo.png",
+        width: 800,
+        height: 600,
+        alt: "Kodetri Technologies Logo",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kodetri Technologies | Innovating Software Solutions",
+    description: "Innovation in Every Line of Code. Leading Development Agency.",
+    images: ["/sublogo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({

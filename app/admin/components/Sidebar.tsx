@@ -8,17 +8,26 @@ import {
   FiChevronDown,
   FiChevronUp,
   FiTrash2,
+  FiLogOut,
 } from "react-icons/fi";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
 
   const [blogOpen, setBlogOpen] = useState(false);
   const [portfolioOpen, setPortfolioOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+
+  const handleLogout = () => {
+    document.cookie = "adminToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+    router.push("/admin/login");
+    router.refresh();
+  };
 
   return (
     <aside className="admin-sidebar w-64 bg-primary-color text-white flex flex-col min-h-screen sticky top-0">
@@ -60,7 +69,7 @@ export default function Sidebar() {
 
             <Link href="/admin/blogs/trash">
               <div className={`submenu trash ${pathname === "/admin/blogs/trash" ? "active" : ""}`}>
-                 Trash Blogs
+                Trash Blogs
               </div>
             </Link>
           </div>
@@ -91,7 +100,7 @@ export default function Sidebar() {
 
             <Link href="/admin/portfolio/trash">
               <div className={`submenu trash ${pathname === "/admin/portfolio/trash" ? "active" : ""}`}>
-                 Trash Portfolio
+                Trash Portfolio
               </div>
             </Link>
           </div>
@@ -116,15 +125,19 @@ export default function Sidebar() {
 
             <Link href="/admin/contact/trash">
               <div className={`submenu trash ${pathname === "/admin/contact/trash" ? "active" : ""}`}>
-                 Trash Contact
+                Trash Contact
               </div>
             </Link>
           </div>
         </div>
       </nav>
 
-      <div className="p-6 border-t border-primary-color/50 cursor-pointer hover:bg-primary-color/80">
-        Logout
+      <div
+        onClick={handleLogout}
+        className="p-6 border-t border-primary-color/50 cursor-pointer hover:bg-primary-color/80 flex items-center gap-3"
+      >
+        <FiLogOut size={20} />
+        <span>Logout</span>
       </div>
     </aside>
   );

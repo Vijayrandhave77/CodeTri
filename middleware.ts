@@ -5,6 +5,7 @@ export async function middleware(req: NextRequest) {
   const token = req.cookies.get("adminToken")?.value;
   const { pathname } = req.nextUrl;
 
+  // Allow access to login and register without token
   if (pathname === "/admin/login" || pathname === "/admin/register") {
     return NextResponse.next();
   }
@@ -17,9 +18,9 @@ export async function middleware(req: NextRequest) {
     try {
       const secret = new TextEncoder().encode(process.env.JWT_SECRET);
       await jwtVerify(token, secret);
-
       return NextResponse.next();
     } catch (err) {
+      console.log("Invalid token");
       return NextResponse.redirect(new URL("/admin/login", req.url));
     }
   }

@@ -4,31 +4,42 @@ import {
   Monitor,
   Code2,
   Smartphone,
-  Layers,
+  Globe,
+  Palette,
   ArrowRight
 } from "lucide-react";
 import Link from "next/link";
 
 const services = [
   {
-    title: "Web Designing",
-    description: "Designing visually stunning and intuitive websites that capture your brand's essence and engage customers.",
-    icon: Monitor,
+    title: "Static Website Development",
+    description: "Blazing fast, secure, and SEO-optimized static sites that deliver an exceptional user experience and instant load times.",
+    icon: Globe,
+    href: "/static-website",
   },
   {
-    title: "Web Development",
-    description: "Building robust, scalable, and high-performance web applications using the latest modern technologies.",
+    title: "Web Application Development",
+    description: "Scalable and robust full-stack web applications built with modern frameworks to solve complex business challenges.",
     icon: Code2,
+    href: "/dynamic-website",
   },
   {
-    title: "App Development",
-    description: "Creating seamless mobile experiences across iOS and Android that solve real-world business problems.",
+    title: "Mobile App Development",
+    description: "High-performance native and cross-platform mobile apps that provide seamless functionality across all devices.",
     icon: Smartphone,
+    href: "/mobile-app",
   },
   {
-    title: "Graphic Designing",
-    description: "Transforming ideas into powerful visual narratives through expert branding and creative graphic design.",
-    icon: Layers,
+    title: "WordPress Development",
+    description: "Custom WordPress themes and plugins designed to give you full control over your content with ease of management.",
+    icon: Monitor,
+    href: "/word-press",
+  },
+  {
+    title: "UI / UX Design",
+    description: "User-centric design strategies that combine aesthetics with functionality to create intuitive and engaging digital journeys.",
+    icon: Palette,
+    href: "/logo-&-graphic-design",
   },
 ];
 
@@ -49,11 +60,11 @@ const Whatwedo = () => {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-x-12 lg:gap-x-16 gap-y-16">
           {services.map((item, index) => (
             <div
               key={index}
-              className="group bg-white rounded-3xl p-10 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_20px_50px_rgba(6,66,104,0.12)] transition-all duration-500 hover:-translate-y-3 relative flex flex-col items-center text-center pt-20"
+              className="group bg-white rounded-3xl p-10 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_20px_50px_rgba(13,110,253,0.12)] transition-all duration-500 hover:-translate-y-3 relative flex flex-col items-center text-center pt-20"
               data-aos="fade-up"
               data-aos-delay={index * 100}
             >
@@ -73,7 +84,7 @@ const Whatwedo = () => {
               </p>
 
               <Link
-                href="/services"
+                href={item.href}
                 className="inline-flex items-center gap-2 text-[#064268] font-bold text-xs uppercase tracking-widest group/link transition-colors hover:text-[#4DB7FF]"
               >
                 Learn More

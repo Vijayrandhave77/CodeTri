@@ -12,6 +12,7 @@ const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
     document.cookie =
       "adminToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
     router.push("/admin/login");
+    router.refresh();
   };
 
   return (

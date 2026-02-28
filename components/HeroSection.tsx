@@ -17,52 +17,66 @@ export default function HeroSection() {
       <FaReact className="absolute top-32 left-20 text-[#0D6EFD] opacity-70 animate-float text-5xl" />
       <FaNodeJs className="absolute bottom-32 right-24 text-green-600 opacity-70 animate-float-slow text-5xl" />
       <SiMongodb className="absolute top-1/2 right-10 text-green-700 opacity-70 animate-float text-4xl" />
-      <SiNextdotjs className="absolute top-1/3 left-[55%] text-gray-800 opacity-70 animate-float text-5xl" />
+      <SiNextdotjs className="absolute top-[15%] left-[60%] text-gray-800 opacity-60 animate-float text-5xl z-0" />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <div className="relative z-20">
-          <h1 data-aos="fade-up" className="text-3xl md:text-4xl font-bold text-[#064268] leading-tight drop-shadow-sm">
-            Modern. Scalable. Clean-Code
-            <span className="text-[#0D6EFD]">
-              {" "}
-              Digital Solutions by Kodetri Technologies
+          <div data-aos="fade-right" className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D6EFD11] border border-[#0D6EFD22] text-[#0D6EFD] text-sm font-semibold mb-6">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0D6EFD] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0D6EFD]"></span>
+            </span>
+            Innovation Starts Here
+          </div>
+
+          <h1 data-aos="fade-up" className="text-4xl md:text-6xl font-extrabold text-[#064268] leading-[1.1] tracking-tight">
+            Modern. Scalable.
+            <span className="block mt-2 bg-gradient-to-r from-[#0D6EFD] via-[#4DB7FF] to-[#0D6EFD] bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">
+              Digital Solutions by Kodetri
             </span>
           </h1>
 
-          <p data-aos="fade-up" data-aos-delay="100" className="mt-6 text-lg md:text-xl text-gray-600 max-w-xl leading-relaxed">
-            Kodetri Technologies is a results-driven software development
-            company delivering high-performance web and mobile applications. We
-            help startups and enterprises build secure, scalable and
-            future-ready digital products with clean architecture and modern
-            UI/UX.
+          <p data-aos="fade-up" data-aos-delay="100" className="mt-8 text-lg md:text-xl text-slate-600 max-w-xl leading-relaxed font-medium">
+            Helping startups and enterprises build <span className="text-[#064268] font-bold">secure, scalable,</span> and future-ready digital products with clean architecture and world-class UI/UX.
           </p>
 
-          <div data-aos="fade-up" data-aos-delay="200" className="mt-10 flex gap-6">
+          <div data-aos="fade-up" data-aos-delay="200" className="mt-12 flex flex-wrap gap-5">
             <Link
               href="/contact"
-              className="px-6 py-2 md:px-8 md:py-3 rounded-xl font-semibold text-white bg-[#064268] hover:bg-[#032A43] transition shadow-lg shadow-[#06426833]"
+              className="group relative px-8 py-4 rounded-2xl font-bold text-white bg-[#064268] overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-[#06426844]"
             >
-              Contact Us
+              <span className="relative z-10">Start Your Project</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0D6EFD] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </Link>
 
             <Link
               href="/portfolio"
-              className="px-6 py-2 md:px-8 md:py-3 rounded-xl font-semibold text-[#064268] border border-[#064268] hover:bg-[#064268] hover:text-white transition shadow-md"
+              className="px-8 py-4 rounded-2xl font-bold text-[#064268] bg-white border border-slate-200 hover:border-[#0D6EFD] hover:text-[#0D6EFD] transition-all hover:bg-slate-50 shadow-lg shadow-slate-200/50"
             >
-              Our Work
+              View Our Work
             </Link>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="300" className="mt-12 flex items-center gap-6">
+            <div className="flex -space-x-3">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+                  <img src={`https://i.pravatar.cc/150?u=${i}`} alt="user" className="w-full h-full object-cover" />
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-slate-500 font-semibold">
+              Trusted by <span className="text-[#064268]">50+ companies</span> worldwide
+            </p>
           </div>
         </div>
 
-        <div data-aos="zoom-in" data-aos-delay="300" className="relative z-20 flex justify-center w-full min-h-[400px]">
-          <div className="relative w-full max-w-[500px] h-[400px] md:h-[500px]">
-            {/* Glow / Aura behind the 3D element */}
-            <div className="absolute inset-0 w-full h-full bg-[#0D6EFD33] blur-[100px] rounded-full pointer-events-none"></div>
+        <div data-aos="zoom-in" data-aos-delay="300" className="relative z-20 flex justify-center w-full">
+          <div className="relative w-full max-w-[600px] aspect-square flex items-center justify-center">
+            {/* Main Ambient Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-[#0D6EFD11] to-[#4DB7FF11] blur-[120px] rounded-full pointer-events-none animate-pulse"></div>
 
-            {/* Elegant Custom 3D Component */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Hero3DVisual />
-            </div>
+            <Hero3DVisual />
           </div>
         </div>
       </div>

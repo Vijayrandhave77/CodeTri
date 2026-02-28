@@ -43,7 +43,7 @@ const services = [
     icon: <FaBullhorn />,
     points: ["SEO Optimization", "Social Media", "Lead Generation"],
   },
- 
+
 ];
 
 export default function ServiceUI() {
