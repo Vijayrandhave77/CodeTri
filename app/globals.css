@@ -59,7 +59,8 @@ span a {
   }
 
   .admin-table-container {
-    @apply bg-white rounded-xl shadow-[0_4px_24px_-4px_rgba(6, 66, 104, 0.06)] border border-slate-100 overflow-hidden;
+    @apply bg-white rounded-xl border border-slate-100 overflow-hidden;
+    box-shadow: 0 4px 24px -4px rgba(6, 66, 104, 0.06);
   }
 
   .admin-th {
