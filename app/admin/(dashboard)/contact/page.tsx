@@ -1,5 +1,7 @@
 "use client";
 
+import { FiMail, FiTrash2 } from "react-icons/fi";
+
 const dummyContacts = [
   { id: 1, name: "John Doe", email: "john@example.com", message: "Hi, I need help." },
   { id: 2, name: "Jane Smith", email: "jane@example.com", message: "Interested in your services." },
@@ -7,27 +9,61 @@ const dummyContacts = [
 
 export default function ContactPage() {
   return (
-    <div className="overflow-x-auto">
-      <h2 className="text-2xl font-semibold mb-4 text-dark-color">Contact Inquiries</h2>
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-800 tracking-tight">Contact Inquiries</h2>
+          <p className="text-gray-500 mt-1 text-sm">Manage messages from your website visitors.</p>
+        </div>
+      </div>
 
-      <table className="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
-        <thead className="bg-primary-color text-white">
-          <tr>
-            <th className="py-3 px-6 text-left">Name</th>
-            <th className="py-3 px-6 text-left">Email</th>
-            <th className="py-3 px-6 text-left">Message</th>
-          </tr>
-        </thead>
-        <tbody>
-          {dummyContacts.map((contact) => (
-            <tr key={contact.id} className="border-b last:border-b-0 hover:bg-gray-100">
-              <td className="py-3 px-6">{contact.name}</td>
-              <td className="py-3 px-6">{contact.email}</td>
-              <td className="py-3 px-6">{contact.message}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="admin-table-container">
+        <div className="overflow-x-auto">
+          <table className="min-w-full">
+            <thead>
+              <tr>
+                <th className="admin-th">Name</th>
+                <th className="admin-th">Email</th>
+                <th className="admin-th">Message</th>
+                <th className="admin-th text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-100">
+              {dummyContacts.map((contact) => (
+                <tr key={contact.id} className="admin-tr">
+                  <td className="admin-td font-medium text-gray-900">{contact.name}</td>
+                  <td className="admin-td text-gray-500">{contact.email}</td>
+                  <td className="admin-td text-gray-500 max-w-xs truncate">{contact.message}</td>
+                  <td className="admin-td">
+                    <div className="flex items-center justify-center gap-2">
+                      <button
+                        className="p-1.5 text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
+                        title="Reply via Email"
+                      >
+                        <FiMail size={16} />
+                      </button>
+                      <button
+                        className="p-1.5 text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+                        title="Delete Inquiry"
+                      >
+                        <FiTrash2 size={16} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+
+              {dummyContacts.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="px-6 py-8 text-center text-gray-500">
+                    No inquiries found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

@@ -9,8 +9,8 @@ const About = () => {
         <div data-aos="fade-right" className="about-images">
           <div className="about-img img-left floating">
             <Image
-              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=400&q=80"
-              alt="Kodetri Technologies Software Development Professional"
+              src="/img/homeabout.jpg"
+              alt="Person"
               width={400}
               height={400}
               className="object-cover"
@@ -19,8 +19,8 @@ const About = () => {
 
           <div className="about-img img-top floating delay-1">
             <Image
-              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80"
-              alt="Kodetri Technologies Team IT Consultation Meeting India"
+              src="/img/homeabout2.jpg"
+              alt="Meeting"
               width={400}
               height={300}
               className="object-cover"
@@ -29,8 +29,8 @@ const About = () => {
 
           <div className="about-img img-bottom floating delay-2">
             <Image
-              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
-              alt="Kodetri Technologies Business Partnership and Global Expansion Handshake"
+              src="/img/homeabout3.jpg"
+              alt="Handshake"
               width={400}
               height={300}
               className="object-cover"

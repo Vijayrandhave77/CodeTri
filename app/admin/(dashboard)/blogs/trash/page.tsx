@@ -9,205 +9,253 @@ type Blog = {
   deletedAt: string;
 };
 
-
-
 export default function TrashBlogsPage() {
- const [blogs, setBlogs] = useState<Blog[]>([]);
-const [selected, setSelected] = useState<string[]>([]);
+  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
 
   const toggleAll = () => {
-  setSelected(
-    selected.length === blogs.length
-      ? []
-      : blogs.map((b) => b._id)
-  );
-};
-
-const toggleOne = (id: string) => {
-  setSelected((prev) =>
-    prev.includes(id)
-      ? prev.filter((i) => i !== id)
-      : [...prev, id]
-  );
-};
-
-useEffect(() => {
-  const fetchTrashed = async () => {
-    const res = await fetch("/api/blog?trash=true");
-    const data = await res.json();
-    setBlogs(data.data);
+    setSelected(
+      selected.length === blogs.length
+        ? []
+        : blogs.map((b) => b._id)
+    );
   };
 
-  fetchTrashed();
-}, []);
+  const toggleOne = (id: string) => {
+    setSelected((prev) =>
+      prev.includes(id)
+        ? prev.filter((i) => i !== id)
+        : [...prev, id]
+    );
+  };
 
- const handleBulkRestore = async () => {
-  if (selected.length === 0) return;
+  useEffect(() => {
+    const fetchTrashed = async () => {
+      try {
+        const res = await fetch("/api/blog?trash=true");
+        if (res.ok) {
+          const data = await res.json();
+          setBlogs(data.data);
+        }
+      } catch (e) {
+        console.error("Failed to fetch trashed blogs");
+      }
+    };
+    fetchTrashed();
+  }, []);
 
-  const confirmAction = confirm("Restore selected blogs?");
-  if (!confirmAction) return;
+  const handleBulkRestore = async () => {
+    if (selected.length === 0) return;
 
-  const res = await fetch("/api/blog/trash", {
-  method: "PATCH",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    ids: selected,
-    action: "restore",
-  }),
-});
+    const confirmAction = confirm("Restore selected blogs?");
+    if (!confirmAction) return;
 
+    try {
+      const res = await fetch("/api/blog/trash", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ids: selected,
+          action: "restore",
+        }),
+      });
 
+      if (!res.ok) {
+        alert("Restore failed");
+        return;
+      }
 
-  if (!res.ok) {
-    alert("Restore failed");
-    return;
-  }
+      // remove restored blogs from trash UI
+      setBlogs((prev) =>
+        prev.filter((blog) => !selected.includes(blog._id))
+      );
+      setSelected([]);
+    } catch (e) {
+      alert("An error occurred during restore");
+    }
+  };
 
-  // remove restored blogs from trash UI
-  setBlogs((prev) =>
-    prev.filter((blog) => !selected.includes(blog._id))
-  );
+  const handleBulkPermanentDelete = async () => {
+    if (selected.length === 0) return;
 
-  setSelected([]);
-};
+    const confirmAction = confirm(
+      "This action cannot be undone. Continue?"
+    );
+    if (!confirmAction) return;
 
-const handleBulkPermanentDelete = async () => {
-  if (selected.length === 0) return;
+    try {
+      const res = await fetch("/api/blog/trash", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ids: selected,
+          action: "permanent",
+        }),
+      });
 
-  const confirmAction = confirm(
-    "This action cannot be undone. Continue?"
-  );
-  if (!confirmAction) return;
+      if (!res.ok) {
+        alert("Delete failed");
+        return;
+      }
 
-  const res = await fetch("/api/blog/trash", {
-  method: "PATCH",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    ids: selected,
-    action: "permanent",
-  }),
-});
+      setBlogs((prev) =>
+        prev.filter((blog) => !selected.includes(blog._id))
+      );
+      setSelected([]);
+    } catch (e) {
+      alert("An error occurred while deleting");
+    }
+  };
 
+  const handleRestore = async (id: string) => {
+    try {
+      const res = await fetch("/api/blog/trash", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ids: [id],
+          action: "restore",
+        }),
+      });
+      if (res.ok) {
+        setBlogs((prev) => prev.filter((blog) => blog._id !== id));
+      } else {
+        alert("Restore failed");
+      }
+    } catch (e) {
+      alert("Error restoring blog");
+    }
+  };
 
-  if (!res.ok) {
-    alert("Delete failed");
-    return;
-  }
+  const handlePermanentDelete = async (id: string) => {
+    const confirmDelete = confirm(
+      "This action cannot be undone. Continue?"
+    );
+    if (!confirmDelete) return;
 
-  setBlogs((prev) =>
-    prev.filter((blog) => !selected.includes(blog._id))
-  );
-
-  setSelected([]);
-};
-const handleRestore = async (id: string) => {
- await fetch("/api/blog/trash", {
-  method: "PATCH",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    ids: [id],
-    action: "restore",
-  }),
-});
-
-
-  setBlogs((prev) => prev.filter((blog) => blog._id !== id));
-};
-const handlePermanentDelete = async (id: string) => {
-  const confirmDelete = confirm(
-    "This action cannot be undone. Continue?"
-  );
-  if (!confirmDelete) return;
-
-  await fetch("/api/blog/trash", {
-  method: "PATCH",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    ids: [id],
-    action: "permanent",
-  }),
-});
-
-
-  setBlogs((prev) => prev.filter((blog) => blog._id !== id));
-};
+    try {
+      const res = await fetch("/api/blog/trash", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ids: [id],
+          action: "permanent",
+        }),
+      });
+      if (res.ok) {
+        setBlogs((prev) => prev.filter((blog) => blog._id !== id));
+      } else {
+        alert("Delete failed");
+      }
+    } catch (e) {
+      alert("Error deleting blog");
+    }
+  };
 
   return (
-    <div className="overflow-x-auto">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="mb-6 flex justify-between items-center">
-        <h2 className="text-2xl font-semibold text-dark-color">
-          Trashed Blogs
-        </h2>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-800 tracking-tight">Trashed Blogs</h2>
+          <p className="text-gray-500 mt-1 text-sm">Manage deleted articles. Items here can be restored or permanently removed.</p>
+        </div>
 
         {selected.length > 0 && (
-          <div className="flex gap-3">
-           <button
-  onClick={handleBulkRestore}
-  className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded flex items-center gap-2"
->
-  <FiRefreshCw /> Restore
-</button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleBulkRestore}
+              className="admin-btn flex items-center gap-2 bg-green-600 hover:bg-green-700 focus:ring-green-500 border-green-600"
+            >
+              <FiRefreshCw size={16} />
+              <span>Restore Selected ({selected.length})</span>
+            </button>
 
-<button
-  onClick={handleBulkPermanentDelete}
-  className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded flex items-center gap-2"
->
-  <FiTrash2 /> Delete Permanently
-</button>
-
+            <button
+              onClick={handleBulkPermanentDelete}
+              className="admin-btn-danger flex items-center gap-2"
+            >
+              <FiTrash2 size={16} />
+              <span>Delete Permanently</span>
+            </button>
           </div>
         )}
       </div>
 
       {/* Table */}
-      <table className="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
-        <thead className="bg-primary-color text-white">
-          <tr>
-            <th className="py-3 px-4 text-center w-12">
-              <input
-                type="checkbox"
-                checked={selected.length === blogs.length}
-                onChange={toggleAll}
-              />
-            </th>
-            <th className="py-3 px-6 text-left">Title</th>
-            <th className="py-3 px-6 text-left">Deleted Date</th>
-            <th className="py-3 px-6 text-center">Actions</th>
-          </tr>
-        </thead>
+      <div className="admin-table-container">
+        <div className="overflow-x-auto">
+          <table className="min-w-full">
+            <thead>
+              <tr>
+                <th className="admin-th w-12 text-center">
+                  <div className="flex items-center justify-center">
+                    <input
+                      type="checkbox"
+                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                      checked={selected.length === blogs.length && blogs.length > 0}
+                      onChange={toggleAll}
+                    />
+                  </div>
+                </th>
+                <th className="admin-th">Title</th>
+                <th className="admin-th">Deleted Date</th>
+                <th className="admin-th text-center">Actions</th>
+              </tr>
+            </thead>
 
-        <tbody>
-          {blogs.map((blog) => (
-            <tr key={blog._id} className="border-b last:border-b-0 hover:bg-gray-100">
-              <td className="py-3 px-4 text-center">
-                <input
-                  type="checkbox"
-                  checked={selected.includes(blog._id)}
-                  onChange={() => toggleOne(blog._id)}
-                />
-              </td>
+            <tbody className="bg-white divide-y divide-gray-100">
+              {blogs.map((blog) => (
+                <tr key={blog._id} className="admin-tr">
+                  <td className="admin-td text-center">
+                    <div className="flex items-center justify-center">
+                      <input
+                        type="checkbox"
+                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                        checked={selected.includes(blog._id)}
+                        onChange={() => toggleOne(blog._id)}
+                      />
+                    </div>
+                  </td>
 
-              <td className="py-3 px-6">{blog.title}</td>
-              <td className="py-3 px-6">{blog.deletedAt ? new Date(blog.deletedAt).toLocaleDateString() : "N/A"}</td>
+                  <td className="admin-td font-medium text-gray-900">{blog.title}</td>
+                  <td className="admin-td text-gray-500">
+                    {blog.deletedAt ? new Date(blog.deletedAt).toLocaleDateString() : "N/A"}
+                  </td>
 
-              <td className="py-3 px-6 text-center flex justify-center gap-3">
-                <button
-                  title="Restore"
-                  className="text-green-600 hover:text-green-800"
-                  onClick={() => handleRestore(blog._id)}
-                >
-                  <FiRefreshCw />
-                </button>
+                  <td className="admin-td">
+                    <div className="flex items-center justify-center gap-2">
+                      <button
+                        title="Restore"
+                        className="p-1.5 text-green-600 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
+                        onClick={() => handleRestore(blog._id)}
+                      >
+                        <FiRefreshCw size={16} />
+                      </button>
 
-<button onClick={() => handlePermanentDelete(blog._id)} className="text-red-600 hover:text-red-800">
-                  <FiTrash2 />
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                      <button
+                        title="Delete Permanently"
+                        className="p-1.5 text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+                        onClick={() => handlePermanentDelete(blog._id)}
+                      >
+                        <FiTrash2 size={16} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+
+              {blogs.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="px-6 py-8 text-center text-gray-500">
+                    No trashed blogs found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }
