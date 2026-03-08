@@ -1,15 +1,37 @@
 import CommonBanner from "@/components/about-us/CommonBanner";
-import React from "react";
+import { serviceProvider } from "@/utils/serviceProvider";
+import { formatDate } from "@/utils/helpers/dateHelper";
 
-const BlogDetail = () => {
+const fetchData = async (slug: string) => {
+  try {
+    const serverProvider = await serviceProvider();
+    const response = await serverProvider.getMethod(`/api/blog/${slug}`)
+    console.log("fetched blog details res:", response);
+    return response
+  } catch (error) {
+    console.log(error);
+  }
+}
+const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
+  const params = await props.params;
+  const data = await fetchData(params.slug);
+  if (!data || data.message === "Blog not found") {
+    return (
+      <div className="py-32 text-center min-h-[60vh] flex flex-col justify-center items-center">
+        <h2 className="text-3xl font-bold text-gray-800">Blog Not Found</h2>
+        <a href="/blog" className="mt-4 text-blue-600 hover:underline">Return to Blogs</a>
+      </div>
+    );
+  }
+
   return (
     <>
       <CommonBanner
-        title="Blog Detail"
-        imageUrl="/img/banner.jpeg"
+        title={data?.title || "Blog Detail"}
+        imageUrl={data?.featured_image || "/img/banner.jpeg"}
         lineColor="border-green-500"
         height="h-[400px] "
-        subtitle="We are dedicated to providing the best service with our professional team."
+        subtitle="Stay updated with the latest trends, technologies, and insights."
       />
 
       <section className="bg-[#f6f9f8] py-12 md:py-20">
@@ -21,48 +43,29 @@ const BlogDetail = () => {
             {/* Featured Image */}
             <div className="mb-6 md:mb-8">
               <img
-                src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1400"
-                alt=""
+                src={data?.featured_image || "https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1400"}
+                alt={data?.title || "Blog Image"}
                 className="w-full h-[240px] md:h-[420px] object-cover rounded-[14px]"
               />
             </div>
 
             {/* Meta */}
             <div className="flex flex-wrap gap-4 text-[13px] md:text-[14px] text-gray-500 mb-4">
-              <span>📅 27 Dec, 2025</span>
-              <span>👤 Admin</span>
-              <span>💬 02 Comments</span>
+              <span>📅 {data?.createdAt ? formatDate(data?.createdAt) : "Recently"}</span>
+
+              {data?.category && <span>🏷️ {data.category}</span>}
             </div>
 
             {/* Title */}
             <h1 className="text-[26px] md:text-[34px] leading-[36px] md:leading-[44px] text-gray-900 mb-6">
-              A Step-by-Step Guide to Building Better User Experiences
+              {data?.title}
             </h1>
 
             {/* Content */}
-            <div className="text-[15px] md:text-[16px] leading-[26px] md:leading-[28px] text-gray-600 space-y-6">
-              <p>
-                UX design is the process of creating products that provide
-                meaningful and relevant experiences to users.
-              </p>
-
-              <p>
-                It involves the design of the entire process of acquiring and
-                integrating the product, including branding, usability and
-                functionality.
-              </p>
-
-              <h3 className="text-[20px] md:text-[22px] text-gray-900 mt-8">
-                What is the UX Design Process?
-              </h3>
-
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Research & Analysis</li>
-                <li>Wireframing</li>
-                <li>UI Design</li>
-                <li>Testing & Iteration</li>
-              </ul>
-            </div>
+            <div
+              className="text-[15px] md:text-[16px] leading-[26px] md:leading-[28px] text-gray-600 space-y-6 blog-content"
+              dangerouslySetInnerHTML={{ __html: data?.content || "" }}
+            />
           </div>
 
           {/* ================= SIDEBAR ================= */}

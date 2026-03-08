@@ -96,7 +96,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased overflow-x-hidden`}
       >
         {children}
       </body>

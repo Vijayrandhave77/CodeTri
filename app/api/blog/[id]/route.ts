@@ -1,6 +1,7 @@
 import dbConnect from "@/utils/lib/dbConnect";
 import Blog from "@/models/Blog";
 import { NextResponse } from "next/server";
+import mongoose from "mongoose";
 
 
 export async function PUT(
@@ -60,7 +61,10 @@ export async function GET(
 
     const { id } = await context.params;
 
-    const blog = await Blog.findById(id);
+    const isObjectId = mongoose.Types.ObjectId.isValid(id);
+    const blog = isObjectId 
+      ? await Blog.findById(id)
+      : await Blog.findOne({ slug: id });
 
     if (!blog) {
       return NextResponse.json({ message: "Blog not found" }, { status: 404 });

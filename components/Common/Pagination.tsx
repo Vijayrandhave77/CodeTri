@@ -41,11 +41,10 @@ const Pagination = ({ data }: any) => {
           <button
             key={page}
             onClick={() => changePage(page)}
-            className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-sm transition-all duration-300 ${
-              currentPage === page
-                ? "bg-[#064268] text-white shadow-lg shadow-[#064268]/20"
-                : "bg-white border border-gray-100 text-[#064268] hover:border-[#4DB7FF] hover:text-[#4DB7FF]"
-            }`}
+            className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-sm transition-all duration-300 ${currentPage === page
+              ? "bg-[#064268] text-white shadow-lg shadow-[#064268]/20"
+              : "bg-white border border-gray-100 text-[#064268] hover:border-[#4DB7FF] hover:text-[#4DB7FF]"
+              }`}
           >
             {page}
           </button>

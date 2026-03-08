@@ -18,7 +18,7 @@ const Blogcard = () => {
 
   const fetchBlogs = async () => {
     const response = await basicProvider.getMethod(
-      `/api/blog?page=${page}&count=${count}`,
+      `/api/blog?page=${page}&count=${count}&type=blog`,
     );
     setBlog(response.data.data);
     setPagination(response.data);

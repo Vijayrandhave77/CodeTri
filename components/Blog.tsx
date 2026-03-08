@@ -1,41 +1,36 @@
+import { serviceProvider } from "@/utils/serviceProvider";
 import Image from "next/image";
 
-export default function Blog() {
-  const blogs = [
-    {
-      image: "/img/teamwork-making-online-blog.webp",
-      title: "Why Every Business Needs a Professional Website in 2025",
-      desc: "Discover how a professional website helps businesses build trust, improve visibility, and generate leads in today’s digital-first world.",
-    },
-    {
-      image: "/img/media-journalism-global-daily-news-content-concept.webp",
-      title: "Web Development Trends Every Startup Should Know",
-      desc: "From modern UI/UX to performance optimization, explore the latest web development trends shaping startups and growing businesses.",
-    },
-    {
-      image: "/img/blogging-gone-viral-camera-concept.webp",
-      title: "How to Choose the Right Software Development Partner",
-      desc: "Learn key factors to consider when selecting a reliable software development company for your business goals and long-term growth.",
-    },
-  ];
+const fetchData = async () => {
+  try {
+    const serverProvider = await serviceProvider();
+    const response = await serverProvider.getMethod(
+      `/api/blog?page=1&count=3&type=blog`,
+    );
+    return response?.data?.data || [];
+  } catch (error) {
+    console.log(error);
+  }
+};
+export default async function Blog() {
+  const blogs = await fetchData();
 
   return (
     <section className="p-5 pb-10">
-
-
       <div data-aos="fade-up" className="package-heading text-center mb-16">
-        <h2 className="package-title-heading">          Stay Updated With Our Latest Blogs
+        <h2 className="package-title-heading">
+          {" "}
+          Stay Updated With Our Latest Blogs
         </h2>
         <p className="package-desc-heading">
           Explore expert insights, development guides, and the latest technology
           trends from the team at Kodetri Technologies.
         </p>
         <span className="package-heading-line"></span>
-
       </div>
 
       <div className="grid md:grid-cols-3 gap-6">
-        {blogs.map((blog, index) => (
+        {blogs.map((blog: any, index: any) => (
           <div
             data-aos="fade-up"
             data-aos-delay={index * 150}

@@ -20,8 +20,8 @@ const portfolioSchema = new mongoose.Schema(
       required: true,
     },
 
-    image: {
-      type: String, // image URL (Cloudinary / local)
+    featured_image: {
+      type: String,
       required: true,
     },
 
