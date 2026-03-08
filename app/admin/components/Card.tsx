@@ -8,15 +8,17 @@ interface CardProps {
 
 export default function Card({ title, value, bgColor, textColor, gradient }: CardProps) {
   return (
-    <div
-      className="admin-card"
-      style={{
-        background: gradient || bgColor || "linear-gradient(135deg, #064268, #2563eb)",
-        color: textColor || "#fff",
-      }}
-    >
-      <h3 className="text-sm font-medium">{title}</h3>
-      <p className="mt-2 text-2xl font-bold">{value}</p>
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col justify-between transition-transform hover:-translate-y-1 hover:shadow-md">
+      <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">{title}</h3>
+      <div className="mt-4 flex items-center justify-between">
+        <p className="text-3xl font-bold text-gray-800">{value}</p>
+        <div
+          className="w-10 h-10 rounded-full flex items-center justify-center bg-blue-50 text-blue-600"
+        >
+          {/* We can pass an icon later, for now just a simple decorative circle */}
+          <div className="w-4 h-4 rounded-full bg-blue-500 opacity-80" />
+        </div>
+      </div>
     </div>
   );
 }

@@ -21,7 +21,7 @@ export default function MissionVision() {
       title: "Our Vision",
       desc: "To be a leading Indian IT company that empowers businesses with innovative and reliable digital solutions, helping them thrive in the fast-evolving digital era.",
       icon: Target,
-      image: "/img/vission.jpg",
+      image: "/img/ourvissionimg.jpg",
     },
   ];
 

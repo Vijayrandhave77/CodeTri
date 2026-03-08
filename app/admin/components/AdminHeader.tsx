@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Menu, Bell, LogOut, User } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
   const [open, setOpen] = useState(false);
@@ -15,51 +16,58 @@ const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
   };
 
   return (
-    <header className="w-full bg-white shadow-md px-6 py-4 flex items-center justify-between">
+    <header className="w-full bg-white shadow-sm border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
       <div className="flex items-center gap-4">
-        <button onClick={toggleSidebar} className="lg:hidden text-gray-700">
+        <button
+          onClick={toggleSidebar}
+          className="lg:hidden p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+        >
           <Menu size={24} />
         </button>
 
-        <h1 className="text-xl font-semibold text-gray-800">Admin Dashboard</h1>
+        <h1 className="text-xl font-semibold text-[#064268] hidden sm:block">Admin Panel</h1>
       </div>
 
-      <div className="flex items-center gap-6 relative">
-        <div className="relative cursor-pointer">
-          <Bell size={22} className="text-gray-600" />
-          <span className="absolute -top-1 -right-2 bg-red-500 text-white text-xs px-1 rounded-full">
-            3
-          </span>
+      <div className="flex items-center gap-4 sm:gap-6">
+        <div className="relative cursor-pointer p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-full transition-colors">
+          <Bell size={22} />
+          <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
         </div>
 
         <div className="relative">
-          <div
+          <button
             onClick={() => setOpen(!open)}
-            className="flex items-center gap-2 cursor-pointer"
+            className="flex items-center gap-3 cursor-pointer p-1 pr-3 rounded-full hover:bg-gray-50 border border-transparent hover:border-gray-200 transition-all focus:outline-none focus:ring-2 focus:ring-[#4DB7FF] focus:ring-offset-1"
           >
-            <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white">
-              A
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#064268] to-[#4DB7FF] flex items-center justify-center text-white text-sm font-medium shadow-sm">
+              AD
             </div>
-            <span className="hidden md:block text-gray-700 font-medium">
-              Admin
-            </span>
-          </div>
+            <div className="hidden md:flex flex-col items-start">
+              <span className="text-sm font-semibold text-gray-700 leading-none">
+                Administrator
+              </span>
+            </div>
+          </button>
 
           {open && (
-            <div className="absolute right-0 mt-3 w-40 bg-white shadow-lg rounded-lg border z-50">
-              <button
-                onClick={() => router.push("/admin/profile")}
-                className="w-full flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-sm"
-              >
-                <User size={16} />
-                Profile
-              </button>
+            <div className="absolute right-0 mt-3 w-48 bg-white shadow-lg rounded-xl border border-gray-100 py-2 z-50 transform origin-top-right transition-all">
+              <Link href="/admin/profile">
+                <button
+                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 text-sm text-gray-700 transition-colors"
+                  onClick={() => setOpen(false)}
+                >
+                  <User size={16} className="text-gray-400" />
+                  My Profile
+                </button>
+              </Link>
+
+              <div className="h-px bg-gray-100 my-1"></div>
 
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-sm text-red-500"
+                className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 text-sm text-red-600 transition-colors"
               >
-                <LogOut size={16} />
+                <LogOut size={16} className="text-red-400" />
                 Logout
               </button>
             </div>

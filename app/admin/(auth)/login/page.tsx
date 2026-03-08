@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -49,32 +50,28 @@ export default function AdminLogin() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 px-4">
-      <div className="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+    <section className="min-h-screen flex items-center justify-center bg-sky-50 px-4 py-8">
+      <div className="w-full max-w-5xl bg-white rounded-[2rem] shadow-2xl overflow-hidden grid md:grid-cols-2 border border-sky-100">
         <div className="hidden md:block relative">
           <img
-            src="/img/Login.jpeg"
+            src="/img/signup.jpg"
             alt="Admin Login"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-            <h2 className="text-white text-3xl font-bold tracking-wide">
-              Admin Panel
-            </h2>
-          </div>
         </div>
 
-        <div className="p-10 md:p-14 flex flex-col justify-center">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">Welcome Back</h1>
-            <p className="text-gray-500 mt-2">
-              Sign in to manage your dashboard
-            </p>
+        <div className="p-10 md:p-10 flex flex-col justify-center relative">
+          {/* Decorative element */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-sky-100 rounded-bl-[100px] -z-10 opacity-50"></div>
+
+          <div className="mb-10">
+            <h1 className="text-3xl font-bold text-[#064268]">Welcome Back</h1>
+            <p className="text-slate-500 mt-2">Sign in to manage your dashboard</p>
           </div>
 
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
-              <label className="text-sm font-medium text-gray-600">
+              <label className="block text-sm font-medium text-[#064268] mb-2 ml-4">
                 Email Address
               </label>
               <input
@@ -82,13 +79,13 @@ export default function AdminLogin() {
                 name="email"
                 required
                 onChange={handleChange}
-                className="mt-2 w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                className="w-full h-12 rounded-[10px] px-6 text-sm text-slate-900 border border-slate-200 bg-slate-50 outline-none focus:bg-white focus:ring-2 focus:ring-[#4DB7FF] focus:border-transparent transition-all"
                 placeholder="admin@example.com"
               />
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-600">
+              <label className="block text-sm font-medium text-[#064268] mb-2 ml-4">
                 Password
               </label>
               <input
@@ -96,24 +93,38 @@ export default function AdminLogin() {
                 name="password"
                 required
                 onChange={handleChange}
-                className="mt-2 w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                className="w-full h-12 rounded-[10px] px-6 text-sm text-slate-900 border border-slate-200 bg-slate-50 outline-none focus:bg-white focus:ring-2 focus:ring-[#4DB7FF] focus:border-transparent transition-all"
                 placeholder="Enter your password"
               />
             </div>
 
             {error && (
-              <div className="bg-red-100 text-red-600 text-sm px-4 py-2 rounded-lg">
+              <div className="bg-red-50 text-red-600 text-sm px-6 py-3 rounded-full border border-red-100">
                 {error}
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition duration-200 shadow-md disabled:opacity-70"
-            >
-              {loading ? "Logging in..." : "Login"}
-            </button>
+            <div className="pt-4">
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3.5 bg-gradient-to-r from-[#4DB7FF] to-[#064268] text-white font-bold rounded-full uppercase tracking-wide text-sm hover:shadow-lg hover:shadow-[#4DB7FF]/30 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:hover:translate-y-0"
+              >
+                {loading ? "Logging in..." : "Login"}
+              </button>
+
+              <div className="text-center mt-6">
+                <p className="text-sm text-slate-500">
+                  Don't have an account?{" "}
+                  <Link
+                    href="/admin/register"
+                    className="font-semibold text-[#4DB7FF] hover:text-[#064268] transition-colors"
+                  >
+                    Register
+                  </Link>
+                </p>
+              </div>
+            </div>
           </form>
         </div>
       </div>
