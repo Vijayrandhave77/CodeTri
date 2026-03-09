@@ -38,8 +38,8 @@ export default async function Blog() {
             className="bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:-translate-y-1 will-change-transform p-5"
           >
             <Image
-              src={blog.image}
-              alt={blog.title}
+              src={blog?.featured_image || "/img/Image-not-found.webp"}
+              alt={blog?.title || "Blog Image"}
               width={400}
               height={224}
               className="w-full h-56 object-cover"
