@@ -1,62 +1,28 @@
-"use client";
-import React, { useState } from "react";
 import CommonBanner from "@/components/about-us/CommonBanner";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Pagination from "@/components/Common/Pagination";
+import { serviceProvider } from "@/utils/serviceProvider";
+import Link from "next/link";
 
-const portfolioPageProjects = [
-  {
-    title: "E-Commerce Solution",
-    category: "Web Development, UI/UX",
-    image: "/img/static.webp",
-  },
-  {
-    title: "Hospital Management",
-    category: "Software Design, Database",
-    image: "/img/static.webp",
-  },
-  {
-    title: "Real Estate Portal",
-    category: "Full Stack Development",
-    image: "/img/static.webp",
-  },
-  {
-    title: "Portfolio Dashboard",
-    category: "Frontend, Data Visualization",
-    image: "/img/static.webp",
-  },
-  {
-    title: "Fitness App Design",
-    category: "Mobile App, UI Research",
-    image: "/img/static.webp",
-  },
-  {
-    title: "Educational Platform",
-    category: "LMS, Web Application",
-    image: "/img/static.webp",
-  },
-  {
-    title: "Travel Booking System",
-    category: "Web Development, API Integration",
-    image: "/img/static.webp",
-  },
-  {
-    title: "FinTech Dashboard",
-    category: "React, Data Analysis",
-    image: "/img/static.webp",
-  },
-];
+const fetchPortfolios = async (page: number, count: number) => {
+  try {
+    const serverProvider = await serviceProvider();
+    const response = await serverProvider.getMethod(`api/portfolio?page=${page}&count=${count}`);
+    return response?.data || {};
+  } catch (error) {
+    console.error(error);
+    return {};
+  }
+};
 
-const PortfolioSection = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6;
+const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; count?: string }> }) => {
+  const searchParams = await props.searchParams;
+  const page = Number(searchParams?.page) || 1;
+  const count = Number(searchParams?.count) || 6;
 
-  const totalPages = Math.ceil(portfolioPageProjects.length / itemsPerPage);
-  const currentProjects = portfolioPageProjects.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const portfolioData = await fetchPortfolios(page, count);
+  const currentProjects = portfolioData?.data || [];
 
   return (
     <div className="bg-white">
@@ -68,7 +34,6 @@ const PortfolioSection = () => {
       />
 
       <section className="py-24 bg-gray-50 relative overflow-hidden">
-        {/* Background Accents */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#4DB7FF]/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#064268]/5 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
 
@@ -85,14 +50,13 @@ const PortfolioSection = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {currentProjects.map((item, index) => (
+            {currentProjects.map((item: any, index: number) => (
               <div
                 key={index}
                 className="group relative bg-white rounded-[2rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.05)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.15)] transition-all duration-500 hover:-translate-y-3 cursor-pointer"
                 data-aos="fade-up"
                 data-aos-delay={index * 100}
               >
-                {/* Browser Frame Header */}
                 <div className="flex items-center gap-1.5 px-5 py-3.5 bg-gray-50 group-hover:bg-[#064268]/5 transition-colors">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
@@ -102,15 +66,13 @@ const PortfolioSection = () => {
                   </div>
                 </div>
 
-                {/* Project Image */}
                 <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
                   <Image
-                    src={item.image}
-                    alt={item.title}
+                    src={item.featured_image || "/img/static.webp"}
+                    alt={item.name || item.title || "Portfolio Image"}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  {/* Overlay on hover */}
                   <div className="absolute inset-0 bg-[#064268]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 text-center">
                     <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                       <span className="inline-flex items-center justify-center w-14 h-14 bg-[#4DB7FF] rounded-full text-[#064268] mb-4 shadow-xl">
@@ -123,24 +85,23 @@ const PortfolioSection = () => {
                   </div>
                 </div>
 
-                {/* Content */}
                 <div className="p-8 bg-white">
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="text-2xl font-bold text-[#064268] group-hover:text-[#4DB7FF] transition-colors duration-300">
-                      {item.title}
+                      {item.name || item.title}
                     </h3>
                   </div>
                   <p className="text-gray-500 text-sm font-bold tracking-widest uppercase">
-                    {item.category}
+                    {item.shortDescription || item.category}
                   </p>
 
                   <div className="mt-8 pt-6 border-t border-gray-100 flex items-center justify-between">
-                    <span className="text-[#064268] font-bold text-sm tracking-widest uppercase">
+                    <Link href={item.projectUrl || "#"} className="text-[#064268] font-bold text-sm tracking-widest uppercase hover:text-[#4DB7FF] transition-colors">
                       SEE EXPERIENCE
-                    </span>
-                    <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all">
+                    </Link>
+                    <Link href={item.projectUrl || "#"} className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all">
                       <ArrowUpRight className="w-4 h-4" />
-                    </div>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -148,14 +109,7 @@ const PortfolioSection = () => {
           </div>
 
           <div data-aos="fade-up">
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={(page) => {
-                setCurrentPage(page);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+            <Pagination data={portfolioData} />
           </div>
         </div>
       </section>

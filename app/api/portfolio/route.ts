@@ -3,22 +3,29 @@ import Portfolio from "@/models/Portfolio";
 import dbConnect from "@/utils/lib/dbConnect";
 import { NextRequest, NextResponse } from "next/server";
 import generateOptions from "@/utils/helpers/generateOptions";
+import generateSearchQuery from "@/utils/helpers/generateSearchQuery";
 
 export async function GET(req: NextRequest) {
   try {
     await dbConnect();
 
      const options = generateOptions(req);
+     const { searchParams } = new URL(req.url);
+     const search = searchParams.get("search");
 
-    const portfolios = await (Portfolio as any).paginate({ deletedAt: null }, options);
+     const query: any = { deletedAt: null };
+     const searchConditions = generateSearchQuery(search, ["name", "shortDescription"]);
+     Object.assign(query, searchConditions);
+
+    const portfolios = await (Portfolio as any).paginate(query, options);
 
     return NextResponse.json({
-      success: true,
+      status: 200,
       data: portfolios,
     });
   } catch (error) {
     return NextResponse.json(
-      { success: false, message: "Failed to fetch portfolio" },
+      { status: 500, message: "Failed to fetch portfolio" },
       { status: 500 },
     );
   }
@@ -35,12 +42,24 @@ export async function POST(req: Request) {
     const projectUrl = formData.get("projectUrl") as string;
     const image = formData.get("image") as File;
 
-    const slug = name.toLowerCase().replace(/\s+/g, "-");
+    if (!image) {
+      return NextResponse.json(
+        { message: "Image is required" },
+        { status: 400 },
+      );
+    }
+
+    const slug = name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-") + "-" + Date.now();
 
     let imageUrl = "";
 
     if (image) {
-      const buffer = Buffer.from(await image.arrayBuffer());
+      const bytes = await image.arrayBuffer();
+      const buffer = Buffer.from(bytes);
 
       const uploadRes: any = await new Promise((resolve, reject) => {
         cloudinary.uploader
@@ -59,16 +78,17 @@ export async function POST(req: Request) {
       slug,
       shortDescription,
       projectUrl,
-      image: imageUrl,
+      featured_image: imageUrl,
     });
 
     return NextResponse.json(
-      { success: true, data: portfolio },
+      { status: 201, data: portfolio, message: "Portfolio item created successfully" },
       { status: 201 },
     );
-  } catch (error) {
+  } catch (error: any) {
+    console.error("PORTFOLIO CREATE ERROR:", error);
     return NextResponse.json(
-      { success: false, message: "Upload failed" },
+      { status: 500, message: error.message || "Upload failed" },
       { status: 500 },
     );
   }

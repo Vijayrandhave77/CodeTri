@@ -47,7 +47,17 @@ export default function BasicProvider() {
     }
   };
 
-  const deleteMethod = async (endpoint: any, data: any) => {
+  const putMethod = async (endpoint: any, data: any) => {
+    const config = getHeaders(data);
+    try {
+      const response = await axios.put(`${endpoint}`, data, config);
+      return response.data;
+    } catch (error: any) {
+      return error.response.data;
+    }
+  };
+
+  const deleteMethod = async (endpoint: any, data?: any) => {
     const config = getHeaders(data);
     try {
       const response = await axios.delete(`${endpoint}`, config);
@@ -60,6 +70,7 @@ export default function BasicProvider() {
   return {
     getMethod,
     postMethod,
+    putMethod,
     patchMethod,
     deleteMethod,
   };

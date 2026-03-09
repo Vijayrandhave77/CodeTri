@@ -1,38 +1,32 @@
 "use client";
-
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FiChevronDown, FiArrowUpRight } from "react-icons/fi";
-
-const faqs = [
-  {
-    q: "What services does Kodetri Technologies offer?",
-    a: "Kodetri Technologies provides end-to-end IT services including website development, mobile app development, custom software solutions, UI/UX design, IT consulting, and scalable digital solutions for businesses.",
-  },
-  {
-    q: "Do you work with startups, SMEs, and enterprises?",
-    a: "Yes. We work with startups, small and medium businesses, and enterprise-level organizations, offering customized technology solutions based on project requirements, budget, and growth goals.",
-  },
-  {
-    q: "Which technologies does your development team use?",
-    a: "Our team works with modern technologies such as React, Next.js, Node.js, Laravel, Flutter, REST APIs, cloud platforms, and scalable databases.",
-  },
-  {
-    q: "How does Kodetri Technologies ensure quality and security?",
-    a: "We follow industry best practices including clean coding standards, secure architecture, code reviews, performance testing, and QA processes.",
-  },
-  {
-    q: "How can I contact Kodetri Technologies for a project?",
-    a: "You can reach us through our website contact form, email, or by clicking the Connect Us button.",
-  },
-];
+import BasicProvider from "@/utils/BasicProvider";
 
 export default function Faq() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
+  const [faqs, setFaqs] = useState<{ ques: string; ans: string }[]>([]);
+  const basicProvider: any = BasicProvider();
+
+  useEffect(() => {
+    const fetchFaqs = async () => {
+      try {
+        const response = await basicProvider.getMethod("/api/faq/home?type=home");
+        const doc = response?.data;
+        if (doc?.values && Array.isArray(doc.values)) {
+          setFaqs(doc.values);
+        }
+      } catch (error) {
+        console.error("Error fetching FAQ by slug:", error);
+      }
+    };
+
+    fetchFaqs();
+  }, []);
 
   return (
     <section className="faq-section relative overflow-hidden">
-      {/* Background */}
       <div className="faq-bg" />
       <div className="faq-overlay" />
 
@@ -66,7 +60,7 @@ export default function Faq() {
                     hover:text-cyan-300
                   "
                 >
-                  {item.q}
+                  {item.ques}
 
                   <span
                     className={`transition-transform duration-300 ${activeIndex === index ? "rotate-180" : "rotate-0"
@@ -84,7 +78,7 @@ export default function Faq() {
                 >
                   <div className="overflow-hidden">
                     <p className="px-2 text-sm leading-relaxed text-white/90">
-                      {item.a}
+                      {item.ans}
                     </p>
                   </div>
                 </div>

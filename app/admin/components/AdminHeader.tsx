@@ -1,20 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, Bell, LogOut, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import BasicProvider from "@/utils/BasicProvider";
 
 const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
   const [open, setOpen] = useState(false);
+  const [admin, setAdmin] = useState<any>(null);
   const router = useRouter();
+  const basicProvider = BasicProvider();
+
+  useEffect(() => {
+    const fetchAdmin = async () => {
+      try {
+        const res = await basicProvider.getMethod("/api/profile");
+        // Handle both wrapped and unwrapped response
+        const data = res?.data || res;
+        if (data && typeof data === 'object' && !data.message) {
+          setAdmin(data);
+        }
+      } catch (e) {
+        console.error("Failed to fetch admin info in header");
+      }
+    };
+    fetchAdmin();
+  }, []);
 
   const handleLogout = () => {
-    document.cookie =
-      "adminToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+    document.cookie = "adminToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
     router.push("/admin/login");
-    router.refresh();
+    setTimeout(() => {
+      window.location.reload();
+    }, 100);
   };
+
+  const profileImageUrl = admin?.featured_image;
 
   return (
     <header className="w-full bg-white shadow-sm border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
@@ -40,12 +62,24 @@ const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
             onClick={() => setOpen(!open)}
             className="flex items-center gap-3 cursor-pointer p-1 pr-3 rounded-full hover:bg-gray-50 border border-transparent hover:border-gray-200 transition-all focus:outline-none focus:ring-2 focus:ring-[#4DB7FF] focus:ring-offset-1"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#064268] to-[#4DB7FF] flex items-center justify-center text-white text-sm font-medium shadow-sm">
-              AD
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#064268] to-[#4DB7FF] flex items-center justify-center text-white text-sm font-medium shadow-sm overflow-hidden border border-gray-100">
+              {profileImageUrl ? (
+                <img
+                  src={profileImageUrl}
+                  alt="Profile"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    // Fallback if image fails to load
+                    (e.target as HTMLImageElement).style.display = 'none';
+                  }}
+                />
+              ) : (
+                admin?.name ? admin.name.charAt(0).toUpperCase() : "AD"
+              )}
             </div>
             <div className="hidden md:flex flex-col items-start">
               <span className="text-sm font-semibold text-gray-700 leading-none">
-                Administrator
+                {admin?.name || "Administrator"}
               </span>
             </div>
           </button>

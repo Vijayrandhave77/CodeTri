@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Blog from "@/models/Blog";
 import dbConnect from "@/utils/lib/dbConnect";
 import generateOptions from "@/utils/helpers/generateOptions";
+import generateSearchQuery from "@/utils/helpers/generateSearchQuery";
 
 export async function PUT(request: Request) {
   try {
@@ -12,12 +13,12 @@ export async function PUT(request: Request) {
     await Blog.updateMany({ _id: { $in: ids } }, { deletedAt: new Date() });
 
     return NextResponse.json(
-      { message: "Blogs moved to trash" },
+      { status: 200, message: "Blogs moved to trash" },
       { status: 200 },
     );
   } catch {
     return NextResponse.json(
-      { message: "Move to trash failed" },
+      { status: 400, message: "Move to trash failed" },
       { status: 400 },
     );
   }
@@ -42,9 +43,9 @@ export async function PATCH(request: Request) {
       });
     }
 
-    return NextResponse.json({ message: "Action completed" }, { status: 200 });
+    return NextResponse.json({ status: 200, message: "Action completed" }, { status: 200 });
   } catch {
-    return NextResponse.json({ message: "Action failed" }, { status: 400 });
+    return NextResponse.json({ status: 400, message: "Action failed" }, { status: 400 });
   }
 }
 
@@ -54,9 +55,14 @@ export async function GET(req: NextRequest) {
 
     const searchParams = req.nextUrl.searchParams;
     const options = generateOptions(req);
+    const search = searchParams.get("search");
+
+    const query: any = { deletedAt: { $ne: null } };
+    const searchConditions = generateSearchQuery(search, ["title", "content", "category", "tags"]);
+    Object.assign(query, searchConditions);
 
     let blogs = await (Blog as any).paginate(
-      { deletedAt: { $ne: null } },
+      query,
       options,
     );
 

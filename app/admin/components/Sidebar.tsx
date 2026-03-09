@@ -7,35 +7,33 @@ import {
   FiBriefcase,
   FiChevronDown,
   FiChevronUp,
-  FiLogOut,
   FiFileText,
   FiPlus,
-  FiTrash2
+  FiTrash2,
+  FiHelpCircle,
+  FiStar
 } from "react-icons/fi";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const router = useRouter();
 
   // Open menus based on current path on initial load
   const [blogOpen, setBlogOpen] = useState(false);
   const [portfolioOpen, setPortfolioOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [faqOpen, setFaqOpen] = useState(false);
+  const [testimonialsOpen, setTestimonialsOpen] = useState(false);
 
   useEffect(() => {
     if (pathname.includes('/admin/blogs')) setBlogOpen(true);
     if (pathname.includes('/admin/portfolio')) setPortfolioOpen(true);
     if (pathname.includes('/admin/contact')) setContactOpen(true);
+    if (pathname.includes('/admin/faq')) setFaqOpen(true);
+    if (pathname.includes('/admin/testimonials')) setTestimonialsOpen(true);
   }, [pathname]);
-
-  const handleLogout = () => {
-    document.cookie =
-      "adminToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
-    router.push("/admin/login");
-  };
 
   // Helper function for primary menu item classes
   const getMenuItemClasses = (isActive: boolean, isOpen: boolean) => {
@@ -47,14 +45,9 @@ export default function Sidebar() {
       }`;
   };
 
-  // Helper function for standard link classes
-  const getLinkClasses = (isActive: boolean) => {
-    return `block ${isActive ? "" : ""}`;
-  };
-
   // Helper function for submenu wrapper classes
   const getSubmenuWrapperClasses = (isOpen: boolean) => {
-    return `mt-1 flex flex-col gap-1 overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-48 opacity-100" : "max-h-0 opacity-0"
+    return `mt-1 flex flex-col gap-1 overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
       }`;
   };
 
@@ -84,7 +77,7 @@ export default function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-6 px-4 space-y-1 scrollbar-hide">
+      <nav className="flex-1 overflow-y-auto py-6 px-4 space-y-1 admin-scrollbar">
         {/* Dashboard */}
         <div className="mb-2">
           <p className="px-4 text-xs font-semibold text-blue-300/70 uppercase tracking-wider mb-2">Overview</p>
@@ -188,19 +181,72 @@ export default function Sidebar() {
               </Link>
             </div>
           </div>
+
+          {/* FAQ */}
+          <div className="mb-1">
+            <div onClick={() => setFaqOpen(!faqOpen)} className={getMenuItemClasses(false, faqOpen)}>
+              <FiHelpCircle size={18} className={faqOpen ? "text-[#4DB7FF]" : "text-blue-300"} />
+              <span>FAQ</span>
+              <span className="ml-auto transition-transform duration-200">
+                {faqOpen ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
+              </span>
+            </div>
+
+            <div className={getSubmenuWrapperClasses(faqOpen)}>
+              <Link href="/admin/faq" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/faq")}>
+                  <FiFileText size={14} />
+                  View All
+                </div>
+              </Link>
+              <Link href="/admin/faq/create" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/faq/create")}>
+                  <FiPlus size={14} />
+                  Add FAQ
+                </div>
+              </Link>
+              <Link href="/admin/faq/trash" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/faq/trash", true)}>
+                  <FiTrash2 size={14} />
+                  Trash
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* Testimonials */}
+          <div className="mb-1">
+            <div onClick={() => setTestimonialsOpen(!testimonialsOpen)} className={getMenuItemClasses(false, testimonialsOpen)}>
+              <FiStar size={18} className={testimonialsOpen ? "text-[#4DB7FF]" : "text-blue-300"} />
+              <span>Testimonials</span>
+              <span className="ml-auto transition-transform duration-200">
+                {testimonialsOpen ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
+              </span>
+            </div>
+
+            <div className={getSubmenuWrapperClasses(testimonialsOpen)}>
+              <Link href="/admin/testimonials" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/testimonials")}>
+                  <FiFileText size={14} />
+                  View All
+                </div>
+              </Link>
+              <Link href="/admin/testimonials/create" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/testimonials/create")}>
+                  <FiPlus size={14} />
+                  Add New
+                </div>
+              </Link>
+              <Link href="/admin/testimonials/trash" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/testimonials/trash", true)}>
+                  <FiTrash2 size={14} />
+                  Trash
+                </div>
+              </Link>
+            </div>
+          </div>
         </div>
       </nav>
-
-      {/* Footer Area */}
-      <div className="p-4 border-t border-white/10 shrink-0">
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-blue-200 hover:text-white hover:bg-white/10 transition-colors"
-        >
-          <FiLogOut size={16} />
-          Sign Out
-        </button>
-      </div>
     </aside>
   );
 }

@@ -29,6 +29,10 @@ const blogSchema = new mongoose.Schema(
     featured_image: {
       type: String,
     },
+    isFeatured: {
+      type: Boolean,
+      default: false,
+    },
 
     deletedAt: {
       type: Date,

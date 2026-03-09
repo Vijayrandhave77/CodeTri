@@ -3,6 +3,7 @@ import Blog from "@/models/Blog";
 import cloudinary from "@/utils/cloudinary";
 import { NextRequest, NextResponse } from "next/server";
 import generateOptions from "@/utils/helpers/generateOptions";
+import generateSearchQuery from "@/utils/helpers/generateSearchQuery";
 export async function POST(req: Request) {
   try {
     await dbConnect();
@@ -16,10 +17,12 @@ export async function POST(req: Request) {
     const slugInput = formData.get("slug") as string;
     const tags = formData.get("tags") as string;
     const category = formData.get("category") as string;
+    const type = formData.get("type") as string;
+    const isFeatured = formData.get("isFeatured") === "true";
 
     if (!title || !content) {
       return NextResponse.json(
-        { error: "Title and content are required" },
+        { status: 400, error: "Title and content are required" },
         { status: 400 },
       );
     }
@@ -33,7 +36,7 @@ export async function POST(req: Request) {
     const existingBlog = await Blog.findOne({ slug });
     if (existingBlog) {
       return NextResponse.json(
-        { error: "Blog already exists" },
+        { status: 400, error: "Blog already exists" },
         { status: 400 },
       );
     }
@@ -64,14 +67,16 @@ export async function POST(req: Request) {
       meta_description,
       tags: tags ? tags.split(",").map((t) => t.trim()) : [],
       category,
+      type: type || "blog",
       featured_image: imageUrl,
+      isFeatured,
     });
 
-    return NextResponse.json(blog, { status: 201 });
+    return NextResponse.json({ status: 201, message: "Blog Created Successfully", data: blog }, { status: 201 });
   } catch (error) {
     console.error("BLOG CREATE ERROR 👉", error);
     return NextResponse.json(
-      { error: "Blog creation failed" },
+      { status: 500, error: "Blog creation failed" },
       { status: 500 },
     );
   }
@@ -82,10 +87,28 @@ export async function GET(req: NextRequest) {
     await dbConnect();
     const options = generateOptions(req);
 
-    let blogs = await (Blog as any).paginate({ deletedAt: null }, options);
+    const { searchParams } = new URL(req.url);
+    const type = searchParams.get("type");
+    const search = searchParams.get("search");
+    const featured = searchParams.get("featured");
+
+    const query: any = { deletedAt: null };
+    if (type) {
+      query.type = type;
+    }
+    
+    if (featured === "true") {
+      query.isFeatured = true;
+    }
+    
+    // Add search conditions using the helper
+    const searchConditions = generateSearchQuery(search, ["category", "tags"]);
+    Object.assign(query, searchConditions);
+
+    let blogs = await (Blog as any).paginate(query, options);
 
     return NextResponse.json({ status: 200, data: blogs });
   } catch (error: any) {
-    return NextResponse.json({ message: error.message }, { status: 500 });
+    return NextResponse.json({ status: 500, message: error.message }, { status: 500 });
   }
 }

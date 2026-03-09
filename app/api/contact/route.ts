@@ -2,6 +2,7 @@ import dbConnect from "@/utils/lib/dbConnect";
 import Contact from "@/models/Contact";
 import { NextRequest, NextResponse } from "next/server";
 import generateOptions from "@/utils/helpers/generateOptions";
+import generateSearchQuery from "@/utils/helpers/generateSearchQuery";
 
 export async function POST(req: Request) {
   try {
@@ -38,9 +39,17 @@ export async function GET(req: NextRequest) {
     await dbConnect();
 
     const options = generateOptions(req);
+    const { searchParams } = new URL(req.url);
+    const search = searchParams.get("search");
+
+    const query: any = { deletedAt: null };
+
+    // Add search conditions using the helper
+    const searchConditions = generateSearchQuery(search, ["name", "email", "phone", "message"]);
+    Object.assign(query, searchConditions);
 
     const inquiries = await (Contact as any).paginate(
-      { deletedAt: null },
+      query,
       options,
     );
 

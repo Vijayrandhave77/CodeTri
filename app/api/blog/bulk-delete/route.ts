@@ -11,11 +11,11 @@ export async function PUT(request:Request) {
             {deletedAt:new Date()}
         );
         return NextResponse.json(
-            { message:'Blogs moved to trash'},
+            { status: 200, message:'Blogs moved to trash'},
             {status:200}
         );
     }catch(error){
-        return NextResponse.json({message:'bulk delete failed'}, {status:400})
+        return NextResponse.json({status: 400, message:'bulk delete failed'}, {status:400})
     }
 }
 
@@ -27,7 +27,7 @@ export async function PATCH(request: Request) {
 
     if (!ids || !Array.isArray(ids)) {
       return NextResponse.json(
-        { message: "Invalid IDs" },
+        { status: 400, message: "Invalid IDs" },
         { status: 400 }
       );
     }
@@ -39,7 +39,7 @@ export async function PATCH(request: Request) {
       );
 
       return NextResponse.json(
-        { message: "Blogs restored" },
+        { status: 200, message: "Blogs restored" },
         { status: 200 }
       );
     }
@@ -48,19 +48,19 @@ export async function PATCH(request: Request) {
       await Blog.deleteMany({ _id: { $in: ids } });
 
       return NextResponse.json(
-        { message: "Blogs permanently deleted" },
+        { status: 200, message: "Blogs permanently deleted" },
         { status: 200 }
       );
     }
 
     return NextResponse.json(
-      { message: "Invalid action" },
+      { status: 400, message: "Invalid action" },
       { status: 400 }
     );
 
   } catch (error) {
     return NextResponse.json(
-      { message: "Bulk action failed" },
+      { status: 500, message: "Bulk action failed" },
       { status: 500 }
     );
   }

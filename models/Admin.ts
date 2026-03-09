@@ -5,7 +5,7 @@ export interface IAdmin extends Document {
   name: string;
   email: string;
   password: string;
-  role: string;
+  featured_image?: string;
 }
 
 const AdminSchema = new mongoose.Schema<IAdmin>(
@@ -13,7 +13,7 @@ const AdminSchema = new mongoose.Schema<IAdmin>(
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    role: { type: String, default: "admin" },
+    featured_image: { type: String, default: "" },
   },
   { timestamps: true }
 );
