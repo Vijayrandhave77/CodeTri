@@ -186,9 +186,8 @@ export default function CreateBlogPage() {
                   onChange={(e) => setType(e.target.value)}
                 >
                   <option value="">Select Type</option>
-                  <option value="Standard">Standard</option>
-                  <option value="Video">Video</option>
-                  <option value="Gallery">Gallery</option>
+                  <option value="blog">Blog</option>
+                  <option value="news">News</option>
                 </select>
               </div>
 
