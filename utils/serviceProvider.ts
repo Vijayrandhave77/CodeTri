@@ -1,8 +1,14 @@
 import axios from "axios";
 import { cookies } from "next/headers";
 export const serviceProvider = async () => {
-  const getCookies = await cookies();
-  const token = getCookies.get("adminToken")?.value;
+  let token: string | undefined = undefined;
+  try {
+    const getCookies = await cookies();
+    token = getCookies.get("adminToken")?.value;
+  } catch (error) {
+    // cookies() can throw during static generation
+    console.warn("Cookies are not available in this context.");
+  }
   function getHeaders(data: any) {
     let headers: any = {};
     if (data instanceof FormData) {

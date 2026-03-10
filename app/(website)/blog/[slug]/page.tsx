@@ -9,7 +9,7 @@ const fetchData = async (slug: string) => {
     const response = await serverProvider.getMethod(`/api/blog/${slug}?type=blog`)
     return response?.data;
   } catch (error) {
-    console.log(error);
+    return null;
   }
 }
 

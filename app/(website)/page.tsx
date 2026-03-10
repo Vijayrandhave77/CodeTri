@@ -10,6 +10,8 @@ import Technology2 from "@/components/Technology2";
 import ServicesUI from "@/components/Service";
 import Cta from "@/components/Cta";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <div>

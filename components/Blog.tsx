@@ -5,15 +5,15 @@ const fetchData = async () => {
   try {
     const serverProvider = await serviceProvider();
     const response = await serverProvider.getMethod(
-      `/api/blog?page=1&count=3&type=blog`,
+      `/api/blog?page=1&count=3&type=blog&featured=true`,
     );
     return response?.data?.data || [];
   } catch (error) {
-    console.log(error);
+    return [];
   }
 };
 export default async function Blog() {
-  const blogs = await fetchData();
+  const blogs = (await fetchData()) || [];
 
   return (
     <section className="p-5 pb-10">

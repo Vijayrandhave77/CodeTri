@@ -11,8 +11,7 @@ const fetchPortfolios = async (page: number, count: number) => {
     const response = await serverProvider.getMethod(`api/portfolio?page=${page}&count=${count}`);
     return response?.data || {};
   } catch (error) {
-    console.error(error);
-    return {};
+    return null;
   }
 };
 
