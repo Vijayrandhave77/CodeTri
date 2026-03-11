@@ -24,8 +24,8 @@ const fetchRecentBlogs = async () => {
   }
 }
 
-const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
-  const params = await props.params;
+const BlogDetail = async ({ params }: { params: { slug: string } }) => {
+
   const [data, recentBlogs]: any = await Promise.all([
     fetchData(params.slug),
     fetchRecentBlogs()
