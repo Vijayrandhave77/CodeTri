@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import Faq from "@/models/Faq";
 import dbConnect from "@/utils/lib/dbConnect";
 
