@@ -11,8 +11,12 @@ export async function GET(req: NextRequest) {
     const options = generateOptions(req);
     const { searchParams } = new URL(req.url);
     const search = searchParams.get("search");
+    const type = searchParams.get("type");
 
     const query: any = { deletedAt: null };
+    if (type) {
+      query.type = type;
+    }
     const searchConditions = generateSearchQuery(search, ["title", "slug", "type"]);
     Object.assign(query, searchConditions);
 
@@ -34,6 +38,16 @@ export async function POST(req: NextRequest) {
   try {
     await dbConnect();
     const body = await req.json();
+    
+    if (!body.slug && body.title) {
+      body.slug = body.title
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .replace(/\s+/g, "-") + "-" + Date.now();
+    } else if (!body.slug) {
+        body.slug = "faq-" + Date.now();
+    }
 
     const newFaq = new Faq(body);
     const savedFaq = await newFaq.save();

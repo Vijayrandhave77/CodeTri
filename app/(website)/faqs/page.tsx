@@ -1,57 +1,37 @@
 "use client";
 
 import CommonBanner from "@/components/about-us/CommonBanner";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronDown, Globe, Code, LifeBuoy, Zap, MessageCircle, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import BasicProvider from "@/utils/BasicProvider";
 
-const faqData = [
-  {
-    title: "Digital Marketing & Strategy",
-    icon: <Globe size={28} className="text-[#4DB7FF]" />,
-    questions: [
-      {
-        q: "How does Kodetri help increase website traffic?",
-        a: "We deploy a multi-faceted approach combining advanced SEO techniques, strategic content marketing, and targeted PPC campaigns to drive high-quality, relevant traffic to your platform.",
-      },
-      {
-        q: "What is your approach to lead generation?",
-        a: "We focus on data-driven lead generation through optimized landing pages, precise conversion rate optimization (CRO), and automated nurture sequences that turn visitors into loyal customers.",
-      },
-    ],
-  },
-  {
-    title: "Technology & Web Excellence",
-    icon: <Code size={28} className="text-[#4DB7FF]" />,
-    questions: [
-      {
-        q: "What technologies do you specialize in?",
-        a: "Our core stack includes React, Next.js, Node.js, and MongoDB. We also leverage cloud solutions (AWS/Azure) and modern DevOps practices to ensure scalable and secure deployments.",
-      },
-      {
-        q: "Can you build custom administrative dashboards?",
-        a: "Absolutely. We specialize in creating bespoke, high-performance dashboards that provide real-time analytics and intuitive control over your entire digital infrastructure.",
-      },
-    ],
-  },
-  {
-    title: "Support & Infrastructure",
-    icon: <LifeBuoy size={28} className="text-[#4DB7FF]" />,
-    questions: [
-      {
-        q: "Do you provide post-launch maintenance?",
-        a: "Yes, we offer comprehensive 24/7 maintenance and support packages to ensure your platform remains secure, updated, and performing at its peak potential.",
-      },
-      {
-        q: "How do you handle security protocols?",
-        a: "Security is built into our DNA. We implement end-to-end encryption, regular security audits, and follow industry best practices like OWASP to protect your data integrity.",
-      },
-    ],
-  },
+const iconsList = [
+  <Globe size={28} className="text-[#4DB7FF]" key="globe" />,
+  <Code size={28} className="text-[#4DB7FF]" key="code" />,
+  <LifeBuoy size={28} className="text-[#4DB7FF]" key="lifebuoy" />,
+  <Zap size={28} className="text-[#4DB7FF]" key="zap" />,
+  <MessageCircle size={28} className="text-[#4DB7FF]" key="msg" />
 ];
 
 export default function FAQPage() {
   const [open, setOpen] = useState<string | null>(null);
+  const [faqs, setFaqs] = useState<any[]>([]);
+  const basicProvider: any = BasicProvider();
+  useEffect(() => {
+    const fetchFaqs = async () => {
+      try {
+        const response = await basicProvider.getMethod("/api/faq?type=faq&count=100");
+        if (response?.data?.data) {
+          setFaqs(response.data.data);
+        }
+      } catch (error) {
+        console.error("Error fetching FAQs:", error);
+      }
+    };
+
+    fetchFaqs();
+  }, []);
 
   const toggle = (key: string) => {
     setOpen(open === key ? null : key);
@@ -78,56 +58,59 @@ export default function FAQPage() {
           </div>
 
           <div className="space-y-12">
-            {faqData.map((section, sIdx) => (
-              <div key={sIdx} className="space-y-6" data-aos="fade-up" data-aos-delay={sIdx * 100}>
-                <div className="flex items-center gap-4 mb-4 border-l-4 border-[#4DB7FF] pl-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#064268] flex items-center justify-center shadow-lg">
-                    {section.icon}
+            {faqs.map((section, sIdx) => {
+              const Icon = iconsList[sIdx % iconsList.length];
+              return (
+                <div key={sIdx} className="space-y-6" data-aos="fade-up" data-aos-delay={sIdx * 100}>
+                  <div className="flex items-center gap-4 mb-4 border-l-4 border-[#4DB7FF] pl-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#064268] flex items-center justify-center shadow-lg">
+                      {Icon}
+                    </div>
+                    <h3 className="text-2xl font-bold text-[#064268] tracking-tight">{section.title}</h3>
                   </div>
-                  <h3 className="text-2xl font-bold text-[#064268] tracking-tight">{section.title}</h3>
-                </div>
 
-                <div className="grid gap-4">
-                  {section.questions.map((item, qIdx) => {
-                    const key = `${sIdx}-${qIdx}`;
-                    const isOpen = open === key;
+                  <div className="grid gap-4">
+                    {section?.values?.map((item: any, qIdx: number) => {
+                      const key = `${sIdx}-${qIdx}`;
+                      const isOpen = open === key;
 
-                    return (
-                      <div
-                        key={key}
-                        className={`group border border-gray-100 rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? "bg-white shadow-xl ring-1 ring-[#4DB7FF]/10" : "bg-white hover:border-[#4DB7FF]/30 shadow-sm"
-                          }`}
-                      >
-                        <button
-                          onClick={() => toggle(key)}
-                          className="w-full text-left px-8 py-6 flex items-center justify-between gap-4 transition-colors"
-                        >
-                          <span className={`text-lg font-bold transition-colors ${isOpen ? "text-[#4DB7FF]" : "text-[#064268] group-hover:text-[#4DB7FF]"}`}>
-                            {item.q}
-                          </span>
-                          <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${isOpen ? "bg-[#4DB7FF] text-white rotate-180" : "bg-gray-50 text-[#064268] group-hover:bg-[#064268] group-hover:text-white"
-                            }`}>
-                            <ChevronDown size={18} />
-                          </div>
-                        </button>
-
+                      return (
                         <div
-                          className={`transition-all duration-500 ease-in-out overflow-hidden ${isOpen ? "max-h-[300px] opacity-100" : "max-h-0 opacity-0"
+                          key={key}
+                          className={`group border border-gray-100 rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? "bg-white shadow-xl ring-1 ring-[#4DB7FF]/10" : "bg-white hover:border-[#4DB7FF]/30 shadow-sm"
                             }`}
                         >
-                          <div className="px-8 pb-8">
-                            <div className="h-px bg-gray-100 mb-6 w-1/4"></div>
-                            <p className="text-gray-500 font-medium leading-relaxed text-base italic">
-                              "{item.a}"
-                            </p>
+                          <button
+                            onClick={() => toggle(key)}
+                            className="w-full text-left px-8 py-6 flex items-center justify-between gap-4 transition-colors"
+                          >
+                            <span className={`text-lg font-bold transition-colors ${isOpen ? "text-[#4DB7FF]" : "text-[#064268] group-hover:text-[#4DB7FF]"}`}>
+                              {item.ques}
+                            </span>
+                            <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${isOpen ? "bg-[#4DB7FF] text-white rotate-180" : "bg-gray-50 text-[#064268] group-hover:bg-[#064268] group-hover:text-white"
+                              }`}>
+                              <ChevronDown size={18} />
+                            </div>
+                          </button>
+
+                          <div
+                            className={`transition-all duration-500 ease-in-out overflow-hidden ${isOpen ? "max-h-[300px] opacity-100" : "max-h-0 opacity-0"
+                              }`}
+                          >
+                            <div className="px-8 pb-8">
+                              <div className="h-px bg-gray-100 mb-6 w-1/4"></div>
+                              <p className="text-gray-500 font-medium leading-relaxed text-base italic">
+                                "{item.ans}"
+                              </p>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Premium CTA */}

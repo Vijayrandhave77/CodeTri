@@ -54,7 +54,7 @@ function NewscardContent() {
 
                 <div className="absolute top-6 left-6 flex flex-col gap-2">
                   <span className="bg-[#4DB7FF] text-white text-[10px] font-black uppercase tracking-[0.2em] px-4 py-2 rounded-xl shadow-lg">
-                    {item?.tag || "News"}
+                    {item?.category}
                   </span>
                 </div>
               </div>
@@ -64,10 +64,6 @@ function NewscardContent() {
                   <div className="flex items-center gap-2 group-hover:text-[#4DB7FF] transition-colors">
                     <Calendar size={14} className="text-[#4DB7FF]" />
                     {item?.createdAt ? formatDate(item.createdAt) : "N/A"}
-                  </div>
-                  <div className="flex items-center gap-2 group-hover:text-[#4DB7FF] transition-colors">
-                    <User size={14} className="text-[#4DB7FF]" />
-                    {item?.author || "Admin"}
                   </div>
                 </div>
 

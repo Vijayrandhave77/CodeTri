@@ -46,7 +46,10 @@ export async function PUT(
       updateData.featured_image = uploadRes.secure_url;
     }
 
-    const updated = await Testimonial.findByIdAndUpdate(id, updateData, { new: true });
+    const isObjectId = mongoose.Types.ObjectId.isValid(id);
+    const query = isObjectId ? { _id: id } : { slug: id };
+
+    const updated = await Testimonial.findOneAndUpdate(query, updateData, { new: true });
 
     if (!updated) {
       return NextResponse.json({ message: "Testimonial not found" }, { status: 404 });
@@ -68,8 +71,11 @@ export async function DELETE(
 
     const { id } = await context.params;
 
-    const testimonial = await Testimonial.findByIdAndUpdate(
-      id,
+    const isObjectId = mongoose.Types.ObjectId.isValid(id);
+    const query = isObjectId ? { _id: id } : { slug: id };
+
+    const testimonial = await Testimonial.findOneAndUpdate(
+      query,
       { deletedAt: new Date() },
       { new: true },
     );

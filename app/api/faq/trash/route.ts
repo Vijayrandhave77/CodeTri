@@ -4,7 +4,7 @@ import dbConnect from "@/utils/lib/dbConnect";
 import generateOptions from "@/utils/helpers/generateOptions";
 import generateSearchQuery from "@/utils/helpers/generateSearchQuery";
 
-export async function PUT(request: Request) {
+export async function PUT(request: NextRequest) {
   try {
     await dbConnect();
 
@@ -13,18 +13,18 @@ export async function PUT(request: Request) {
     await Faq.updateMany({ _id: { $in: ids } }, { deletedAt: new Date() });
 
     return NextResponse.json(
-      { message: "FAQs moved to trash" },
+      { status: 200, message: "FAQs moved to trash" },
       { status: 200 },
     );
-  } catch {
+  } catch (error: any) {
     return NextResponse.json(
-      { message: "Move to trash failed" },
+      { status: 400, message: "Move to trash failed" },
       { status: 400 },
     );
   }
 }
 
-export async function PATCH(request: Request) {
+export async function PATCH(request: NextRequest) {
   try {
     await dbConnect();
 
@@ -43,9 +43,9 @@ export async function PATCH(request: Request) {
       });
     }
 
-    return NextResponse.json({ message: "Action completed" }, { status: 200 });
-  } catch {
-    return NextResponse.json({ message: "Action failed" }, { status: 400 });
+    return NextResponse.json({ status: 200, message: "Action completed" }, { status: 200 });
+  } catch (error: any) {
+    return NextResponse.json({ status: 400, message: "Action failed" }, { status: 400 });
   }
 }
 
@@ -53,8 +53,8 @@ export async function GET(req: NextRequest) {
   try {
     await dbConnect();
 
+    const searchParams = req.nextUrl.searchParams;
     const options = generateOptions(req);
-    const { searchParams } = new URL(req.url);
     const search = searchParams.get("search");
 
     const query: any = { deletedAt: { $ne: null } };

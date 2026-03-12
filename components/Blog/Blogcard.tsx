@@ -7,6 +7,7 @@ import Pagination from "@/components/Common/Pagination";
 import BasicProvider from "@/utils/BasicProvider";
 import { useSearchParams } from "next/navigation";
 import { formatDate } from "@/utils/helpers/dateHelper";
+import { BiCategory } from "react-icons/bi";
 
 const Blogcard = () => {
   const basicProvider: any = BasicProvider();
@@ -62,8 +63,8 @@ const Blogcard = () => {
 
                 <div className="absolute top-6 left-6 z-20">
                   <span className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-xl text-[#064268] text-xs font-bold shadow-lg group-hover:bg-[#4DB7FF] group-hover:text-white transition-colors duration-300">
-                    <Tag size={12} />
-                    {blog?.tag}
+                    <BiCategory size={12} />
+                    {blog?.category}
                   </span>
                 </div>
               </div>

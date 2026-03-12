@@ -95,10 +95,20 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
                   </p>
 
                   <div className="mt-8 pt-6 border-t border-gray-100 flex items-center justify-between">
-                    <Link href={item.projectUrl || "#"} className="text-[#064268] font-bold text-sm tracking-widest uppercase hover:text-[#4DB7FF] transition-colors">
+                    <Link
+                      href={item.projectUrl || "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#064268] font-bold text-sm tracking-widest uppercase hover:text-[#4DB7FF] transition-colors"
+                    >
                       SEE EXPERIENCE
                     </Link>
-                    <Link href={item.projectUrl || "#"} className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all">
+                    <Link
+                      href={item.projectUrl || "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all"
+                    >
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
                   </div>

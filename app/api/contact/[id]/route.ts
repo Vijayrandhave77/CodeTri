@@ -10,7 +10,7 @@ export async function GET(
     await dbConnect();
     const params = await context.params;
 
-    const contact = await Contact.findById(params.id);
+    const contact = await Contact.findOne({ _id: params.id, deletedAt: null });
     if (!contact) {
       return NextResponse.json(
         { status: 404, message: "Inquiry not found" },

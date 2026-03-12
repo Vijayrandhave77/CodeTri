@@ -1,34 +1,23 @@
-import dbConnect from "@/utils/lib/dbConnect";
+import { NextResponse } from "next/server";
 import Portfolio from "@/models/Portfolio";
-import { NextRequest, NextResponse } from "next/server";
+import dbConnect from "@/utils/lib/dbConnect";
 
-export async function PUT(req: NextRequest) {
+export async function DELETE(request: NextRequest) {
   try {
     await dbConnect();
-    const body = await req.json();
-    const { ids } = body;
 
-    if (!Array.isArray(ids) || ids.length === 0) {
-      return NextResponse.json(
-        { message: "No IDs provided" },
-        { status: 400 }
-      );
-    }
+    const { ids } = await request.json();
 
-    const result = await Portfolio.updateMany(
-      { _id: { $in: ids } },
-      { deletedAt: new Date() }
-    );
+    await Portfolio.deleteMany({ _id: { $in: ids } });
 
     return NextResponse.json(
-      { message: "Portfolios moved to trash", count: result.modifiedCount },
-      { status: 200 }
+      { status: 200, message: "Portfolios deleted permanently" },
+      { status: 200 },
     );
-  } catch (error) {
-    console.error("PORTFOLIO BULK DELETE ERROR:", error);
+  } catch (error: any) {
     return NextResponse.json(
-      { message: "Bulk delete failed" },
-      { status: 500 }
+      { status: 400, message: "Bulk delete failed" },
+      { status: 400 },
     );
   }
 }

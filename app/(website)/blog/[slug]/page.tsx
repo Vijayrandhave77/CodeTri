@@ -2,6 +2,9 @@ import CommonBanner from "@/components/about-us/CommonBanner";
 import { serviceProvider } from "@/utils/serviceProvider";
 import { formatDate } from "@/utils/helpers/dateHelper";
 import Link from "next/link";
+import { Calendar, Tag } from "lucide-react";
+import { BiCategory } from "react-icons/bi";
+import { Metadata, ResolvingMetadata } from "next";
 
 const fetchData = async (slug: string) => {
   try {
@@ -13,10 +16,10 @@ const fetchData = async (slug: string) => {
   }
 }
 
-const fetchRecentBlogs = async () => {
+const fetchRecentBlogs = async (slug: string) => {
   try {
     const serverProvider = await serviceProvider();
-    const response = await serverProvider.getMethod(`/api/blog?page=1&count=4&type=blog`);
+    const response = await serverProvider.getMethod(`/api/blog/${slug}?page=1&count=4&type=blog&recent=true`);
     return response?.data?.data || response?.data || [];
   } catch (error) {
     console.log(error);
@@ -24,22 +27,37 @@ const fetchRecentBlogs = async () => {
   }
 }
 
-const BlogDetail = async ({ params }: { params: { slug: string } }) => {
+export async function generateMetadata(
+  props: { params: Promise<{ slug: string }> },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const params = await props.params;
+  const slug = params.slug;
+  const data = await fetchData(slug);
 
+  return {
+    title: data?.meta_title || data?.title || "Blog Detail",
+    description: data?.meta_description || "Read our latest blogs and articles.",
+    openGraph: {
+      images: data?.featured_image ? [data.featured_image] : [],
+    },
+  };
+}
+
+const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
+  const params = await props.params;
   const [data, recentBlogs]: any = await Promise.all([
     fetchData(params.slug),
-    fetchRecentBlogs()
+    fetchRecentBlogs(params.slug)
   ]);
-
-
 
   return (
     <>
       <CommonBanner
-        title={data?.title || "Blog Detail"}
-        imageUrl={data?.featured_image || "/img/banner.jpeg"}
+        title={"Blog Detail"}
+        imageUrl={"/img/banner.jpeg"}
         lineColor="border-green-500"
-        height="h-[400px] "
+        height="h-[400px]"
         subtitle="Stay updated with the latest trends, technologies, and insights."
       />
 
@@ -56,10 +74,29 @@ const BlogDetail = async ({ params }: { params: { slug: string } }) => {
               />
             </div>
 
-            <div className="flex flex-wrap gap-4 text-[13px] md:text-[14px] text-gray-500 mb-4">
-              <span>📅 {data?.createdAt ? formatDate(data?.createdAt) : "Recently"}</span>
+            <div className="flex flex-wrap items-center gap-4 text-[13px] md:text-[14px] text-gray-500 mb-4">
+              <span className="flex items-center gap-1.5">
+                <Calendar size={16} /> 
+                {data?.createdAt ? formatDate(data?.createdAt) : "Recently"}
+              </span>
 
-              {data?.category && <span>🏷️ {data.category}</span>}
+              {data?.category && (
+                <span className="flex items-center gap-1.5">
+                  <BiCategory size={16} /> 
+                  {data.category}
+                </span>
+              )}
+
+              {data?.tags && data.tags.length > 0 && (
+                <span className="flex items-center gap-1.5 flex-wrap">
+                  <Tag size={16} />
+                  {data.tags.map((tag: string, index: number) => (
+                    <span key={index} className="bg-gray-100 text-gray-700 font-medium px-2.5 py-0.5 rounded-full text-xs">
+                      {tag}
+                    </span>
+                  ))}
+                </span>
+              )}
             </div>
 
             <h1 className="text-[26px] md:text-[34px] leading-[36px] md:leading-[44px] text-gray-900 mb-6">
@@ -90,8 +127,8 @@ const BlogDetail = async ({ params }: { params: { slug: string } }) => {
                         />
                       </Link>
 
-                      <div className="flex items-center gap-2 text-[13px] md:text-[14px] text-gray-500 mt-3 md:mt-4">
-                        <span>📅</span>
+                      <div className="flex items-center gap-1.5 text-[13px] md:text-[14px] text-gray-500 mt-3 md:mt-4">
+                        <Calendar size={14} />
                         <span>{recentBlog?.createdAt ? formatDate(recentBlog.createdAt) : "Recently"}</span>
                       </div>
 

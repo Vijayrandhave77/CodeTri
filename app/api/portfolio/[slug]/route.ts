@@ -1,20 +1,21 @@
 import dbConnect from "@/utils/lib/dbConnect";
 import Portfolio from "@/models/Portfolio";
 import cloudinary from "@/utils/cloudinary";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import mongoose from "mongoose";
 
 export async function GET(
-  req: Request,
+  req: NextRequest,
   context: { params: Promise<{ slug: string }> }
 ) {
   try {
     await dbConnect();
     const params = await context.params;
+    const isObjectId = mongoose.Types.ObjectId.isValid(params.slug);
 
-    const portfolio = await Portfolio.findOne({
-      slug: params.slug,
-      deletedAt: null,
-    });
+    const query: any = isObjectId ? { _id: params.slug, deletedAt: null } : { slug: params.slug, deletedAt: null };
+
+    const portfolio = await Portfolio.findOne(query);
 
     if (!portfolio) {
       return NextResponse.json(
@@ -27,7 +28,7 @@ export async function GET(
       status: 200,
       data: portfolio,
     });
-  } catch (error) {
+  } catch (error: any) {
     return NextResponse.json(
       { status: 500, message: "Error fetching portfolio" },
       { status: 500 }
@@ -35,14 +36,16 @@ export async function GET(
   }
 }
 export async function DELETE(
-  req: Request,
+  req: NextRequest,
   context: { params: Promise<{ slug: string }> }
 ) {
   try {
     await dbConnect();
     const params = await context.params;
+    const isObjectId = mongoose.Types.ObjectId.isValid(params.slug);
+    const query: any = isObjectId ? { _id: params.slug } : { slug: params.slug };
 
-    await Portfolio.findByIdAndUpdate(params.slug, {
+    await Portfolio.findOneAndUpdate(query, {
       deletedAt: new Date(),
     });
 
@@ -50,7 +53,7 @@ export async function DELETE(
       status: 200,
       message: "Portfolio deleted",
     });
-  } catch (error) {
+  } catch (error: any) {
     return NextResponse.json(
       { status: 400, message: "Delete failed" },
       { status: 400 }
@@ -59,7 +62,7 @@ export async function DELETE(
 }
 
 export async function PUT(
-  req: Request,
+  req: NextRequest,
   context: { params: Promise<{ slug: string }> }
 ) {
   try {
@@ -96,8 +99,11 @@ export async function PUT(
       updateData.featured_image = uploadRes.secure_url;
     }
 
-    const updatedPortfolio = await Portfolio.findByIdAndUpdate(
-      params.slug,
+    const isObjectId = mongoose.Types.ObjectId.isValid(params.slug);
+    const query: any = isObjectId ? { _id: params.slug } : { slug: params.slug };
+
+    const updatedPortfolio = await Portfolio.findOneAndUpdate(
+      query,
       updateData,
       { new: true }
     );

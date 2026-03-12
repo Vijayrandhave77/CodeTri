@@ -64,11 +64,17 @@ export async function PUT(
         updateData.featured_image = imageUrl;
       }
       
-      const updated = await Blog.findByIdAndUpdate(id, updateData, { new: true });
+      const isObjectId = mongoose.Types.ObjectId.isValid(id);
+      const query = isObjectId ? { _id: id } : { slug: id };
+
+      const updated = await Blog.findOneAndUpdate(query, updateData, { new: true });
       return NextResponse.json({ status: 200, message: "Blog Updated Successfully", data: updated }, { status: 200 });
     } else {
       const body = await request.json();
-      const updated = await Blog.findByIdAndUpdate(id, body, { new: true });
+      const isObjectId = mongoose.Types.ObjectId.isValid(id);
+      const query = isObjectId ? { _id: id } : { slug: id };
+
+      const updated = await Blog.findOneAndUpdate(query, body, { new: true });
       return NextResponse.json({ status: 200, message: "Blog Updated Successfully", data: updated }, { status: 200 });
     }
   } catch (error) {
@@ -86,8 +92,11 @@ export async function DELETE(
 
     const { id } = await context.params;
 
-    const blog = await Blog.findByIdAndUpdate(
-      id,
+    const isObjectId = mongoose.Types.ObjectId.isValid(id);
+    const query = isObjectId ? { _id: id } : { slug: id };
+
+    const blog = await Blog.findOneAndUpdate(
+      query,
       { deletedAt: new Date() },
       { new: true },
     );
@@ -117,10 +126,13 @@ export async function GET(
     const url = new URL(req.url);
     const includeRecent = url.searchParams.get("recent") === "true";
 
+    console.log("====includeRecent",includeRecent);
+    
+
     const type = url.searchParams.get("type");
     const isObjectId = mongoose.Types.ObjectId.isValid(id);
 
-    let query: any = {};
+    const query: any = { deletedAt: null };
     if (isObjectId) {
       query._id = id;
     } else {

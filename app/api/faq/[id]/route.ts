@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 import generateOptions from "@/utils/helpers/generateOptions";
 
 export async function PUT(
-  request: Request,
+  request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
   try {
@@ -14,17 +14,20 @@ export async function PUT(
     const { id } = await context.params;
     const body = await request.json();
 
-    const updated = await Faq.findByIdAndUpdate(id, body, { new: true });
+    const isObjectId = mongoose.Types.ObjectId.isValid(id);
+    const query: any = isObjectId ? { _id: id } : { slug: id };
+
+    const updated = await Faq.findOneAndUpdate(query, body, { new: true });
 
     return NextResponse.json({ status: 200, data: updated, message: "FAQ Updated successfully" }, { status: 200 });
-  } catch (error) {
+  } catch (error: any) {
     console.error(error);
     return NextResponse.json({ message: "Update failed" }, { status: 400 });
   }
 }
 
 export async function DELETE(
-  request: Request,
+  request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
   try {
@@ -32,8 +35,11 @@ export async function DELETE(
 
     const { id } = await context.params;
 
-    const faq = await Faq.findByIdAndUpdate(
-      id,
+    const isObjectId = mongoose.Types.ObjectId.isValid(id);
+    const query: any = isObjectId ? { _id: id } : { slug: id };
+
+    const faq = await Faq.findOneAndUpdate(
+      query,
       { deletedAt: new Date() },
       { new: true },
     );
@@ -46,7 +52,7 @@ export async function DELETE(
       { message: "FAQ moved to trash" },
       { status: 200 },
     );
-  } catch (error) {
+  } catch (error: any) {
     console.error(error);
     return NextResponse.json({ message: "Delete failed" }, { status: 400 });
   }
@@ -66,7 +72,7 @@ export async function GET(
     const type = url.searchParams.get("type");
     const isObjectId = mongoose.Types.ObjectId.isValid(id);
 
-    let query: any = {};
+    const query: any = { deletedAt: null };
     if (isObjectId) {
       query._id = id;
     } else {
@@ -95,7 +101,7 @@ export async function GET(
     }
 
     return NextResponse.json({ status: 200, data: faq });
-  } catch (error) {
+  } catch (error: any) {
     return NextResponse.json(
       { message: "Error fetching FAQ" },
       { status: 500 },
