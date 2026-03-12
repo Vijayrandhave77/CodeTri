@@ -45,16 +45,16 @@ export async function DELETE(
     );
 
     if (!faq) {
-      return NextResponse.json({ message: "FAQ not found" }, { status: 404 });
+      return NextResponse.json({ status: 404, message: "FAQ not found" }, { status: 404 });
     }
 
     return NextResponse.json(
-      { message: "FAQ moved to trash" },
+      { status: 200, message: "FAQ moved to trash" },
       { status: 200 },
     );
   } catch (error: any) {
     console.error(error);
-    return NextResponse.json({ message: "Delete failed" }, { status: 400 });
+    return NextResponse.json({ status: 400, message: "Delete failed" }, { status: 400 });
   }
 }
 

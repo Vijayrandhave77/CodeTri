@@ -13,7 +13,7 @@ export async function PUT(request: Request) {
     await Testimonial.updateMany({ _id: { $in: ids } }, { deletedAt: new Date() });
 
     return NextResponse.json(
-      { message: "Testimonials moved to trash" },
+      { status: 200, message: "Testimonials moved to trash" },
       { status: 200 },
     );
   } catch {
@@ -43,7 +43,7 @@ export async function PATCH(request: Request) {
       });
     }
 
-    return NextResponse.json({ message: "Action completed" }, { status: 200 });
+    return NextResponse.json({ status: 200, message: "Action completed" }, { status: 200 });
   } catch {
     return NextResponse.json({ message: "Action failed" }, { status: 400 });
   }

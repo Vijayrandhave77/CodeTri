@@ -198,8 +198,8 @@ function BlogsPageContent() {
                       />
                     </div>
                   </td>
-                  <td className="px-5 py-4 whitespace-nowrap">
-                    <div className="flex items-center gap-4">
+                  <td className="px-5 py-4">
+                    <div className="flex items-center gap-4 max-w-[150px] sm:max-w-[250px] md:max-w-[300px]">
                       {blog.featured_image || blog.image ? (
                         <div className="w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50">
                           <img src={blog.featured_image || blog.image} alt="Cover" className="w-full h-full object-cover" />
@@ -209,7 +209,7 @@ function BlogsPageContent() {
                           <FiImage size={18} />
                         </div>
                       )}
-                      <span className="text-sm font-semibold text-gray-700">{blog.title}</span>
+                      <span className="text-sm font-semibold text-gray-700 truncate" title={blog.title}>{blog.title}</span>
                     </div>
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">

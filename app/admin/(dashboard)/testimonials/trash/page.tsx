@@ -87,6 +87,37 @@ function TestimonialTrashPageContent() {
         }
     };
 
+    const handleRestore = async (id: string) => {
+        try {
+            const res = await basicProvider.patchMethod("/api/testimonials/trash", { ids: [id], action: "restore" });
+            if (res?.status === 200) {
+                setItems((prev) => prev.filter((item) => item._id !== id));
+                showSuccess("Success", res?.message || "Testimonial restored successfully");
+            } else {
+                showError("Error", "Restore failed");
+            }
+        } catch (e) {
+            showError("Error", "Error restoring testimonial");
+        }
+    };
+
+    const handlePermanentDelete = async (id: string) => {
+        const confirm = await confirmAction("Delete permanently?", "This action cannot be undone. Continue?", "Yes, delete");
+        if (!confirm) return;
+
+        try {
+            const res = await basicProvider.patchMethod("/api/testimonials/trash", { ids: [id], action: "permanent" });
+            if (res?.status === 200) {
+                setItems((prev) => prev.filter((item) => item._id !== id));
+                showSuccess("Success", res?.message || "Testimonial deleted permanently");
+            } else {
+                showError("Error", "Delete failed");
+            }
+        } catch (e) {
+            showError("Error", "Error deleting testimonial");
+        }
+    };
+
     const toggleAll = () => {
         setSelected(selected.length === items.length ? [] : items.map((f) => f._id));
     };
@@ -115,24 +146,25 @@ function TestimonialTrashPageContent() {
                         />
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        {selected.length > 0 && (
-                            <>
-                                <button
-                                    onClick={() => handleAction("restore")}
-                                    className="px-4 py-2 border border-blue-600 text-blue-600 hover:bg-blue-50 bg-white rounded-lg flex items-center gap-2 transition-colors font-medium text-sm"
-                                >
-                                    <FiRefreshCw size={16} /> Restore Selected
-                                </button>
-                                <button
-                                    onClick={() => handleAction("permanent")}
-                                    className="admin-btn-danger flex items-center gap-2"
-                                >
-                                    <FiTrash2 size={16} /> Delete Permanently
-                                </button>
-                            </>
-                        )}
-                    </div>
+                    {selected.length > 0 && (
+                        <div className="flex items-center gap-3">
+                            <button
+                                onClick={() => handleAction("restore")}
+                                className="admin-btn flex items-center gap-2 bg-green-600 hover:bg-green-700 focus:ring-green-500 border-green-600"
+                            >
+                                <FiRefreshCw size={16} />
+                                <span>Restore Selected ({selected.length})</span>
+                            </button>
+
+                            <button
+                                onClick={() => handleAction("permanent")}
+                                className="admin-btn-danger flex items-center gap-2"
+                            >
+                                <FiTrash2 size={16} />
+                                <span>Delete Permanently</span>
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -153,14 +185,14 @@ function TestimonialTrashPageContent() {
                                 </th>
                                 <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Profile</th>
                                 <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Name</th>
-                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Type</th>
-                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Deleted On</th>
+                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Deleted Date</th>
+                                <th className="px-5 py-4 text-center text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Actions</th>
                             </tr>
                         </thead>
 
                         <tbody className="bg-white divide-y divide-gray-100">
                             {items.map((item: Testimonial) => (
-                                <tr key={item._id} className="hover:bg-red-50/50 transition-colors group border-l-4 border-l-red-500">
+                                <tr key={item._id} className="hover:bg-gray-50/50 transition-colors group border-l-4 border-l-red-500/0 hover:border-l-red-500">
                                     <td className="px-5 py-4 text-center whitespace-nowrap">
                                         <div className="flex items-center justify-center">
                                             <input
@@ -174,22 +206,37 @@ function TestimonialTrashPageContent() {
                                     <td className="px-5 py-4 whitespace-nowrap">
                                         <div className="flex items-center gap-4">
                                             {item.featured_image ? (
-                                                <div className="w-10 h-10 flex-shrink-0 rounded-full overflow-hidden border border-gray-100 bg-gray-50 relative grayscale opacity-60">
+                                                <div className="w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 relative">
                                                     <Image src={item.featured_image} fill alt="avatar" className="object-cover" />
                                                 </div>
                                             ) : (
-                                                <div className="w-10 h-10 flex-shrink-0 rounded-full border border-gray-100 bg-gray-50 flex items-center justify-center text-gray-400 opacity-60">
+                                                <div className="w-10 h-10 flex-shrink-0 rounded-lg border border-gray-100 bg-gray-50 flex items-center justify-center text-gray-400">
                                                     <FiImage size={18} />
                                                 </div>
                                             )}
                                         </div>
                                     </td>
-                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-600 font-medium line-through opacity-70">
-                                        {item.name || "No Name"}
+                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">{item.name || "No Name"}</td>
+                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        {item.deletedAt ? new Date(item.deletedAt).toLocaleDateString() : "N/A"}
                                     </td>
-                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">{item.type}</td>
-                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-red-500 font-medium">
-                                        {new Date(item.deletedAt).toLocaleDateString()}
+                                    <td className="px-5 py-4 whitespace-nowrap text-center">
+                                        <div className="flex items-center justify-center gap-2">
+                                            <button
+                                                title="Restore"
+                                                className="p-1.5 text-green-600 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
+                                                onClick={() => handleRestore(item._id)}
+                                            >
+                                                <FiRefreshCw size={16} />
+                                            </button>
+                                            <button
+                                                title="Delete Permanently"
+                                                className="p-1.5 text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+                                                onClick={() => handlePermanentDelete(item._id)}
+                                            >
+                                                <FiTrash2 size={16} />
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}
@@ -197,7 +244,7 @@ function TestimonialTrashPageContent() {
                             {items.length === 0 && (
                                 <tr>
                                     <td colSpan={5} className="px-5 py-8 text-center text-gray-500 text-sm">
-                                        Trash is empty.
+                                        No trashed testimonials found.
                                     </td>
                                 </tr>
                             )}

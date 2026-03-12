@@ -128,9 +128,8 @@ function ContactPageContent() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-800 tracking-tight">Contact Inquiries</h2>
-          <p className="text-gray-500 mt-1 text-sm">Manage messages from your website visitors.</p>
+        <div className="mb-2">
+          <PageHeaderNav options={contactNavOptions} />
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
@@ -150,15 +149,14 @@ function ContactPageContent() {
             {selected.length > 0 && (
               <button
                 onClick={handleBulkDelete}
-                className="px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg text-sm font-medium hover:bg-red-100 flex items-center gap-2 transition-colors whitespace-nowrap shadow-sm"
+                className="admin-btn-danger flex items-center gap-2"
               >
-                <FiTrash2 size={16} /> Trash Selected ({selected.length})
+                <FiTrash2 size={16} />
+                <span>Trash Selected ({selected.length})</span>
               </button>
             )}
           </div>
         </div>
-
-
       </div>
 
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">

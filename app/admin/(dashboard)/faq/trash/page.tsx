@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { FiRefreshCw, FiTrash2, FiSearch } from "react-icons/fi";
+import { FiRefreshCw, FiTrash2, FiSearch, FiRotateCcw } from "react-icons/fi";
 import BasicProvider from "@/utils/BasicProvider";
 import { showSuccess, showError, confirmAction } from "@/utils/helpers/alertHelper";
 import AdminPagination from "@/components/Admin/Pagination";
@@ -85,6 +85,43 @@ function FaqTrashPageContent() {
         }
     };
 
+    const handleRestore = async (id: string) => {
+        try {
+            const res = await basicProvider.patchMethod("/api/faq/trash", {
+                ids: [id],
+                action: "restore",
+            });
+            if (res?.status === 200) {
+                setFaqs((prev) => prev.filter((item) => item._id !== id));
+                showSuccess("Success", res?.message || "FAQ restored successfully");
+            } else {
+                showError("Error", "Restore failed");
+            }
+        } catch (e) {
+            showError("Error", "Error restoring FAQ");
+        }
+    };
+
+    const handlePermanentDelete = async (id: string) => {
+        const confirm = await confirmAction("Delete permanently?", "This action cannot be undone. Continue?", "Yes, delete");
+        if (!confirm) return;
+
+        try {
+            const res = await basicProvider.patchMethod("/api/faq/trash", {
+                ids: [id],
+                action: "permanent",
+            });
+            if (res?.status === 200) {
+                setFaqs((prev) => prev.filter((item) => item._id !== id));
+                showSuccess("Success", res?.message || "FAQ deleted permanently");
+            } else {
+                showError("Error", "Delete failed");
+            }
+        } catch (e) {
+            showError("Error", "Error deleting FAQ");
+        }
+    };
+
     const toggleAll = () => {
         setSelected(selected.length === faqs.length ? [] : faqs.map((f) => f._id));
     };
@@ -113,24 +150,24 @@ function FaqTrashPageContent() {
                         />
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        {selected.length > 0 && (
-                            <>
-                                <button
-                                    onClick={() => handleAction("restore")}
-                                    className="px-4 py-2 border border-blue-600 text-blue-600 hover:bg-blue-50 bg-white rounded-lg flex items-center gap-2 transition-colors font-medium text-sm"
-                                >
-                                    <FiRefreshCw size={16} /> Restore Selected
-                                </button>
-                                <button
-                                    onClick={() => handleAction("permanent")}
-                                    className="admin-btn-danger flex items-center gap-2"
-                                >
-                                    <FiTrash2 size={16} /> Delete Permanently
-                                </button>
-                            </>
-                        )}
-                    </div>
+                    {selected.length > 0 && (
+                        <div className="flex items-center gap-3">
+                            <button
+                                onClick={() => handleAction("restore")}
+                                className="admin-btn flex items-center gap-2 bg-green-600 hover:bg-green-700 focus:ring-green-500 border-green-600"
+                            >
+                                <FiRefreshCw size={16} />
+                                <span>Restore Selected ({selected.length})</span>
+                            </button>
+                            <button
+                                onClick={() => handleAction("permanent")}
+                                className="admin-btn-danger flex items-center gap-2"
+                            >
+                                <FiTrash2 size={16} />
+                                <span>Delete Permanently</span>
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -152,13 +189,14 @@ function FaqTrashPageContent() {
                                 <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Title</th>
                                 <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Slug</th>
                                 <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Type</th>
-                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Deleted On</th>
+                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Deleted Date</th>
+                                <th className="px-5 py-4 text-center text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Actions</th>
                             </tr>
                         </thead>
 
                         <tbody className="bg-white divide-y divide-gray-100">
                             {faqs.map((faq: FAQ) => (
-                                <tr key={faq._id} className="hover:bg-red-50/50 transition-colors group border-l-4 border-l-red-500">
+                                <tr key={faq._id} className="hover:bg-gray-50/50 transition-colors group border-l-4 border-l-red-500/0 hover:border-l-red-500">
                                     <td className="px-5 py-4 text-center whitespace-nowrap">
                                         <div className="flex items-center justify-center">
                                             <input
@@ -169,20 +207,44 @@ function FaqTrashPageContent() {
                                             />
                                         </div>
                                     </td>
-                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-600 font-medium line-through opacity-70">
-                                        {faq.title || "No Title"}
+                                    <td className="px-5 py-4">
+                                        <div className="flex items-center gap-4 max-w-[150px] sm:max-w-[250px] md:max-w-[300px]">
+                                            <span className="text-sm font-semibold text-gray-700 truncate opacity-80" title={faq.title}>{faq.title || "No Title"}</span>
+                                        </div>
                                     </td>
-                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">{faq.slug}</td>
+                                    <td className="px-5 py-4">
+                                        <div className="max-w-[100px] sm:max-w-[150px] md:max-w-[200px]">
+                                            <span className="text-sm text-gray-500 truncate block" title={faq.slug}>{faq.slug}</span>
+                                        </div>
+                                    </td>
                                     <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">{faq.type}</td>
-                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-red-500 font-medium">
-                                        {new Date(faq.deletedAt).toLocaleDateString()}
+                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        {faq.deletedAt ? new Date(faq.deletedAt).toLocaleDateString() : "N/A"}
+                                    </td>
+                                    <td className="px-5 py-4 whitespace-nowrap text-center">
+                                        <div className="flex items-center justify-center gap-2">
+                                            <button
+                                                title="Restore"
+                                                onClick={() => handleRestore(faq._id)}
+                                                className="p-1.5 text-green-600 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
+                                            >
+                                                <FiRefreshCw size={16} />
+                                            </button>
+                                            <button
+                                                title="Delete Permanently"
+                                                onClick={() => handlePermanentDelete(faq._id)}
+                                                className="p-1.5 text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+                                            >
+                                                <FiTrash2 size={16} />
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}
 
                             {faqs.length === 0 && (
                                 <tr>
-                                    <td colSpan={5} className="px-5 py-8 text-center text-gray-500 text-sm">
+                                    <td colSpan={6} className="px-5 py-8 text-center text-gray-500 text-sm">
                                         Trash is empty.
                                     </td>
                                 </tr>

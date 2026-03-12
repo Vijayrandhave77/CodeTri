@@ -67,8 +67,8 @@ function FaqPageContent() {
         try {
             const res = await basicProvider.deleteMethod(`/api/faq/${id}`);
 
-            if (res.status !== 200) {
-                showError("Delete failed", res.message || "Something went wrong.");
+            if (res?.status !== 200) {
+                showError("Delete failed", res?.message || "Something went wrong.");
                 return;
             }
 
@@ -92,9 +92,8 @@ function FaqPageContent() {
         if (!confirmDelete) return;
 
         try {
-            const res = await basicProvider.putMethod("/api/faq/bulk-delete", {
+            const res = await basicProvider.putMethod("/api/faq/trash", {
                 ids: selected,
-                action: "delete",
             });
 
             if (res.status !== 200) {
@@ -143,14 +142,14 @@ function FaqPageContent() {
 
                     <div className="flex items-center gap-3">
                         {selected.length > 0 && (
-                            <button onClick={handleBulkDelete} className="admin-btn-danger flex items-center gap-2">
-                                <FiTrash2 size={16} />
+                            <button onClick={handleBulkDelete} className="admin-btn-danger flex items-center gap-2 py-1.5 px-3">
+                                <FiTrash2 size={14} />
                                 <span>Delete Selected ({selected.length})</span>
                             </button>
                         )}
 
-                        <a href="/admin/faq/create" className="admin-btn flex items-center gap-2">
-                            <FiPlus size={16} />
+                        <a href="/admin/faq/create" className="admin-btn flex items-center gap-2 py-1.5 px-3">
+                            <FiPlus size={14} />
                             <span>Create FAQ</span>
                         </a>
                     </div>
@@ -194,8 +193,16 @@ function FaqPageContent() {
                                             />
                                         </div>
                                     </td>
-                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">{faq.title || "No Title"}</td>
-                                    <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">{faq.slug}</td>
+                                    <td className="px-5 py-4">
+                                        <div className="max-w-[150px] sm:max-w-[250px] md:max-w-[300px]">
+                                            <span className="text-sm text-gray-600 font-medium truncate block" title={faq.title}>{faq.title || "No Title"}</span>
+                                        </div>
+                                    </td>
+                                    <td className="px-5 py-4">
+                                        <div className="max-w-[100px] sm:max-w-[150px] md:max-w-[200px]">
+                                            <span className="text-sm text-gray-500 truncate block" title={faq.slug}>{faq.slug}</span>
+                                        </div>
+                                    </td>
                                     <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">{faq.type}</td>
                                     <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">
                                         {new Date(faq.createdAt).toLocaleDateString()}

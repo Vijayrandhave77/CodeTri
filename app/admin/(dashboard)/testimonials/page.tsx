@@ -128,14 +128,14 @@ function TestimonialsPageContent() {
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
                 <div className="mb-2">
                     <PageHeaderNav options={testimonialsNavOptions} />
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row items-center gap-3 w-full xl:w-auto mt-2 xl:mt-0 justify-end">
                     {/* Search */}
-                    <div className="relative w-full sm:w-64">
+                    <div className="relative w-full sm:w-64 mr-auto">
                         <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                         <input
                             type="text"
@@ -146,17 +146,16 @@ function TestimonialsPageContent() {
                         />
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end mt-2 sm:mt-0">
                         {selected.length > 0 && (
-                            <button onClick={handleBulkDelete} className="admin-btn-danger flex items-center gap-2">
+                            <button onClick={handleBulkDelete} className="px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg text-sm font-medium hover:bg-red-100 flex items-center gap-2 transition-colors whitespace-nowrap">
                                 <FiTrash2 size={16} />
                                 <span>Trash Selected ({selected.length})</span>
                             </button>
                         )}
 
-                        <a href="/admin/testimonials/create" className="admin-btn flex items-center gap-2">
-                            <FiPlus size={16} />
-                            <span>Add Testimonial</span>
+                        <a href="/admin/testimonials/create" className="px-5 py-2 bg-[#8bc751] hover:bg-[#7ab541] focus:ring-2 focus:ring-[#8bc751]/50 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap shadow-sm">
+                            Add Testimonial
                         </a>
                     </div>
                 </div>
@@ -202,11 +201,11 @@ function TestimonialsPageContent() {
                                     <td className="px-5 py-4 whitespace-nowrap">
                                         <div className="flex items-center gap-4">
                                             {item.featured_image ? (
-                                                <div className="w-10 h-10 flex-shrink-0 rounded-full overflow-hidden border border-gray-100 bg-gray-50 relative">
+                                                <div className="w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 relative">
                                                     <Image src={item.featured_image} fill alt="avatar" className="object-cover" />
                                                 </div>
                                             ) : (
-                                                <div className="w-10 h-10 flex-shrink-0 rounded-full border border-gray-100 bg-gray-50 flex items-center justify-center text-gray-400">
+                                                <div className="w-10 h-10 flex-shrink-0 rounded-lg border border-gray-100 bg-gray-50 flex items-center justify-center text-gray-400">
                                                     <FiImage size={18} />
                                                 </div>
                                             )}

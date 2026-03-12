@@ -52,6 +52,7 @@ const ContactUs = () => {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isLoading, setIsLoading] = useState(false);
 
   const validateField = (name: string, value: string) => {
     let errorMsg = "";
@@ -74,7 +75,7 @@ const ContactUs = () => {
 
   const handleChange = (e: any) => {
     const { name, value } = e.target;
-    
+
     if (name === "phone") {
       if (!/^\d*$/.test(value)) return;
       if (value.length > 10) return;
@@ -85,9 +86,9 @@ const ContactUs = () => {
     setErrors((prev: any) => ({ ...prev, [name]: errorMsg }));
   };
 
-  const handleSubmit = async(e: any) => {
+  const handleSubmit = async (e: any) => {
     e.preventDefault();
-    
+
     const newErrors: Record<string, string> = {};
     Object.keys(formData).forEach((key) => {
       const errorMsg = validateField(key, formData[key as keyof typeof formData]);
@@ -98,22 +99,28 @@ const ContactUs = () => {
       setErrors(newErrors);
       return;
     }
+
+    setIsLoading(true);
     try {
-       const response = await basicProvider.postMethod(
-      `/api/contact`,formData
-    );
-    if(response.status === "success"){
-      toast.success(response.message);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
-      });
-    }
+      const response = await basicProvider.postMethod(
+        `/api/contact`, formData
+      );
+      if (response.success) {
+        toast.success(response.message || "Message sent successfully!");
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          subject: "",
+          message: "",
+        });
+      } else {
+        toast.error(response.message || "Something went wrong.");
+      }
     } catch (error) {
       toast.error("Something went wrong");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -199,9 +206,8 @@ const ContactUs = () => {
                     placeholder="John Doe"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 ${
-                      errors.name ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
-                    }`}
+                    className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 ${errors.name ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
+                      }`}
                   />
                   {errors.name && <p className="text-red-500 text-xs mt-1 ml-1">{errors.name}</p>}
                 </div>
@@ -215,9 +221,8 @@ const ContactUs = () => {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="+91 00000 00000"
-                    className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 ${
-                      errors.phone ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
-                    }`}
+                    className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 ${errors.phone ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
+                      }`}
                   />
                   {errors.phone && <p className="text-red-500 text-xs mt-1 ml-1">{errors.phone}</p>}
                 </div>
@@ -233,9 +238,8 @@ const ContactUs = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="john@example.com"
-                  className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 ${
-                    errors.email ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
-                  }`}
+                  className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 ${errors.email ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
+                    }`}
                 />
                 {errors.email && <p className="text-red-500 text-xs mt-1 ml-1">{errors.email}</p>}
               </div>
@@ -250,9 +254,8 @@ const ContactUs = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="I want to build a website"
-                  className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 ${
-                    errors.subject ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
-                  }`}
+                  className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 ${errors.subject ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
+                    }`}
                 />
                 {errors.subject && <p className="text-red-500 text-xs mt-1 ml-1">{errors.subject}</p>}
               </div>
@@ -267,21 +270,51 @@ const ContactUs = () => {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us about your project..."
-                  className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 resize-none ${
-                    errors.message ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
-                  }`}
+                  className={`w-full px-6 py-4 bg-gray-50/50 border rounded-2xl focus:outline-none focus:ring-2 transition-all font-medium text-[#064268] placeholder:text-gray-300 resize-none ${errors.message ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-gray-100 focus:ring-[#4DB7FF]/20 focus:border-[#4DB7FF]"
+                    }`}
                 />
                 {errors.message && <p className="text-red-500 text-xs mt-1 ml-1">{errors.message}</p>}
               </div>
 
               <button
                 type="submit"
-                className="group relative w-full py-5 bg-[#064268] rounded-2xl overflow-hidden shadow-xl hover:shadow-[#064268]/20 transition-all duration-500"
+                disabled={isLoading}
+                className={`group relative w-full py-5 bg-[#064268] rounded-2xl overflow-hidden shadow-xl hover:shadow-[#064268]/20 transition-all duration-500 ${
+                  isLoading ? "opacity-70 cursor-not-allowed" : ""
+                }`}
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-[#064268] via-[#4DB7FF] to-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <span className="relative z-10 text-white font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-3">
-                  Send Message
-                  <FiSend className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  {isLoading ? (
+                    <>
+                      Sending...
+                      <svg
+                        className="animate-spin h-5 w-5 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <FiSend className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    </>
+                  )}
                 </span>
               </button>
             </form>

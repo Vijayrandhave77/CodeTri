@@ -85,7 +85,7 @@ export async function DELETE(
     }
 
     return NextResponse.json(
-      { message: "Testimonial moved to trash" },
+      { status: 200, message: "Testimonial moved to trash" },
       { status: 200 },
     );
   } catch (error) {

@@ -11,7 +11,7 @@ export async function PUT(request: Request) {
       { deletedAt: new Date() },
     );
     return NextResponse.json(
-      { message: "Testimonials moved to trash" },
+      { status: 200, message: "Testimonials moved to trash" },
       { status: 200 },
     );
   } catch (error) {
@@ -42,7 +42,7 @@ export async function PATCH(request: Request) {
       );
 
       return NextResponse.json(
-        { message: "Testimonials restored" },
+        { status: 200, message: "Testimonials restored" },
         { status: 200 }
       );
     }
@@ -51,7 +51,7 @@ export async function PATCH(request: Request) {
       await Testimonial.deleteMany({ _id: { $in: ids } });
 
       return NextResponse.json(
-        { message: "Testimonials permanently deleted" },
+        { status: 200, message: "Testimonials permanently deleted" },
         { status: 200 }
       );
     }

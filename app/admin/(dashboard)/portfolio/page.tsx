@@ -20,7 +20,7 @@ type PortfolioItem = {
   name: string;
   shortDescription?: string;
   projectUrl?: string;
-  image?: string;
+  featured_image?: string;
   createdAt: string;
 };
 
@@ -105,8 +105,8 @@ function PortfolioPageContent() {
     if (!confirm) return;
 
     try {
-      // Assuming a bulk delete endpoint exists or will exist. If not, it safely errors.
-      const res = await basicProvider.putMethod("/api/portfolio/bulk-delete", { ids: selected });
+      // Call the trash endpoint with PUT to soft-delete
+      const res = await basicProvider.putMethod("/api/portfolio/trash", { ids: selected });
 
       if (res?.status === 200) {
         setPortfolios((prev) => prev.filter((p) => !selected.includes(p._id)));
@@ -193,9 +193,9 @@ function PortfolioPageContent() {
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap">
                     <div className="flex items-center gap-4">
-                      {item.image ? (
+                      {item.featured_image ? (
                         <div className="w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50">
-                          <img src={item.image} alt="portfolio" className="w-full h-full object-cover" />
+                          <img src={item.featured_image} alt="portfolio" className="w-full h-full object-cover" />
                         </div>
                       ) : (
                         <div className="w-10 h-10 flex-shrink-0 rounded-lg border border-gray-100 bg-gray-50 flex items-center justify-center text-gray-400">

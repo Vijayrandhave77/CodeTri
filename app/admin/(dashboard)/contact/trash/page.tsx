@@ -7,6 +7,7 @@ import Link from "next/link";
 import { showSuccess, showError, confirmAction } from "@/utils/helpers/alertHelper";
 import BasicProvider from "@/utils/BasicProvider";
 import AdminPagination from "@/components/Admin/Pagination";
+import PageHeaderNav from "@/components/Admin/PageHeaderNav";
 
 type ContactItem = {
   _id: string;
@@ -69,35 +70,101 @@ function ContactTrashPageContent() {
     );
   };
 
-  const handleAction = async (action: "restore" | "permanent") => {
+  const handleBulkRestore = async () => {
     if (selected.length === 0) return;
 
-    const msg = action === "restore" ? "Restore" : "Delete Permanently";
-    const confirm = await confirmAction(`${msg}?`, `Are you sure you want to ${msg.toLowerCase()} ${selected.length} items?`, "Yes, proceed");
+    const confirm = await confirmAction("Restore?", "Restore selected contacts?", "Yes, restore");
     if (!confirm) return;
 
     try {
-      const res = await basicProvider.patchMethod("/api/contact/trash", { ids: selected, action });
+      const res = await basicProvider.patchMethod("/api/contact/trash", {
+        ids: selected,
+        action: "restore",
+      });
 
-      if (res?.status === 200) {
-        showSuccess("Success", `Items ${action === "restore" ? "restored" : "deleted"} successfully`);
-        setItems((prev) => prev.filter((item) => !selected.includes(item._id)));
-        setSelected([]);
-      } else {
-        showError("Error", res?.message || "Action failed");
+      if (res?.status !== 200) {
+        showError("Error", res?.message || "Restore failed");
+        return;
       }
-    } catch (error) {
-      console.error(error);
-      showError("Error", "Something went wrong.");
+
+      setItems((prev) => prev.filter((item) => !selected.includes(item._id)));
+      setSelected([]);
+      showSuccess("Success", res?.message || "Contacts restored successfully");
+    } catch (e) {
+      showError("Error", "An error occurred during restore");
+    }
+  };
+
+  const handleBulkPermanentDelete = async () => {
+    if (selected.length === 0) return;
+
+    const confirm = await confirmAction("Delete?", "This action cannot be undone. Continue?", "Yes, delete");
+    if (!confirm) return;
+
+    try {
+      const res = await basicProvider.patchMethod("/api/contact/trash", {
+        ids: selected,
+        action: "permanent",
+      });
+
+      if (res?.status !== 200) {
+        showError("Error", res?.message || "Delete failed");
+        return;
+      }
+
+      setItems((prev) => prev.filter((item) => !selected.includes(item._id)));
+      setSelected([]);
+      showSuccess("Success", res?.message || "Contacts permanently deleted");
+    } catch (e) {
+      showError("Error", "An error occurred while deleting");
+    }
+  };
+
+  const handleRestore = async (id: string) => {
+    try {
+      const res = await basicProvider.patchMethod("/api/contact/trash", {
+        ids: [id],
+        action: "restore",
+      });
+      if (res?.status === 200) {
+        setItems((prev) => prev.filter((item) => item._id !== id));
+        showSuccess("Success", res?.message || "Contact restored successfully");
+      } else {
+        showError("Error", "Restore failed");
+      }
+    } catch (e) {
+      showError("Error", "Error restoring contact");
+    }
+  };
+
+  const handlePermanentDelete = async (id: string) => {
+    const confirm = await confirmAction("Delete permanently?", "This action cannot be undone. Continue?", "Yes, delete");
+    if (!confirm) return;
+
+    try {
+      const res = await basicProvider.patchMethod("/api/contact/trash", {
+        ids: [id],
+        action: "permanent",
+      });
+      if (res?.status === 200) {
+        setItems((prev) => prev.filter((item) => item._id !== id));
+        showSuccess("Success", res?.message || "Contact deleted permanently");
+      } else {
+        showError("Error", "Delete failed");
+      }
+    } catch (e) {
+      showError("Error", "Error deleting contact");
     }
   };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-800 tracking-tight">Contact Trash</h2>
-          <p className="text-gray-500 mt-1 text-sm">Manage deleted contact inquiries.</p>
+        <div className="mb-2">
+          <PageHeaderNav options={[
+            { label: "All Contacts", href: "/admin/contact" },
+            { label: "Trashed Contacts", href: "/admin/contact/trash" },
+          ]} />
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
@@ -113,30 +180,22 @@ function ContactTrashPageContent() {
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3">
-            {selected.length > 0 && (
-              <div className="flex gap-2">
-                <button
-                  onClick={() => handleAction("restore")}
-                  className="admin-btn flex items-center gap-2 bg-green-600 hover:bg-green-700 focus:ring-green-500 border-green-600 py-1.5 px-3"
-                >
-                  <FiRefreshCw size={14} /> Restore
-                </button>
-                <button
-                  onClick={() => handleAction("permanent")}
-                  className="admin-btn-danger flex items-center gap-2 py-1.5 px-3"
-                >
-                  <FiTrash2 size={14} /> Delete
-                </button>
-              </div>
-            )}
-            <Link
-              href="/admin/contact"
-              className="text-sm font-medium text-blue-600 hover:text-blue-800 underline transition-colors"
-            >
-              Back to Contacts
-            </Link>
-          </div>
+          {selected.length > 0 && (
+            <div className="flex items-center gap-3">
+              <button
+                onClick={handleBulkRestore}
+                className="admin-btn flex items-center gap-2 bg-green-600 hover:bg-green-700 focus:ring-green-500 border-green-600 py-1.5 px-3"
+              >
+                <FiRefreshCw size={14} /> Restore Selected ({selected.length})
+              </button>
+              <button
+                onClick={handleBulkPermanentDelete}
+                className="admin-btn-danger flex items-center gap-2 py-1.5 px-3"
+              >
+                <FiTrash2 size={14} /> Delete Permanently
+              </button>
+            </div>
+          )}
         </div>
       </div>
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
@@ -156,14 +215,14 @@ function ContactTrashPageContent() {
                 </th>
                 <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Name</th>
                 <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Email</th>
-                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Deleted At</th>
+                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Deleted Date</th>
                 <th className="px-5 py-4 text-center text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Actions</th>
               </tr>
             </thead>
 
             <tbody className="bg-white divide-y divide-gray-100">
               {items.map((item: ContactItem) => (
-                <tr key={item._id} className="hover:bg-red-50/50 transition-colors group border-l-4 border-l-red-500">
+                <tr key={item._id} className="hover:bg-gray-50/50 transition-colors group border-l-4 border-l-red-500/0 hover:border-l-red-500">
                   <td className="px-5 py-4 text-center whitespace-nowrap">
                     <div className="flex items-center justify-center">
                       <input
@@ -174,29 +233,25 @@ function ContactTrashPageContent() {
                       />
                     </div>
                   </td>
-                  <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-600 font-medium line-through opacity-70">{item.name}</td>
+                  <td className="px-5 py-4 whitespace-nowrap">
+                    <span className="text-sm font-semibold text-gray-700 truncate opacity-80" title={item.name}>{item.name}</span>
+                  </td>
                   <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">{item.email}</td>
-                  <td className="px-5 py-4 whitespace-nowrap text-sm text-red-500 font-medium">
+                  <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">
                     {item.deletedAt ? new Date(item.deletedAt).toLocaleDateString() : "N/A"}
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap text-center">
                     <div className="flex items-center justify-center gap-2">
                       <button
                         title="Restore"
-                        onClick={async () => {
-                          setSelected([item._id]);
-                          await handleAction("restore");
-                        }}
+                        onClick={() => handleRestore(item._id)}
                         className="p-1.5 text-green-600 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
                       >
                         <FiRotateCcw size={16} />
                       </button>
                       <button
                         title="Delete Permanently"
-                        onClick={async () => {
-                          setSelected([item._id]);
-                          await handleAction("permanent");
-                        }}
+                        onClick={() => handlePermanentDelete(item._id)}
                         className="p-1.5 text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
                       >
                         <FiTrash2 size={16} />

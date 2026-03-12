@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { FiRefreshCw, FiTrash2, FiSearch } from "react-icons/fi";
+import { FiRefreshCw, FiTrash2, FiSearch, FiImage } from "react-icons/fi";
 import { showSuccess, showError, confirmAction } from "@/utils/helpers/alertHelper";
 import BasicProvider from "@/utils/BasicProvider";
 import AdminPagination from "@/components/Admin/Pagination";
@@ -18,6 +18,8 @@ type Blog = {
   _id: string;
   title: string;
   deletedAt: string;
+  image?: string;
+  featured_image?: string;
 };
 
 function TrashBlogsPageContent() {
@@ -240,8 +242,20 @@ function TrashBlogsPageContent() {
                       />
                     </div>
                   </td>
-
-                  <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">{blog.title}</td>
+                  <td className="px-5 py-4">
+                    <div className="flex items-center gap-4 max-w-[150px] sm:max-w-[250px] md:max-w-[300px]">
+                      {blog.featured_image || blog.image ? (
+                        <div className="w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50">
+                          <img src={blog.featured_image || blog.image} alt="Cover" className="w-full h-full object-cover" />
+                        </div>
+                      ) : (
+                        <div className="w-10 h-10 flex-shrink-0 rounded-lg border border-gray-100 bg-gray-50 flex items-center justify-center text-gray-400">
+                          <FiImage size={18} />
+                        </div>
+                      )}
+                      <span className="text-sm font-semibold text-gray-700 truncate opacity-80" title={blog.title}>{blog.title}</span>
+                    </div>
+                  </td>
                   <td className="px-5 py-4 whitespace-nowrap text-sm text-gray-500">
                     {blog.deletedAt ? new Date(blog.deletedAt).toLocaleDateString() : "N/A"}
                   </td>

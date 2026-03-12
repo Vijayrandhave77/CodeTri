@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Hammersmith_One } from "next/font/google";
 import "./globals.css";
 import "./main.css";
 import Script from "next/script";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -98,6 +99,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased overflow-x-hidden`}
       >
+        <Toaster position="top-center" />
         {children}
       </body>
     </html>

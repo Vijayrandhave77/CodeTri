@@ -56,7 +56,11 @@ export default function CreateFaqPage() {
 
             if (res.status === 201 || res.status === 200) {
                 showSuccess("FAQ Created!", "Your FAQ was successfully created.");
-                router.push("/admin/faq");
+                if (res.data?._id) {
+                    router.push(`/admin/faq/edit/${res.data._id}`);
+                } else {
+                    router.push("/admin/faq");
+                }
             } else {
                 showError("Error", res?.data?.error || "Error creating FAQ");
             }
