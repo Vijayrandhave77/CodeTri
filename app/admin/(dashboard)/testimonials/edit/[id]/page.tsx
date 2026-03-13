@@ -16,6 +16,7 @@ export default function EditTestimonialPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
+    const [removeImageFlag, setRemoveImageFlag] = useState(false);
 
     const [formData, setFormData] = useState({
         name: "",
@@ -73,6 +74,9 @@ export default function EditTestimonialPage() {
             data.append("description", formData.description);
             if (selectedFile) {
                 data.append("image", selectedFile);
+            }
+            if (removeImageFlag && !selectedFile) {
+                data.append("removeImage", "true");
             }
 
             const res = await basicProvider.putMethod(`/api/testimonials/${id}`, data);
@@ -187,6 +191,20 @@ export default function EditTestimonialPage() {
                                     {imagePreview ? (
                                         <div className="relative w-32 h-32 rounded-full overflow-hidden shadow-sm">
                                             <Image src={imagePreview} alt="Preview" fill className="object-cover" />
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    setImagePreview(null);
+                                                    setSelectedFile(null);
+                                                    setRemoveImageFlag(true);
+                                                }}
+                                                className="absolute inset-0 m-auto w-8 h-8 flex items-center justify-center bg-red-500/80 text-white rounded-full hover:bg-red-600 z-10"
+                                                title="Remove Image"
+                                            >
+                                                <FiX size={16} />
+                                            </button>
                                         </div>
                                     ) : (
                                         <div className="text-gray-400 flex flex-col items-center">

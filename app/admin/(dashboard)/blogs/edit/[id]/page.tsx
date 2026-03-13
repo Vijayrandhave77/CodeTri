@@ -13,6 +13,7 @@ export default function EditBlogPage() {
 
   const [featuredImage, setFeaturedImage] = useState<File | null>(null);
   const [existingImage, setExistingImage] = useState<string | null>(null);
+  const [removeImageFlag, setRemoveImageFlag] = useState(false);
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
@@ -87,6 +88,9 @@ export default function EditBlogPage() {
 
       if (featuredImage) {
         formData.append("image", featuredImage);
+      }
+      if (removeImageFlag && !featuredImage) {
+        formData.append("removeImage", "true");
       }
 
       const res = await basicProvider.putMethod(`/api/blog/${id}`, formData);
@@ -326,8 +330,20 @@ export default function EditBlogPage() {
                     alt="Existing"
                     className="w-full h-40 object-cover opacity-75"
                   />
-                  <div className="absolute top-2 right-2 bg-gray-800/70 text-white text-xs px-2 py-1 rounded shadow-sm">
-                    Current Image
+                  <div className="absolute top-2 right-2 flex gap-2">
+                    <div className="bg-gray-800/70 text-white text-xs px-2 py-1 rounded shadow-sm">
+                      Current Image
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setExistingImage(null);
+                        setRemoveImageFlag(true);
+                      }}
+                      className="bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm hover:bg-red-600"
+                    >
+                      Remove
+                    </button>
                   </div>
                 </div>
               )}

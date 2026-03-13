@@ -76,6 +76,7 @@ export async function PUT(
     const shortDescription = formData.get("shortDescription") as string;
     const projectUrl = formData.get("projectUrl") as string;
     const image = formData.get("image") as File | null;
+    const removeImage = formData.get("removeImage") === "true";
 
     let updateData: any = {};
     if (name) updateData.name = name;
@@ -83,7 +84,7 @@ export async function PUT(
     if (projectUrl) updateData.projectUrl = projectUrl;
 
     // Handle optional image upload
-    if (image) {
+    if (image && image.size > 0) {
       const bytes = await image.arrayBuffer();
       const buffer = Buffer.from(bytes);
 
@@ -97,6 +98,8 @@ export async function PUT(
       });
 
       updateData.featured_image = uploadRes.secure_url;
+    } else if (removeImage) {
+      updateData.featured_image = null;
     }
 
     const isObjectId = mongoose.Types.ObjectId.isValid(params.slug);

@@ -29,6 +29,7 @@ export async function PUT(
       const category = formData.get("category") as string;
       const type = formData.get("type") as string;
       const isFeatured = formData.get("isFeatured") === "true";
+      const removeImage = formData.get("removeImage") === "true";
   
       let imageUrl = undefined;
   
@@ -62,6 +63,8 @@ export async function PUT(
   
       if (imageUrl) {
         updateData.featured_image = imageUrl;
+      } else if (removeImage) {
+        updateData.featured_image = null;
       }
       
       const isObjectId = mongoose.Types.ObjectId.isValid(id);

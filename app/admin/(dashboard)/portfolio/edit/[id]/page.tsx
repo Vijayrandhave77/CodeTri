@@ -16,6 +16,7 @@ export default function EditPortfolioPage() {
     const [pageLoading, setPageLoading] = useState(true);
     const [featuredImage, setFeaturedImage] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
+    const [removeImageFlag, setRemoveImageFlag] = useState(false);
 
     const [formData, setFormData] = useState({
         name: "",
@@ -35,8 +36,8 @@ export default function EditPortfolioPage() {
                         projectUrl: data.projectUrl || "",
                         shortDescription: data.shortDescription || "",
                     });
-                    if (data.image) {
-                        setImagePreview(data.image);
+                    if (data.featured_image) {
+                        setImagePreview(data.featured_image);
                     }
                 }
             } catch (error) {
@@ -71,6 +72,9 @@ export default function EditPortfolioPage() {
             data.append("shortDescription", formData.shortDescription);
             if (featuredImage) {
                 data.append("image", featuredImage);
+            }
+            if (removeImageFlag && !featuredImage) {
+                data.append("removeImage", "true");
             }
 
             const res = await basicProvider.putMethod(`/api/portfolio/${id}`, data);
@@ -214,9 +218,11 @@ export default function EditPortfolioPage() {
                                     />
                                     <button
                                         type="button"
-                                        onClick={() => {
+                                        onClick={(e) => {
+                                            e.preventDefault();
                                             setFeaturedImage(null);
                                             setImagePreview(null);
+                                            setRemoveImageFlag(true);
                                         }}
                                         className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm hover:bg-red-600"
                                     >

@@ -21,6 +21,7 @@ export async function PUT(
     const designation = formData.get("designation") as string;
     const type = formData.get("type") as string;
     const image = formData.get("image") as File | null;
+    const removeImage = formData.get("removeImage") === "true";
 
     let updateData: any = {
       name,
@@ -30,7 +31,7 @@ export async function PUT(
     };
 
     // Handle new image upload if provided
-    if (image) {
+    if (image && image.size > 0) {
       const bytes = await image.arrayBuffer();
       const buffer = Buffer.from(bytes);
 
@@ -44,6 +45,8 @@ export async function PUT(
       });
 
       updateData.featured_image = uploadRes.secure_url;
+    } else if (removeImage) {
+      updateData.featured_image = null;
     }
 
     const isObjectId = mongoose.Types.ObjectId.isValid(id);
