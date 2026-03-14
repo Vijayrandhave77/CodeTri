@@ -68,7 +68,7 @@ export default function Testimonial() {
   }
 
   return (
-    <section className="py-20">
+    <section className="py-20 overflow-hidden ">
       <div className="max-w-7xl mx-auto px-4 lg:px-6">
         <div data-aos="fade-up" className="text-center mb-10">
           <h2 className="text-4xl font-bold text-[#0A1A4F]">

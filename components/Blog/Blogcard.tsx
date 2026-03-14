@@ -76,10 +76,16 @@ const Blogcard = () => {
                     {formatDate(blog?.createdAt)}
                   </span>
                 </div>
+                <Link href={`/blog/${blog?.slug}`}>
+                  <h3 className="text-2xl font-bold text-[#064268] leading-tight mb-6 group-hover:text-[#4DB7FF] transition-colors duration-300">
+                    {blog?.title}
+                  </h3>
+                </Link>
 
-                <h3 className="text-2xl font-bold text-[#064268] leading-tight mb-6 group-hover:text-[#4DB7FF] transition-colors duration-300">
-                  {blog?.title}
-                </h3>
+                <div
+                  className="text-[15px] md:text-[16px] leading-[26px] md:leading-[28px] text-gray-600 blog-content line-clamp-3"
+                  dangerouslySetInnerHTML={{ __html: blog?.content || "" }}
+                />
 
                 <div className="mt-auto pt-6 border-t border-gray-50">
                   <Link

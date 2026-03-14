@@ -582,6 +582,13 @@
   /* IMPORTANT: Stable background that doesn't rescale on height change */
 }
 
+@media (max-width: 768px) {
+  .faq-bg {
+    background-size: cover;
+    background-position: center;
+  }
+}
+
 /* Dark overlay */
 .faq-overlay {
   position: absolute;
@@ -624,6 +631,7 @@
   background: var(--gradient-primary);
   min-height: 100vh;
   width: 100%;
+  overflow: hidden !important;
 }
 
 .tech-box-layout {
@@ -2139,7 +2147,8 @@
 .wpds-card:hover .wpds-icon img,
 .wpds-card:hover .wpds-img {
   transform: scale(1.1);
-  filter: brightness(0) invert(1); /* makes dark icon white on hover */
+  filter: brightness(0) invert(1);
+  /* makes dark icon white on hover */
 }
 
 
@@ -2616,19 +2625,21 @@ table thead th {
     font-size: 30px;
   }
 
-  .kodeti-client-card{
+  .kodeti-client-card {
     padding: 15px;
   }
-  .banner-text{
+
+  .banner-text {
     font-size: 15px !important;
   }
-  .faq-page-plus{
+
+  .faq-page-plus {
     width: 65px;
     height: 40px;
   }
 
-  .faq-page-toggle{
-     width: 65px;
+  .faq-page-toggle {
+    width: 65px;
     height: 40px;
   }
 }

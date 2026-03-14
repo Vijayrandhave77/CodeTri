@@ -65,7 +65,12 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
                   </div>
                 </div>
 
-                <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
+                <Link
+                  href={item.projectUrl || "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block relative aspect-[4/3] overflow-hidden bg-gray-100"
+                >
                   <Image
                     src={item.featured_image || "/img/static.webp"}
                     alt={item.name || item.title || "Portfolio Image"}
@@ -82,7 +87,7 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
                       </p>
                     </div>
                   </div>
-                </div>
+                </Link>
 
                 <div className="p-8 bg-white">
                   <div className="flex justify-between items-start mb-2">
@@ -90,7 +95,7 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
                       {item.name || item.title}
                     </h3>
                   </div>
-                  <p className="text-gray-500 text-sm font-bold tracking-widest uppercase">
+                  <p className="text-gray-500 text-sm font-bold leading-6">
                     {item.shortDescription || item.category}
                   </p>
 

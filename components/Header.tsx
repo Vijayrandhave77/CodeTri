@@ -15,19 +15,19 @@ const Header = () => {
     <header className="bg-white fixed w-full z-50 shadow-md">
       <div className="max-w-7xl mx-auto px-6 lg:px-20 flex justify-between items-center h-20">
 
-        {/* Mobile Menu & Logo Group */}
-        <div className="flex items-center gap-4 h-full">
-          <MobileMenu />
-          <Link href="/" className="flex items-center h-full">
-            <Image
-              src="/sublogo.png"
-              alt="KodeTri Logo"
-              width={100}
-              height={50}
-              className="object-contain"
-            />
-          </Link>
-        </div>
+        {/* Logo */}
+        <Link href="/" className="flex items-center h-full">
+          <Image
+            src="/sublogo.png"
+            alt="KodeTri Logo"
+            width={100}
+            height={50}
+            className="object-contain"
+          />
+        </Link>
+
+        {/* Mobile Menu */}
+        <MobileMenu />
 
         {/* Desktop Menu */}
         <nav className="hidden md:flex gap-8 items-center h-full">

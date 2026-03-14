@@ -1,5 +1,6 @@
 import { serviceProvider } from "@/utils/serviceProvider";
 import Image from "next/image";
+import Link from "next/link";
 
 const fetchData = async () => {
   try {
@@ -47,15 +48,20 @@ export default async function Blog() {
             />
 
             <div className="py-5">
-              <h3 className="text-xl font-bold text-black mb-2">
-                {blog.title}
-              </h3>
+              <Link href={`/blog/${blog?.slug}`}>
+                <h3 className="text-xl font-bold text-black mb-2">
+                  {blog.title}
+                </h3>
+              </Link>
 
-              <p className="text-[#555555] mb-5">{blog.desc}</p>
+              <div
+                className="text-[15px] md:text-[16px] leading-[26px] md:leading-[28px] text-gray-600 blog-content line-clamp-5"
+                dangerouslySetInnerHTML={{ __html: blog?.content || "" }}
+              />
 
-              <a
-                href="#"
-                className="flex items-center text-[#064268] gap-2 font-medium transition-all hover:gap-3"
+              <Link
+                href={`/blog/${blog?.slug}`}
+                className="flex items-center text-[#064268] gap-2 font-medium transition-all hover:gap-3 pt-3"
               >
                 Read More
                 <svg
@@ -72,7 +78,7 @@ export default async function Blog() {
                     d="M17.25 12H6m11.25 0l-4.5-4.5m4.5 4.5l-4.5 4.5"
                   />
                 </svg>
-              </a>
+              </Link>
             </div>
           </div>
         ))}
