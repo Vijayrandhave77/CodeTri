@@ -29,8 +29,8 @@ export default async function dbConnect() {
 
   try {
     const db = await mongoose.connect(
-      // `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASS}@kodetritechnologies.o4cvr9a.mongodb.net/${process.env.DB_NAME}?retryWrites=true&w=majority&appName=Kodetritechnologies`
-      "mongodb://127.0.0.1:27017/kodetri"
+      `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASS}@kodetritechnologies.o4cvr9a.mongodb.net/${process.env.DB_NAME}?retryWrites=true&w=majority&appName=Kodetritechnologies`
+      // "mongodb://127.0.0.1:27017/kodetri"
     );
 
     isConnected = db.connections[0].readyState === 1;

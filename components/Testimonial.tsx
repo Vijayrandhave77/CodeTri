@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { useState, useCallback, useEffect } from "react";
+import { FiUser } from "react-icons/fi";
 import BasicProvider from "@/utils/BasicProvider";
 
 export default function Testimonial() {
   const [active, setActive] = useState(0);
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const basicProvider: any = BasicProvider();
-  console.log(testimonials);
 
   const next = useCallback(
     () => {
@@ -96,8 +96,8 @@ export default function Testimonial() {
           </button>
         </div>
 
-        <div className="flex flex-col lg:flex-row items-center  gap-10 lg:gap-28">
-          <div data-aos="fade-right" className="relative flex flex-col items-center lg:items-start">
+        <div className="flex flex-col lg:flex-row lg:items-start items-center gap-10 lg:gap-16">
+          <div data-aos="fade-right" className="relative flex flex-col items-center flex-shrink-0 z-0">
             <div className="bg-gradient-to-b from-[#E3F0FF] to-[#B8DCFF] rounded-2xl p-4 shadow-xl">
               <div className="bg-white p-3 rounded-xl">
                 <div className="relative h-[300px] w-[260px] rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
@@ -110,7 +110,7 @@ export default function Testimonial() {
                       className="object-cover"
                     />
                   ) : (
-                    <span className="text-gray-400">No Image</span>
+                    <FiUser className="text-gray-400" size={64} />
                   )}
                 </div>
               </div>
@@ -123,24 +123,25 @@ export default function Testimonial() {
               </div>
             </div>
 
+          </div>
+
+          <div data-aos="fade-left" className="flex flex-col items-center lg:items-start flex-1 min-w-0 z-10 w-full lg:pt-8">
             <div
               className="
                 relative
-                lg:absolute lg:left-full lg:-top-10 lg:-ml-10
-                mt-6 lg:mt-0
-                w-full max-w-[360px] lg:w-[400px]
+                lg:-ml-12 xl:-ml-20
+                mb-10 lg:mb-12
+                w-full max-w-[500px]
               "
             >
-              <div className="border border-gray-200 rounded-xl p-6 shadow-md bg-white">
-                <p className="text-gray-700 leading-relaxed">
+              <div className="border border-gray-200 rounded-2xl p-6 lg:p-8 shadow-xl bg-white">
+                <p className="text-gray-700 leading-relaxed text-lg">
                   “{testimonials[active].description}”
                 </p>
               </div>
             </div>
-          </div>
 
-          <div data-aos="fade-left" className="flex flex-col items-center lg:items-start">
-            <span className="mb-6 px-4 py-1 border border-violet-500 rounded-full text-sm">
+            <span className="mb-6 px-4 py-1 border border-violet-500 rounded-full text-sm font-medium bg-white">
               {active + 1} / {testimonials.length}
             </span>
 
@@ -164,7 +165,7 @@ export default function Testimonial() {
                         className="object-cover"
                       />
                     ) : (
-                      <span className="text-xs text-gray-400">NA</span>
+                      <FiUser className="text-gray-400" size={24} />
                     )}
                   </div>
                 </button>
