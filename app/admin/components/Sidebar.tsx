@@ -14,10 +14,16 @@ import {
   FiStar
 } from "react-icons/fi";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
-export default function Sidebar() {
+interface SidebarProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
 
   // Open menus based on current path on initial load
@@ -35,45 +41,64 @@ export default function Sidebar() {
     if (pathname.includes('/admin/testimonials')) setTestimonialsOpen(true);
   }, [pathname]);
 
+  // Close sidebar on mobile when route changes
+  useEffect(() => {
+    onClose();
+  }, [pathname]);
+
   // Helper function for primary menu item classes
   const getMenuItemClasses = (isActive: boolean, isOpen: boolean) => {
-    return `flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer transition-all duration-200 select-none ${isActive
-      ? "bg-white/10 text-white font-medium shadow-sm"
+    return `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-300 select-none ${isActive
+      ? "bg-gradient-to-r from-white/15 to-transparent text-white font-semibold shadow-lg shadow-black/10 translate-x-1"
       : isOpen
         ? "bg-white/5 text-white"
-        : "text-blue-100 hover:bg-white/10 hover:text-white"
+        : "text-blue-100/70 hover:bg-white/10 hover:text-white hover:translate-x-1"
       }`;
   };
 
   // Helper function for submenu wrapper classes
   const getSubmenuWrapperClasses = (isOpen: boolean) => {
-    return `mt-1 flex flex-col gap-1 overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
+    return `mt-1.5 ml-2 flex flex-col gap-1 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
       }`;
   };
 
   // Helper function for submenu item classes
   const getSubmenuItemClasses = (isActive: boolean, isDanger: boolean = false) => {
-    return `flex items-center gap-2 pl-11 pr-4 py-2 text-sm rounded-lg transition-colors ${isActive
+    return `flex items-center gap-2 pl-9 pr-4 py-2.5 text-[13px] rounded-lg transition-all duration-300 ${isActive
       ? "bg-white/10 text-white font-medium"
       : isDanger
-        ? "text-red-300 hover:bg-white/5 hover:text-red-200"
-        : "text-blue-200 hover:bg-white/5 hover:text-white"
+        ? "text-red-300/80 hover:bg-red-500/10 hover:text-red-200"
+        : "text-blue-200/60 hover:bg-white/5 hover:text-white"
       }`;
   };
 
 
   return (
-    <aside className="w-64 bg-[#064268] text-white flex flex-col h-screen sticky top-0 shadow-xl z-50 shrink-0">
+    <aside className={`
+      fixed lg:sticky top-0 left-0 h-screen w-72 bg-gradient-to-b from-[#064268] via-[#053654] to-[#042a42] text-white flex flex-col shadow-2xl z-50 shrink-0
+      transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] border-r border-white/5
+      ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
+    `}>
       {/* Logo Area */}
-      <div className="h-16 flex items-center px-6 border-b border-white/10 shrink-0">
-        <Link href="/admin/dashboard" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#4DB7FF] to-blue-600 flex items-center justify-center shadow-inner">
-            <span className="text-white font-bold text-lg leading-none">K</span>
-          </div>
-          <span className="text-xl font-bold tracking-tight text-white">
-            KODETRI
-          </span>
+      <div className="h-20 flex items-center justify-center px-8 border-b border-white/5 shrink-0 relative">
+        <Link href="/admin/dashboard" className="flex items-center">
+          <Image
+            src="/sublogo.png"
+            alt="KodeTri Logo"
+            width={100}
+            height={32}
+            className="object-contain brightness-0 invert p-1"
+          />
         </Link>
+
+        {/* Mobile Close Button */}
+        <button
+          onClick={onClose}
+          className="lg:hidden absolute right-4 p-2 text-blue-200 hover:text-white transition-colors"
+          aria-label="Close Sidebar"
+        >
+          <FiChevronDown size={24} className="rotate-90" />
+        </button>
       </div>
 
       {/* Navigation */}

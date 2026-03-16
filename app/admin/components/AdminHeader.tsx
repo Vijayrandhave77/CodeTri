@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, Bell, LogOut, User } from "lucide-react";
+import { Menu, Bell, LogOut, User, ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import BasicProvider from "@/utils/BasicProvider";
+import toast from "react-hot-toast";
 
 const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
   const [open, setOpen] = useState(false);
@@ -28,41 +29,55 @@ const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
     fetchAdmin();
   }, []);
 
-  const handleLogout = () => {
-    document.cookie = "adminToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
-    router.push("/admin/login");
-    setTimeout(() => {
-      window.location.reload();
-    }, 100);
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      toast.success("Logged out successfully");
+      router.push("/admin/login");
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
+    } catch (error) {
+      console.error("Logout failed:", error);
+      // Fallback in case API fails
+      document.cookie = "adminToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+      toast.success("Logged out successfully");
+      router.push("/admin/login");
+    }
   };
 
   const profileImageUrl = admin?.featured_image;
 
   return (
-    <header className="w-full bg-white shadow-sm border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
-      <div className="flex items-center gap-4">
+    <header className="w-full glass-header px-8 py-5 flex items-center justify-between sticky top-0 z-40">
+      <div className="flex items-center gap-6">
         <button
           onClick={toggleSidebar}
-          className="lg:hidden p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+          className="lg:hidden p-2.5 text-gray-500 hover:text-[#064268] hover:bg-white/50 rounded-xl transition-all duration-300 shadow-sm border border-transparent hover:border-gray-200"
         >
-          <Menu size={24} />
+          <Menu size={22} />
         </button>
 
-        <h1 className="text-xl font-semibold text-[#064268] hidden sm:block">Admin Panel</h1>
+        <div className="flex flex-col">
+          <h1 className="text-xl font-bold bg-gradient-to-r from-[#064268] to-[#4DB7FF] bg-clip-text text-transparent hidden sm:block">
+            Admin Panel
+          </h1>
+          <p className="text-[10px] text-gray-400 font-medium uppercase tracking-[0.2em] hidden sm:block">Control Center</p>
+        </div>
       </div>
 
-      <div className="flex items-center gap-4 sm:gap-6">
-        <div className="relative cursor-pointer p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-full transition-colors">
-          <Bell size={22} />
-          <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+      <div className="flex items-center gap-5 sm:gap-8">
+        <div className="relative cursor-pointer p-2.5 text-gray-400 hover:text-[#064268] hover:bg-white/80 rounded-xl transition-all duration-300 border border-transparent hover:border-gray-100 shadow-sm">
+          <Bell size={20} />
+          <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white ring-2 ring-red-500/20"></span>
         </div>
 
         <div className="relative">
           <button
             onClick={() => setOpen(!open)}
-            className="flex items-center gap-3 cursor-pointer p-1 pr-3 rounded-full hover:bg-gray-50 border border-transparent hover:border-gray-200 transition-all focus:outline-none focus:ring-2 focus:ring-[#4DB7FF] focus:ring-offset-1"
+            className="flex items-center gap-3.5 cursor-pointer p-1.5 pr-4 rounded-2xl hover:bg-white/80 border border-transparent hover:border-gray-100 hover:shadow-xl hover:shadow-gray-200/40 transition-all duration-300 focus:outline-none"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#064268] to-[#4DB7FF] flex items-center justify-center text-white text-sm font-medium shadow-sm overflow-hidden border border-gray-100">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#064268] to-[#4DB7FF] flex items-center justify-center text-white text-sm font-semibold shadow-lg shadow-[#064268]/20 overflow-hidden border-2 border-white">
               {profileImageUrl ? (
                 <img
                   src={profileImageUrl}
@@ -74,35 +89,46 @@ const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
                   }}
                 />
               ) : (
-                admin?.name ? admin.name.charAt(0).toUpperCase() : "AD"
+                admin?.name ? admin.name.charAt(0).toUpperCase() : "A"
               )}
             </div>
-            <div className="hidden md:flex flex-col items-start">
-              <span className="text-sm font-semibold text-gray-700 leading-none">
+            <div className="hidden md:flex flex-col items-start text-left">
+              <span className="text-[13px] font-bold text-[#064268] leading-tight">
                 {admin?.name || "Administrator"}
               </span>
+              <span className="text-[10px] text-gray-400 font-medium uppercase">Super Admin</span>
             </div>
+            <ChevronDown size={14} className={`text-gray-400 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
           </button>
 
           {open && (
-            <div className="absolute right-0 mt-3 w-48 bg-white shadow-lg rounded-xl border border-gray-100 py-2 z-50 transform origin-top-right transition-all">
+            <div className="absolute right-0 mt-4 w-56 bg-white/90 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-2xl border border-white/40 py-2.5 z-50 transform origin-top-right transition-all animate-in fade-in zoom-in duration-200">
+              <div className="px-4 py-3 mb-1 border-b border-gray-50">
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-0.5">Account</p>
+                <p className="text-sm font-bold text-[#064268] truncate">{admin?.email || "admin@kodetri.com"}</p>
+              </div>
+
               <Link href="/admin/profile">
                 <button
-                  className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 text-sm text-gray-700 transition-colors"
+                  className="w-full flex items-center gap-3.5 px-4 py-3 hover:bg-[#F0F9FF] text-[13px] font-semibold text-[#064268] transition-all duration-300"
                   onClick={() => setOpen(false)}
                 >
-                  <User size={16} className="text-gray-400" />
+                  <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-[#4DB7FF]">
+                    <User size={16} />
+                  </div>
                   My Profile
                 </button>
               </Link>
 
-              <div className="h-px bg-gray-100 my-1"></div>
+              <div className="h-px bg-gray-50 my-1.5 mx-2"></div>
 
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 text-sm text-red-600 transition-colors"
+                className="w-full flex items-center gap-3.5 px-4 py-3 hover:bg-red-50 text-[13px] font-semibold text-red-600 transition-all duration-300"
               >
-                <LogOut size={16} className="text-red-400" />
+                <div className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center text-red-400">
+                  <LogOut size={16} />
+                </div>
                 Logout
               </button>
             </div>

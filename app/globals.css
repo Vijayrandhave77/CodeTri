@@ -43,46 +43,58 @@ span a {
 
   /* Dashboard Utilities */
   .admin-btn {
-    @apply px-4 py-2 bg-[#064268] hover:bg-[#053654] text-white text-sm font-medium rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#064268] focus:ring-offset-1;
+    @apply px-4 py-2.5 bg-[#064268] hover:bg-[#084d79] text-white text-sm font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-[#064268]/20 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#064268]/50 focus:ring-offset-2;
   }
 
   .admin-btn-danger {
-    @apply px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1;
+    @apply px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white text-sm font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-red-500/20 active:scale-95 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:ring-offset-2;
   }
 
   .admin-btn-secondary {
-    @apply px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 text-sm font-medium rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200 focus:ring-offset-1;
+    @apply px-4 py-2.5 bg-white/80 backdrop-blur-md hover:bg-gray-50 text-gray-700 border border-gray-200/50 text-sm font-semibold rounded-xl transition-all duration-300 shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-gray-200/50 focus:ring-offset-2;
   }
 
   .admin-input {
-    @apply w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#4DB7FF] focus:border-transparent transition-all shadow-sm;
+    @apply w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-gray-200/80 rounded-xl text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#4DB7FF]/40 focus:border-[#4DB7FF]/60 transition-all duration-300 shadow-sm;
+  }
+
+  /* Premium Glassmorphism */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-2xl shadow-gray-200/50;
+  }
+
+  .glass-header {
+    @apply bg-white/70 backdrop-blur-md border-b border-gray-200/30;
+  }
+
+  .glass-sidebar {
+    @apply bg-white/10 backdrop-blur-2xl border-r border-white/10;
   }
 
   .admin-table-container {
-    @apply bg-white rounded-xl border border-slate-100 overflow-hidden;
-    box-shadow: 0 4px 24px -4px rgba(6, 66, 104, 0.06);
+    @apply bg-white/80 backdrop-blur-md rounded-2xl border border-gray-100/50 overflow-hidden shadow-2xl shadow-gray-200/40;
   }
 
   .admin-th {
-    @apply px-6 py-4 text-left text-[13px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50/80 border-b border-slate-100;
+    @apply px-6 py-5 text-left text-[12px] font-bold text-[#064268]/60 uppercase tracking-widest bg-gray-50/40 border-b border-gray-100/50;
   }
 
   .admin-td {
-    @apply px-6 py-[18px] whitespace-nowrap text-[14px] text-slate-700 border-b border-slate-50/80 font-medium;
+    @apply px-6 py-4 whitespace-nowrap text-[14px] text-gray-700 border-b border-gray-50/50 font-medium transition-colors;
   }
 
   .admin-tr {
-    @apply hover:bg-slate-50/80 transition-all duration-200;
+    @apply hover:bg-[#4DB7FF]/5 transition-all duration-300 cursor-default;
   }
 
   /* Premium Admin Scrollbar */
   .admin-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(77, 183, 255, 0.3) transparent;
+    scrollbar-color: rgba(6, 66, 104, 0.1) transparent;
   }
 
   .admin-scrollbar::-webkit-scrollbar {
-    width: 5px;
+    width: 6px;
   }
 
   .admin-scrollbar::-webkit-scrollbar-track {
@@ -90,16 +102,17 @@ span a {
   }
 
   .admin-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(77, 183, 255, 0.3);
+    background: rgba(6, 66, 104, 0.1);
     border-radius: 20px;
-    transition: background 0.2s ease;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    transition: background 0.3s ease;
   }
 
   .admin-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(77, 183, 255, 0.5);
+    background-color: rgba(6, 66, 104, 0.2);
   }
 
-  /* Utility to hide scrollbar cross-browser */
   .scrollbar-hide {
     scrollbar-width: none;
     -ms-overflow-style: none;

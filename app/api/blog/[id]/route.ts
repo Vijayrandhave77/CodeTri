@@ -129,9 +129,6 @@ export async function GET(
     const url = new URL(req.url);
     const includeRecent = url.searchParams.get("recent") === "true";
 
-    console.log("====includeRecent",includeRecent);
-    
-
     const type = url.searchParams.get("type");
     const isObjectId = mongoose.Types.ObjectId.isValid(id);
 

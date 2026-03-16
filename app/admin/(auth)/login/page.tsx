@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import toast from "react-hot-toast";
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -36,14 +37,17 @@ export default function AdminLogin() {
 
       if (!res.ok) {
         setError(data.message || "Login failed");
+        toast.error(data.message || "Login failed");
         setLoading(false);
         return;
       }
 
+      toast.success("Login successful");
       router.push("/admin/dashboard");
       router.refresh();
     } catch (err) {
       setError("Something went wrong");
+      toast.error("Something went wrong");
     }
 
     setLoading(false);
@@ -113,7 +117,7 @@ export default function AdminLogin() {
                 {loading ? "Logging in..." : "Login"}
               </button>
 
-              <div className="text-center mt-6">
+              {/* <div className="text-center mt-6">
                 <p className="text-sm text-slate-500">
                   Don't have an account?{" "}
                   <Link
@@ -123,7 +127,7 @@ export default function AdminLogin() {
                     Register
                   </Link>
                 </p>
-              </div>
+              </div> */}
             </div>
           </form>
         </div>
