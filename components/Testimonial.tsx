@@ -58,7 +58,7 @@ export default function Testimonial() {
     if (testimonials.length <= 1) return;
     const interval = setInterval(() => {
       next();
-    }, 5000);
+    }, 8000);
 
     return () => clearInterval(interval);
   }, [next, testimonials.length]);

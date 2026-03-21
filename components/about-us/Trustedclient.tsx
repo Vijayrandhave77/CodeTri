@@ -1,22 +1,19 @@
-"use client";
-import React from "react";
 import Image from "next/image";
 
 const clients = [
-  "/img/client/vellymeta.jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/4/4e/Stripe_Logo%2C_revised_2016.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/c/ca/Walmart_logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/c/ca/Walmart_logo.svg",
+  "/images/about/client_1.webp",
+  "/images/about/client_2.webp",
+  "/images/about/client_3.webp",
+  "/images/about/client_4.webp",
+  "/images/about/client_1.webp",
+  "/images/about/client_2.webp",
+  "/images/about/client_3.webp",
+  "/images/about/client_4.webp",
 ];
 
 const TrustedClients = () => {
   return (
     <section className="py-24 bg-white relative overflow-hidden">
-      {/* Decorative Accents */}
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#4DB7FF]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">

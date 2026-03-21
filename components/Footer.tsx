@@ -37,15 +37,13 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: FaLinkedinIn, href: "https://www.linkedin.com/public-profile", color: "hover:bg-[#0077B5]" },
+    { icon: FaLinkedinIn, href: "https://www.linkedin.com/company/kodetritechnologies", color: "hover:bg-[#0077B5]" },
     { icon: FaInstagram, href: "https://www.instagram.com/kodetritechnologies", color: "hover:bg-[#E4405F]" },
-    { icon: FaTwitter, href: "#", color: "hover:bg-[#1DA1F2]" },
-    { icon: FaFacebookF, href: "#", color: "hover:bg-[#1877F2]" },
+    { icon: FaFacebookF, href: "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/?rdid=8ilhuCn8v29kFLmT&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1J6snfgjbc%2F", color: "hover:bg-[#1877F2]" },
   ];
 
   return (
     <footer className="relative bg-[#064268] pt-24 pb-12 overflow-hidden border-t border-white/5">
-      {/* Background Decorative Elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#4DB7FF]/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#4DB7FF]/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
 

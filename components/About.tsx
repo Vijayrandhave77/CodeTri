@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const About = () => {
   return (
@@ -61,9 +62,11 @@ const About = () => {
 
           </p>
 
-          <button className="about-btn mt-6">
-            Learn More
-          </button>
+          <Link href="/about">
+            <button className="about-btn mt-6 cursor-pointer">
+              Learn More
+            </button>
+          </Link>
         </div>
       </div>
     </section>

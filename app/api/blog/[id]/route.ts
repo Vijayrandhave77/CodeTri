@@ -126,12 +126,11 @@ export async function GET(
     await dbConnect();
 
     const { id } = await context.params;
-    const url = new URL(req.url);
-    const includeRecent = url.searchParams.get("recent") === "true";
+    const { searchParams } = new URL(req.url);
+    const includeRecent = searchParams.get("recent") === "true";
 
-    const type = url.searchParams.get("type");
+    const type = searchParams.get("type");
     const isObjectId = mongoose.Types.ObjectId.isValid(id);
-
     const query: any = { deletedAt: null };
     if (isObjectId) {
       query._id = id;
@@ -152,13 +151,18 @@ export async function GET(
     if (includeRecent) {
       const options = generateOptions(req);
       
-      const recentBlogs = await (Blog as any).paginate({ 
+      const recentQuery: any = { 
         slug: { $ne: blog.slug }, 
         deletedAt: null 
-      }, options);
+      };
 
-  
-   return NextResponse.json({ status: 200, data: recentBlogs });
+      if (type) {
+        recentQuery.type = type;
+      }
+      
+      const recentBlogs = await (Blog as any).paginate(recentQuery, options);
+
+      return NextResponse.json({ status: 200, data: recentBlogs });
     }
 
     return NextResponse.json({ status: 200, data: blog });

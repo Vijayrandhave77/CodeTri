@@ -12,7 +12,7 @@ const Technology2 = () => {
   const backend = [
     { name: 'Node.js', img: 'https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg' },
     { name: 'PostgreSQL', img: 'https://cdn.worldvectorlogo.com/logos/postgresql.svg' },
-    { name: 'Redis', img: 'https://cdn.worldvectorlogo.com/logos/redis-direct-1.svg' },
+    { name: 'Redis', img: '/images/technologies/redis.svg' },
     { name: 'Docker', img: 'https://cdn.worldvectorlogo.com/logos/docker-4.svg' },
   ];
 

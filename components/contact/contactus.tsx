@@ -19,25 +19,34 @@ const ContactUs = () => {
     {
       icon: <FiMapPin size={24} />,
       title: "Our Location",
-      text: "Indore, Madhya Pradesh, India\n(Remote Operations Office)",
+      content: "Indore, Madhya Pradesh, India\n(Remote Operations Office)",
       delay: 100,
     },
     {
       icon: <FiMail size={24} />,
       title: "Email Experts",
-      text: "kodetritechnologies@gmail.com\nsupport@kodetri.com",
+      content: (
+        <a href="mailto:kodetritechnologies@gmail.com" className="hover:text-[#4DB7FF] transition-colors">
+          kodetritechnologies@gmail.com
+        </a>
+      ),
       delay: 200,
     },
     {
       icon: <FiPhone size={24} />,
       title: "Quick Contact",
-      text: "+91 88178-54361\nMon-Fri, 9am - 6pm",
+      content: (
+        <>
+          <a href="tel:+918817854361" className="hover:text-[#4DB7FF] transition-colors">+91 88178-54361</a>
+          {"\n"}Mon-Fri, 9am - 5pm
+        </>
+      ),
       delay: 300,
     },
     {
       icon: <FiClock size={24} />,
       title: "Working Hours",
-      text: "Monday – Friday\n09:00 AM – 06:00 PM IST",
+      content: "Monday – Friday\n09:00 AM – 05:00 PM IST",
       delay: 400,
     },
   ];
@@ -158,9 +167,9 @@ const ContactUs = () => {
                 <h4 className="text-[#064268] font-bold text-lg mb-3 tracking-wide">
                   {item.title}
                 </h4>
-                <p className="text-gray-500 text-sm font-semibold leading-relaxed whitespace-pre-line group-hover:text-[#064268] transition-colors line-clamp-2">
-                  {item.text}
-                </p>
+                <div className="text-gray-500 text-sm font-semibold leading-relaxed whitespace-pre-line group-hover:text-[#064268] transition-colors line-clamp-2 mt-auto">
+                  {item.content}
+                </div>
               </div>
             ))}
           </div>
@@ -170,14 +179,20 @@ const ContactUs = () => {
               Social Connection
             </p>
             <div className="flex gap-4">
-              {[FiFacebook, FiTwitter, FiLinkedin, FiInstagram].map(
-                (Icon, idx) => (
+              {[
+                { Icon: FiFacebook, href: "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/?rdid=8ilhuCn8v29kFLmT&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1J6snfgjbc%2F" },
+                { Icon: FiLinkedin, href: "https://www.linkedin.com/company/kodetritechnologies" },
+                { Icon: FiInstagram, href: "https://www.instagram.com/kodetritechnologies" },
+              ].map(
+                (social, idx) => (
                   <a
                     key={idx}
-                    href="#"
+                    href={social.href}
+                    target={social.href !== "#" ? "_blank" : undefined}
+                    rel={social.href !== "#" ? "noopener noreferrer" : undefined}
                     className="w-12 h-12 flex items-center justify-center rounded-2xl bg-[#064268]/5 text-[#064268] hover:bg-[#4DB7FF] hover:text-white transition-all duration-300 hover:-translate-y-1 shadow-sm"
                   >
-                    <Icon size={20} />
+                    <social.Icon size={20} />
                   </a>
                 ),
               )}
@@ -279,9 +294,8 @@ const ContactUs = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`group relative w-full py-5 bg-[#064268] rounded-2xl overflow-hidden shadow-xl hover:shadow-[#064268]/20 transition-all duration-500 ${
-                  isLoading ? "opacity-70 cursor-not-allowed" : ""
-                }`}
+                className={`group relative w-full py-5 bg-[#064268] rounded-2xl overflow-hidden shadow-xl hover:shadow-[#064268]/20 transition-all duration-500 ${isLoading ? "opacity-70 cursor-not-allowed" : ""
+                  }`}
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-[#064268] via-[#4DB7FF] to-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <span className="relative z-10 text-white font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-3">
