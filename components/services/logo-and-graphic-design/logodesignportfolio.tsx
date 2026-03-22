@@ -2,14 +2,14 @@ import React from "react";
 import Image from "next/image";
 
 const logos = [
-  { img: "https://i.ibb.co/7JpZ5nL/gardenbook.png", name: "Gardenbook" },
-  { img: "https://i.ibb.co/X3jzZL3/book-hat.png", name: "Book Hat" },
-  { img: "https://i.ibb.co/ZYW3VTp/penbook.png", name: "Penbook" },
-  { img: "https://i.ibb.co/7pYV5hT/eduhouse.png", name: "Eduhouse" },
-  { img: "https://i.ibb.co/0M7PpBx/education.png", name: "Education" },
-  { img: "https://i.ibb.co/F5zJz1S/book-chat.png", name: "Book Chat" },
-  { img: "https://i.ibb.co/Zg1x4Yg/owlbook.png", name: "Owlbook" },
-  { img: "https://i.ibb.co/WKp7n0T/university.png", name: "University" },
+  { img: "/assets/image/logo/gardenbook.webp", name: "Gardenbook" },
+  { img: "/assets/image/logo/book-hat.webp", name: "Book Hat" },
+  { img: "/assets/image/logo/penbook.webp", name: "Penbook" },
+  { img: "/assets/image/logo/eduhouse.webp", name: "Eduhouse" },
+  { img: "/assets/image/logo/education.webp", name: "Education" },
+  { img: "/assets/image/logo/book-chat.webp", name: "Book Chat" },
+  { img: "/assets/image/logo/owlbook.webp", name: "Owlbook" },
+  { img: "/assets/image/logo/university.webp", name: "University" },
 ];
 
 const LogoDesignPortfolio = () => {

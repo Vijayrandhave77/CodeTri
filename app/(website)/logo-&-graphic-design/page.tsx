@@ -13,24 +13,24 @@ import Whychooseforlogodesign from "@/components/services/logo-and-graphic-desig
 export default function page() {
   return (
     <div>
-      <CommonBanner 
-        title="Logo And Graphic Design" 
-        imageUrl="/img/banner.jpeg" 
+      <CommonBanner
+        title="Logo And Graphic Design"
+        imageUrl="/img/banner.jpeg"
         lineColor="border-green-500"
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."
       />
-  
-  <Logodesigncompany/>
-     <WhyChooseForDesign/>
 
-      <Logodesignpricing/>
-      <LogoDesignPortfolio/>
-      <Whychooseforlogodesign/>
-      <Logodesignservice/>
+      <Logodesigncompany />
+      <WhyChooseForDesign />
+
+      <Logodesignpricing />
+      <LogoDesignPortfolio />
+      <Whychooseforlogodesign />
+      <Logodesignservice />
       <Faq />
-      <LogoGetInTouch/>
-    
+      <LogoGetInTouch />
+
     </div>
   );
 }

@@ -3,10 +3,11 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FiMenu, FiX, FiHome, FiInfo, FiServer, FiBriefcase, FiEdit } from "react-icons/fi";
+import { FiMenu, FiX, FiHome, FiInfo, FiServer, FiBriefcase, FiEdit, FiChevronDown } from "react-icons/fi";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -73,14 +74,63 @@ const MobileMenu = () => {
             <FiInfo className="text-xl" />
             About
           </Link>
-          <Link
-            onClick={() => setOpen(false)}
-            href="/services"
-            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
-          >
-            <FiServer className="text-xl" />
-            Services
-          </Link>
+          <div className="flex flex-col">
+            <button
+              onClick={() => setServicesOpen(!servicesOpen)}
+              className="flex justify-between items-center w-full hover:text-[#064268] transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <FiServer className="text-xl" />
+                <span>Services</span>
+              </div>
+              <FiChevronDown 
+                className={`transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} 
+              />
+            </button>
+            <div 
+              className={`flex flex-col gap-4 overflow-hidden transition-all duration-300 ${
+                servicesOpen ? "max-h-[500px] mt-4 opacity-100" : "max-h-0 opacity-0"
+              }`}
+            >
+              <div className="flex flex-col gap-4 ml-8 text-base text-gray-600">
+                <Link
+                  onClick={() => setOpen(false)}
+                  href="/static-website"
+                  className="hover:text-[#064268] transition-colors"
+                >
+                  Static Website Development
+                </Link>
+                <Link
+                  onClick={() => setOpen(false)}
+                  href="/dynamic-website"
+                  className="hover:text-[#064268] transition-colors"
+                >
+                  Web Application Development
+                </Link>
+                <Link
+                  onClick={() => setOpen(false)}
+                  href="/mobile-app"
+                  className="hover:text-[#064268] transition-colors"
+                >
+                  Mobile App Development
+                </Link>
+                <Link
+                  onClick={() => setOpen(false)}
+                  href="/word-press"
+                  className="hover:text-[#064268] transition-colors"
+                >
+                  WordPress Development
+                </Link>
+                <Link
+                  onClick={() => setOpen(false)}
+                  href="/logo-&-graphic-design"
+                  className="hover:text-[#064268] transition-colors"
+                >
+                  UI / UX Design
+                </Link>
+              </div>
+            </div>
+          </div>
           <Link
             onClick={() => setOpen(false)}
             href="/portfolio"
