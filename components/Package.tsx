@@ -1,51 +1,61 @@
 import React from "react";
 import { FaCubes, FaGem, FaBoxOpen } from "react-icons/fa";
+import Link from "next/link";
 
 const packages = [
   {
     id: 1,
-    price: "50.99",
+    priceInr: "4,999",
+    priceUsd: "59",
     icon: <FaCubes />,
-    title: "Personal Plan",
-    subtitle: "Customized anything in anytime",
+    title: "Static Website",
+    subtitle: "Perfect for startups & small businesses",
     features: [
-      "Unlimited features",
-      "Multi language content",
-      "30 Days free trial features",
+      "Up to 5 Pages",
+      "Mobile Responsive Design",
+      "Basic SEO Optimization",
+      "Contact Form Integration",
     ],
     disabled: [
-      "Data backup and recovery",
-      "Updates via dashboard & slack",
+      "Dynamic Content (CMS)",
+      "Database Integration",
     ],
+    link: "/static-website",
   },
   {
     id: 2,
-    price: "59.99",
+    priceInr: "8,999",
+    priceUsd: "119",
     icon: <FaGem />,
-    title: "Personal Plan",
-    subtitle: "Customized anything in anytime",
+    title: "Dynamic Website",
+    subtitle: "Ideal for growing companies",
     featured: true,
     features: [
-      "Unlimited features",
-      "Multi language content",
-      "30 Days free trial features",
-      "Data backup and recovery",
+      "Up to 10 Pages",
+      "Mobile Responsive Design",
+      "Advanced SEO Setup",
+      "Admin Panel & CMS",
+      "Database Integration",
     ],
-    disabled: ["Updates via dashboard & slack"],
+    disabled: ["E-commerce Functionality"],
+    link: "/dynamic-website",
   },
   {
     id: 3,
-    price: "59.99",
+    priceInr: "12,999",
+    priceUsd: "199",
     icon: <FaBoxOpen />,
-    title: "Personal Plan",
-    subtitle: "Customized anything in anytime",
+    title: "WordPress Website",
+    subtitle: "Full control & scalability",
     features: [
-      "Unlimited features",
-      "Multi language content",
-      "30 Days free trial features",
-      "Data backup and recovery",
-      "Updates via dashboard & slack",
+      "Custom Theme Design",
+      "Mobile Responsive Design",
+      "Advanced SEO & Analytics",
+      "E-commerce Ready",
+      "Premium Plugins Setup",
+      "1 Month Free Support",
     ],
+    link: "/word-press",
   },
 ];
 
@@ -81,10 +91,10 @@ const Package = () => {
               )}
 
               <div className="top-row">
-                <div className="price-block">
-                  <span className="currency">$</span>
-                  <span className="price">{item.price}</span>
-                  <span className="duration">Monthly</span>
+                <div className="price-block" style={{ display: 'flex', flexDirection: 'row', alignItems: 'baseline', flexWrap: 'nowrap', gap: '4px' }}>
+                  <span className="currency">₹</span>
+                  <span className="price">{item.priceInr}</span>
+                  <span className="duration" style={{ whiteSpace: 'nowrap', color: '#6b7280', fontSize: '1em', fontWeight: '500' }}>/${item.priceUsd}</span>
                 </div>
 
                 <div className="icon-top">
@@ -106,9 +116,9 @@ const Package = () => {
                 ))}
               </ul>
 
-              <button className="package-btn">
+              <Link href={item.link || "/services"} className="package-btn block text-center">
                 GET STARTED NOW
-              </button>
+              </Link>
             </div>
           ))}
         </div>
