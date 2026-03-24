@@ -55,7 +55,7 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
     <>
       <CommonBanner
         title={"Blog Detail"}
-        imageUrl={"/img/banner.jpeg"}
+        imageUrl={"/img/banner.webp"}
         lineColor="border-green-500"
         height="h-[400px]"
         subtitle="Stay updated with the latest trends, technologies, and insights."

@@ -38,7 +38,7 @@ const Whychooseforlogodesign = () => {
           <div className="relative group" data-aos="fade-left">
             <div className="absolute inset-0 bg-[#064268] opacity-5 rounded-[3rem] transform -rotate-3 scale-[1.05] transition-transform duration-500 group-hover:-rotate-6"></div>
             <Image
-              src="/img/logodesign.jpg"
+              src="/img/logodesign.webp"
               alt="Branding Illustration"
               width={500}
               height={500}

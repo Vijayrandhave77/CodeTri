@@ -18,7 +18,7 @@ const Header = () => {
         {/* Logo */}
         <Link href="/" className="flex items-center h-full">
           <Image
-            src="/sublogo.png"
+            src="/sublogo.webp"
             alt="KodeTri Logo"
             width={100}
             height={50}

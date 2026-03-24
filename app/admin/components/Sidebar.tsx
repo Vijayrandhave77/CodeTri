@@ -83,7 +83,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       <div className="h-20 flex items-center justify-center px-8 border-b border-white/5 shrink-0 relative">
         <Link href="/admin/dashboard" className="flex items-center">
           <Image
-            src="/sublogo.png"
+            src="/sublogo.webp"
             alt="KodeTri Logo"
             width={100}
             height={32}

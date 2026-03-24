@@ -23,7 +23,7 @@ const Logodesigncompany = () => {
           <div className="relative group" data-aos="fade-right">
             <div className="absolute inset-0 bg-[#4DB7FF] opacity-10 rounded-3xl transform rotate-3 scale-[1.05] transition-transform duration-500 group-hover:rotate-6"></div>
             <Image
-              src="/img/logodesign.jpg"
+              src="/img/logodesign.webp"
               alt="Logo Design Presentation"
               width={500}
               height={500}

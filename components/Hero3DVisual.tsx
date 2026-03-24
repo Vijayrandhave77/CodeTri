@@ -44,7 +44,7 @@ const Hero3DVisual = () => {
                 </div>
 
                 {/* Floating Code Card */}
-                <div className="absolute -right-10 md:-right-20 top-12 md:top-20 w-72 bg-[#064268e6] backdrop-blur-xl rounded-2xl shadow-[0_40px_80px_rgba(0,0,0,0.4)] border border-white/10 p-6 transform translate-z-[150px] rotate-x-[15deg] rotate-y-[-5deg] animate-3d-float-reverse z-20 overflow-hidden">
+                <div className="absolute -right-4 md:-right-20 top-8 md:top-20 w-60 md:w-72 bg-[#064268e6] backdrop-blur-xl rounded-2xl shadow-[0_40px_80px_rgba(0,0,0,0.4)] border border-white/10 p-4 md:p-6 transform translate-z-[150px] rotate-x-[15deg] rotate-y-[-5deg] animate-3d-float-reverse z-20 overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-[#0D6EFD33] blur-3xl rounded-full"></div>
                     <div className="flex gap-2.5 mb-5 relative z-10">
                         <div className="w-3.5 h-3.5 rounded-full bg-[#FF5F56]" />
@@ -60,7 +60,7 @@ const Hero3DVisual = () => {
                 </div>
 
                 {/* Floating Stat Card */}
-                <div className="absolute -left-10 md:-left-16 bottom-16 md:bottom-24 w-56 md:w-64 bg-white/95 backdrop-blur-xl rounded-2xl shadow-[0_30px_70px_rgba(6,66,104,0.25)] border border-white p-5 transform translate-z-[120px] rotate-x-[5deg] rotate-y-[-20deg] animate-3d-float z-30">
+                <div className="absolute -left-4 md:-left-16 bottom-12 md:bottom-24 w-48 md:w-56 lg:w-64 bg-white/95 backdrop-blur-xl rounded-2xl shadow-[0_30px_70px_rgba(6,66,104,0.25)] border border-white p-4 md:p-5 transform translate-z-[120px] rotate-x-[5deg] rotate-y-[-20deg] animate-3d-float z-30">
                     <div className="flex items-center gap-5">
                         <div className="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center group">
                             <svg className="w-8 h-8 text-green-500 transform group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>

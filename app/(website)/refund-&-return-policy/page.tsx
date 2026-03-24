@@ -6,7 +6,7 @@ const RefundPolicy = () => {
     <>
       <CommonBanner
         title="Refund Policy "
-        imageUrl="/img/banner.jpeg"
+        imageUrl="/img/banner.webp"
         lineColor="border-green-500"
         height="h-[400px]"
         subtitle=" We are dedicated to providing the best service with our professional team."

@@ -281,7 +281,7 @@ const Homeservices = () => {
                   <div className="svc-glass-card p-8 text-white min-h-[420px] flex flex-col">
                     <div className="svc-card-media">
                       <Image
-                        src="/img/aboutus.jpg"
+                        src="/img/aboutus.webp"
                         alt={item.title}
                         width={400}
                         height={300}

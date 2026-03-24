@@ -38,7 +38,7 @@ const IPhoneAppSection = () => {
           <div className="relative group" data-aos="fade-left">
             <div className="absolute inset-0 bg-[#064268] opacity-5 rounded-3xl transform -rotate-3 scale-[1.05] transition-transform duration-500 group-hover:-rotate-6"></div>
             <Image
-              src="/img/iphoneapp.jpg"
+              src="/img/iphoneapp.webp"
               alt="iPhone App Development"
               width={600}
               height={460}
@@ -47,7 +47,7 @@ const IPhoneAppSection = () => {
             <div className="absolute -bottom-8 -left-8 w-1/2 hidden lg:block z-20" data-aos="zoom-in" data-aos-delay="200">
               <div className="p-2 bg-white rounded-3xl shadow-2xl border border-gray-100">
                 <Image
-                  src="/img/iphone-2.jpg"
+                  src="/img/iphone-2.webp"
                   alt="iPhone UI Design"
                   width={420}
                   height={260}

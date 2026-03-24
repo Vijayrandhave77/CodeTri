@@ -42,7 +42,7 @@ const MobileMenu = () => {
       >
         <div className="flex justify-between items-center p-5 border-b-[0.5px] border-black/10">
           <Image
-            src="/sublogo.png"
+            src="/sublogo.webp"
             width={90}
             height={45}
             alt="KodeTri Logo"

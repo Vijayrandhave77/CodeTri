@@ -68,7 +68,7 @@ const ContactForm2 = () => {
         {/* RIGHT ILLUSTRATION (White Side) */}
         <div data-aos="fade-left" className="lg:w-[55%] flex justify-center items-center p-8 lg:p-12 relative bg-white">
           <Image
-            src="/img/contact-image.png"
+            src="/img/contact-image.webp"
             alt="Contact Illustration"
             width={600}
             height={600}

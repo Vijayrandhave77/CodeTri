@@ -4,7 +4,7 @@ import React from "react";
 export default function DynamicContact() {
   return (
     <section className="relative min-h-[500px] flex items-center justify-center text-center overflow-hidden bg-cover bg-center"
-      style={{ backgroundImage: `url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80')` }}>
+      style={{ backgroundImage: `url('/img/external/faq-bg.webp')` }}>
 
       {/* AtmosphereOverlay - The Dark Tint with Deep Blue Gradient */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#064268]/90 to-slate-900/80 z-10"></div>

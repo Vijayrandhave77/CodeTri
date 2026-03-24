@@ -6,7 +6,7 @@ export default function page() {
     <div className="bg-white">
       <CommonBanner
         title="Contact Us"
-        imageUrl="/img/banner.jpeg"
+        imageUrl="/img/banner.webp"
         height="h-[450px]"
         subtitle="Have a question or a project in mind? Our expert team at Kodetri Technologies is here to provide strategic IT solutions tailored to your business goals."
       />

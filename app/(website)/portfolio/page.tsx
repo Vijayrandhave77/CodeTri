@@ -27,7 +27,7 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
     <div className="bg-white">
       <CommonBanner
         title="Our Creative Portfolio"
-        imageUrl="/img/banner.jpeg"
+        imageUrl="/img/banner.webp"
         height="h-[450px]"
         subtitle="Explore our journey of transforming ideas into digital excellence through innovative design and development."
       />

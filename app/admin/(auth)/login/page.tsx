@@ -58,7 +58,7 @@ export default function AdminLogin() {
       <div className="w-full max-w-5xl bg-white rounded-[2rem] shadow-2xl overflow-hidden grid md:grid-cols-2 border border-sky-100">
         <div className="hidden md:block relative">
           <img
-            src="/img/signup.jpg"
+            src="/img/signup.webp"
             alt="Admin Login"
             className="w-full h-full object-cover"
           />

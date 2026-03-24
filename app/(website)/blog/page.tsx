@@ -7,7 +7,7 @@ export default function page() {
     <div className="bg-white">
       <CommonBanner
         title="Blogs"
-        imageUrl="/img/banner.jpeg"
+        imageUrl="/img/banner.webp"
         height="h-[450px]"
         subtitle="Stay updated with the latest trends, technologies, and insights from the world of digital excellence."
       />

@@ -8,7 +8,7 @@ export default function page() {
     <div className="bg-white">
       <CommonBanner
         title="Latest News"
-        imageUrl="/img/banner.jpeg"
+        imageUrl="/img/banner.webp"
         height="h-[450px]"
         subtitle="Stay updated with the latest technological breakthroughs, industry trends, and strategic insights from the world of Kodetri Technologies."
       />

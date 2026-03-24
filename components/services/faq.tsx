@@ -45,7 +45,7 @@ export default function Faq() {
         className="absolute inset-0 bg-fixed bg-center bg-cover"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2000')",
+            "url('/img/external/faq-bg.webp')",
         }}
       />
 

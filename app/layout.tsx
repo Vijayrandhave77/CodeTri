@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: "Kodetri Technologies",
     images: [
       {
-        url: "/sublogo.png",
+        url: "/sublogo.webp",
         width: 800,
         height: 600,
         alt: "Kodetri Technologies Logo",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kodetri Technologies | Innovating Software Solutions",
     description: "Innovation in Every Line of Code. Leading Development Agency.",
-    images: ["/sublogo.png"],
+    images: ["/sublogo.webp"],
   },
   robots: {
     index: true,

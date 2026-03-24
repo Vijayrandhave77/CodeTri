@@ -3,10 +3,10 @@ import React from "react";
 
 export default function AppDevelopmentPricing() {
   const plans = [
-    { title: "Static", cost: "₹5,999", perks: ["1-2 Screens", "Basic UI/UX", "No Backend", "WhatsApp Integration"] },
-    { title: "Standard", cost: "₹34,999", perks: ["Up to 10 Screens", "User Login", "Admin Dashboard", "Push Notifications"], highlight: true },
-    { title: "Ecommerce", cost: "₹79,999", perks: ["Unlimited Products", "Payment Gateway", "Order Management", "Inventory Sync"] },
-    { title: "Custom", cost: "Ask Us", perks: ["AI/ML Features", "Bespoke Architecture", "Multi-Platform", "Dedicated Support"] }
+    { title: "Static", costInr: "5,999", costUsd: "79", perks: ["1-2 Screens", "Basic UI/UX", "No Backend", "WhatsApp Integration"] },
+    { title: "Standard", costInr: "34,999", costUsd: "429", perks: ["Up to 10 Screens", "User Login", "Admin Dashboard", "Push Notifications"], highlight: true },
+    { title: "Ecommerce", costInr: "79,999", costUsd: "949", perks: ["Unlimited Products", "Payment Gateway", "Order Management", "Inventory Sync"] },
+    { title: "Custom", costInr: "Ask Us", costUsd: "", perks: ["AI/ML Features", "Bespoke Architecture", "Multi-Platform", "Dedicated Support"] }
   ];
 
   return (
@@ -49,11 +49,16 @@ export default function AppDevelopmentPricing() {
                 {plan.title}
               </h3>
 
-              <div className="flex items-baseline gap-1 mb-8">
-                <span className="text-4xl font-extrabold text-[#064268] group-hover:text-[#4DB7FF] transition-colors duration-300">
-                  {plan.cost}
+              <div className="flex items-baseline mb-8" style={{ gap: '4px', flexWrap: 'nowrap' }}>
+                <span className="text-4xl font-extrabold text-[#064268] group-hover:text-[#4DB7FF] transition-colors duration-300 whitespace-nowrap">
+                  {plan.costInr !== "Ask Us" ? `₹${plan.costInr}` : plan.costInr}
                 </span>
-                {plan.cost !== "Ask Us" && <span className="text-gray-400 text-sm">/start</span>}
+                {plan.costUsd && (
+                  <span className="text-[#6b7280] font-medium whitespace-nowrap" style={{ fontSize: '1.2rem' }}>
+                    /${plan.costUsd}
+                  </span>
+                )}
+                {plan.costInr !== "Ask Us" && <span className="text-gray-400 text-sm ml-1 whitespace-nowrap">/start</span>}
               </div>
 
               <ul className="flex-grow space-y-4 mb-10">

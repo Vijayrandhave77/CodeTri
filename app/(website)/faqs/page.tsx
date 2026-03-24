@@ -41,7 +41,7 @@ export default function FAQPage() {
     <div className="bg-[#fcfcfc] min-h-screen">
       <CommonBanner
         title="FAQ's"
-        imageUrl="/img/banner.jpeg"
+        imageUrl="/img/banner.webp"
         height="h-[450px]"
         subtitle="Find answers to your questions about our specialized IT solutions and digital strategies."
       />

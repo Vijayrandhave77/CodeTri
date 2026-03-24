@@ -9,18 +9,18 @@ import AndroidAppSection from "@/components/services/mobileapp/AndroidAppSection
 export default function page() {
   return (
     <div>
-      <CommonBanner 
-        title="Mobile App Development Service " 
-        imageUrl="/img/banner.jpeg" 
+      <CommonBanner
+        title="Mobile App Development Service "
+        imageUrl="/img/banner.webp"
         // lineColor="border-green-500"
         height="h-[400px]"
-         subtitle=" We are dedicated to providing the best service with our professional team."
+        subtitle=" We are dedicated to providing the best service with our professional team."
       />
       <DevelopmentPricing />
       <InvestmentBenefits />
       <IPhoneAppSection />
       <AndroidAppSection />
-        <DevelopmentWorkflow />
+      <DevelopmentWorkflow />
     </div>
   );
 }

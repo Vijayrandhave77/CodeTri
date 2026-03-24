@@ -9,7 +9,7 @@ export default function MissionVision() {
       title: "Our Mission",
       desc: "To deliver scalable, secure, and user-centric technology solutions by combining modern development practices, cutting-edge tools, and a dedicated team of experts.",
       icon: Rocket,
-      image: "/img/ourmission.jpg",
+      image: "/img/ourmission.webp",
     },
     {
       title: "Our Core Values",
@@ -21,7 +21,7 @@ export default function MissionVision() {
       title: "Our Vision",
       desc: "To be a leading Indian IT company that empowers businesses with innovative and reliable digital solutions, helping them thrive in the fast-evolving digital era.",
       icon: Target,
-      image: "/img/ourvissionimg.jpg",
+      image: "/img/ourvissionimg.webp",
     },
   ];
 

@@ -14,10 +14,10 @@ export default function HeroSection() {
 
       <div className="absolute top-[40%] left-[45%] w-40 h-40 bg-[#064268] opacity-20 rounded-full blur-[100px]"></div>
 
-      <FaReact className="absolute top-32 left-20 text-[#0D6EFD] opacity-70 animate-float text-5xl" />
-      <FaNodeJs className="absolute bottom-32 right-24 text-green-600 opacity-70 animate-float-slow text-5xl" />
-      <SiMongodb className="absolute top-1/2 right-10 text-green-700 opacity-70 animate-float text-4xl" />
-      <SiNextdotjs className="absolute top-[15%] left-[60%] text-gray-800 opacity-60 animate-float text-5xl z-0" />
+      <FaReact className="hidden md:block absolute top-32 left-20 text-[#0D6EFD] opacity-70 animate-float text-5xl" />
+      <FaNodeJs className="hidden md:block absolute bottom-32 right-24 text-green-600 opacity-70 animate-float-slow text-5xl" />
+      <SiMongodb className="hidden md:block absolute top-1/2 right-10 text-green-700 opacity-70 animate-float text-4xl" />
+      <SiNextdotjs className="hidden md:block absolute top-[15%] left-[60%] text-gray-800 opacity-60 animate-float text-5xl z-0" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <div className="relative z-20">

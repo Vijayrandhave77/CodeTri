@@ -10,7 +10,7 @@ export default function page() {
     <div className="bg-white">
       <CommonBanner
         title="About Us"
-        imageUrl="/img/banner.jpeg"
+        imageUrl="/img/banner.webp"
         height="h-[450px]"
         subtitle="Kodetri Technologies is a premier IT solutions provider dedicated to empowering businesses with innovative technology and strategic digital excellence."
       />

@@ -67,7 +67,7 @@ const AboutCompany = () => {
           <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
             <div className="absolute inset-0 bg-gradient-to-tr from-[#064268]/20 to-transparent z-10 pointer-events-none"></div>
             <Image
-              src="/img/about12.jpg"
+              src="/img/about12.webp"
               alt="Kodetri Technologies Team"
               width={700}
               height={500}
@@ -79,7 +79,7 @@ const AboutCompany = () => {
           {/* Secondary Floating Image */}
           <div className="absolute -bottom-12 -left-12 z-20 hidden md:block w-72 h-56 rounded-3xl overflow-hidden border-[8px] border-white shadow-2xl transition-all duration-500 group-hover:-translate-y-4 group-hover:rotate-3">
             <Image
-              src="/img/about11.jpeg"
+              src="/img/about11.webp"
               alt="IT Solutions"
               width={350}
               height={250}

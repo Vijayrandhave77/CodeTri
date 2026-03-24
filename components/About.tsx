@@ -10,7 +10,7 @@ const About = () => {
         <div data-aos="fade-right" className="about-images">
           <div className="about-img img-left floating">
             <Image
-              src="/img/homeabout.jpg"
+              src="/img/homeabout.webp"
               alt="Person"
               width={400}
               height={400}
@@ -20,7 +20,7 @@ const About = () => {
 
           <div className="about-img img-top floating delay-1">
             <Image
-              src="/img/homeabout2.jpg"
+              src="/img/homeabout2.webp"
               alt="Meeting"
               width={400}
               height={300}
@@ -30,7 +30,7 @@ const About = () => {
 
           <div className="about-img img-bottom floating delay-2">
             <Image
-              src="/img/homeabout3.jpg"
+              src="/img/homeabout3.webp"
               alt="Handshake"
               width={400}
               height={300}

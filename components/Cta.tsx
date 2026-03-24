@@ -17,7 +17,7 @@ const Cta = () => {
           <div className="relative z-10">
             <div className="relative w-full h-[320px] rounded-[36px] overflow-hidden ">
               <Image
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80"
+                src="/img/external/cta-bg.webp"
                 alt="Indian IT professionals"
                 width={600}
                 height={400}
