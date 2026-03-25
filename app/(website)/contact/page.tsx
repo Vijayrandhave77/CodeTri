@@ -1,5 +1,14 @@
 import CommonBanner from "@/components/about-us/CommonBanner";
 import ContactUs from "@/components/contact/contactus";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Us | Get in Touch with Kodetri Technologies",
+  description: "Have a project in mind or need IT consulting? Contact Kodetri Technologies today for expert software development and digital solutions.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
 
 export default function page() {
   return (

@@ -4,6 +4,15 @@ import InvestmentBenefits from "@/components/services/mobileapp/InvestmentBenefi
 import DevelopmentWorkflow from "@/components/services/mobileapp/DevelopmentWorkflow";
 import IPhoneAppSection from "@/components/services/mobileapp/IPhoneAppSection";
 import AndroidAppSection from "@/components/services/mobileapp/AndroidAppSection";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Mobile App Development | Android & iOS | Kodetri Technologies",
+  description: "Transform your ideas into high-performance mobile applications. Expert Flutter and React Native development for Android and iOS platforms.",
+  alternates: {
+    canonical: "/mobile-app",
+  },
+};
 
 
 export default function page() {

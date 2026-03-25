@@ -1,4 +1,3 @@
-
 import CommonBanner from "@/components/about-us/CommonBanner";
 import Faq from "@/components/services/faq";
 import Logodesignpricing from "@/components/services/logo-and-graphic-design/Logodesignpricing";
@@ -7,6 +6,15 @@ import Wordpressdevelopment from "@/components/services/wordpress/Wordpressdevel
 import Wordpressdevelopmentservice from "@/components/services/wordpress/Wordpressdevelopmentservice";
 import Wordpressdevelopmentwebsite from "@/components/services/wordpress/Wordpressdevelopmentwebsite";
 import Wordpresspricing from "@/components/services/wordpress/Wordpresspricing";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "WordPress Development Services | Kodetri Technologies",
+  description: "Scalable, secure, and SEO-friendly WordPress development solutions. From custom themes to complex e-commerce integrations.",
+  alternates: {
+    canonical: "/word-press",
+  },
+};
 
 
 export default function page() {

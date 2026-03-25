@@ -61,7 +61,7 @@ export default function HeroSection() {
             <div className="flex -space-x-3">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
-                  <img src={`https://i.pravatar.cc/150?u=${i}`} alt="user" className="w-full h-full object-cover" />
+                  <img src={`https://i.pravatar.cc/150?u=${i}`} alt={`Kodetri Technologies client avatar ${i}`} className="w-full h-full object-cover" />
                 </div>
               ))}
             </div>

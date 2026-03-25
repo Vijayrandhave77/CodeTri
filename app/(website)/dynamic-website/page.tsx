@@ -1,4 +1,3 @@
-
 import AboutCompany from "@/components/about-us/AboutCompany";
 import MissionVission from "@/components/about-us/MissionVission";
 import CommonBanner from "@/components/about-us/CommonBanner";
@@ -14,6 +13,15 @@ import DynamicWebsiteSection from "@/components/services/dynamic-website/Dynamic
 import DynamicWebsitePricing from "@/components/services/dynamic-website/DynamicWebsitePricing";
 import DynamicWebsiteFeatures from "@/components/services/dynamic-website/DynamicWebsiteFeatures";
 import DynamicContact from "@/components/services/dynamic-website/DynamicContact";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dynamic Website Development | Kodetri Technologies",
+  description: "Build powerful, scalable, and interactive dynamic websites with Kodetri Technologies. Custom solutions using the latest web technologies.",
+  alternates: {
+    canonical: "/dynamic-website",
+  },
+};
 
 
 export default function page() {

@@ -1,4 +1,3 @@
-
 import AboutCompany from "@/components/about-us/AboutCompany";
 import MissionVission from "@/components/about-us/MissionVission";
 import CommonBanner from "@/components/about-us/CommonBanner";
@@ -10,6 +9,15 @@ import QualityCommitment from "@/components/services/QualityCommitment";
 import StaticWebsiteFeatures from "@/components/services/StaticWebsiteFeatures";
 import Faq from "@/components/services/faq";
 import StaticWebsiteBestSuited from "@/components/services/StaticWebsiteBestSuited";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Static Website Design | Fast & Secure | Kodetri Technologies",
+  description: "Get a lightning-fast, secure, and cost-effective static website. Perfect for small businesses and landing pages.",
+  alternates: {
+    canonical: "/static-website",
+  },
+};
 
 
 export default function page() {

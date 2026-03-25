@@ -95,6 +95,25 @@ export default function RootLayout({
             gtag('config', 'G-QEHKZM7B2C');
           `}
         </Script>
+        <Script id="json-ld" type="application/ld+json" strategy="afterInteractive">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Kodetri Technologies",
+            "url": "https://www.kodetri.com",
+            "logo": "https://www.kodetri.com/sublogo.webp",
+            "sameAs": [
+              "https://www.linkedin.com/company/kodetri-technologies",
+              "https://twitter.com/kodetri",
+              "https://www.facebook.com/kodetri"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-XXXXXXXXXX",
+              "contactType": "customer service"
+            }
+          })}
+        </Script>
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased overflow-x-hidden`}

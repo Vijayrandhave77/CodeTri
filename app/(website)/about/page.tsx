@@ -4,6 +4,15 @@ import CommonBanner from "@/components/about-us/CommonBanner";
 import GetInTouch from "@/components/about-us/GetInTouch";
 import TrustedClients from "@/components/about-us/Trustedclient";
 import Whatwedo from "@/components/about-us/whatwedo";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us | Kodetri Technologies",
+  description: "Discover the journey of Kodetri Technologies. Learn about our mission to provide innovative IT solutions and how our team of experts empowers businesses worldwide.",
+  alternates: {
+    canonical: "/about",
+  },
+};
 
 export default function page() {
   return (
