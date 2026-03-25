@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
             allow: '/',
             disallow: '/admin/',
         },
-        sitemap: 'https://code-tri.vercel.app/sitemap.xml',
+        sitemap: 'https://www.kodetri.com/sitemap.xml',
     };
 }

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   description: "Kodetri Technologies provides high-quality custom software development, professional web design, and mobile app solutions in India. Innovation in every line of code.",
   keywords: ["Software Development India", "Web Design Company India", "Mobile App Development", "IT Consulting India", "Full Stack Development", "Kodetri Technologies"],
-  authors: [{ name: "Kodetri Technologies", url: "https://code-tri.vercel.app" }],
+  authors: [{ name: "Kodetri Technologies", url: "https://www.kodetri.com" }],
   creator: "Kodetri Technologies",
   publisher: "Kodetri Technologies",
   formatDetection: {
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://code-tri.vercel.app"),
+  metadataBase: new URL("https://www.kodetri.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Kodetri Technologies | Custom Software & Web Design India",
     description: "Empowering businesses with cutting-edge web and mobile applications. Partner with the best development agency in India.",
-    url: "https://code-tri.vercel.app",
+    url: "https://www.kodetri.com",
     siteName: "Kodetri Technologies",
     images: [
       {

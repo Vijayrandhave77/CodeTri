@@ -76,13 +76,13 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
 
             <div className="flex flex-wrap items-center gap-4 text-[13px] md:text-[14px] text-gray-500 mb-4">
               <span className="flex items-center gap-1.5">
-                <Calendar size={16} /> 
+                <Calendar size={16} />
                 {data?.createdAt ? formatDate(data?.createdAt) : "Recently"}
               </span>
 
               {data?.category && (
                 <span className="flex items-center gap-1.5">
-                  <BiCategory size={16} /> 
+                  <BiCategory size={16} />
                   {data.category}
                 </span>
               )}
