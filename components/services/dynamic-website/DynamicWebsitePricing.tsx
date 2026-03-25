@@ -34,6 +34,22 @@ const DynamicWebsitePricing = () => {
     { label: "On-Page SEO", values: ["—", "—", "—", "—", "✔"] },
   ];
 
+  const handleGetQuote = (tierIndex: number) => {
+    const tier = tiers[tierIndex];
+    const price = pricingData[0].values[tierIndex];
+    const features = pricingData
+      .slice(1)
+      .filter((row) => row.values[tierIndex] !== "—" && row.values[tierIndex] !== "No")
+      .map((row) => {
+        const val = row.values[tierIndex];
+        return val === "✔" ? row.label : `${row.label}: ${val}`;
+      })
+      .join(",");
+
+    const url = `/quotation?service=Dynamic Website&package=${tier}&price=${price}&features=${encodeURIComponent(features)}`;
+    window.open(url, "_blank");
+  };
+
   return (
     <section className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
@@ -91,7 +107,10 @@ const DynamicWebsitePricing = () => {
                 <td className="px-6 py-8 text-left font-bold text-[#064268]">Ready to Grow?</td>
                 {tiers.map((_, i) => (
                   <td key={i} className="px-4 py-8">
-                    <button className="w-full bg-[#064268] text-white py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:bg-[#4DB7FF] hover:shadow-lg hover:shadow-[#4DB7FF]/30 active:scale-95">
+                    <button 
+                      onClick={() => handleGetQuote(i)}
+                      className="w-full bg-[#064268] text-white py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:bg-[#4DB7FF] hover:shadow-lg hover:shadow-[#4DB7FF]/30 active:scale-95"
+                    >
                       Get Quote
                     </button>
                   </td>

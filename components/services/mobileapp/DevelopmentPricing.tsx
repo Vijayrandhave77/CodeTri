@@ -9,6 +9,16 @@ export default function AppDevelopmentPricing() {
     { title: "Custom", costInr: "Ask Us", costUsd: "", perks: ["AI/ML Features", "Bespoke Architecture", "Multi-Platform", "Dedicated Support"] }
   ];
 
+  const handleGetQuote = (plan: any) => {
+    const service = "Mobile App Development";
+    const tier = plan.title;
+    const price = plan.costInr !== "Ask Us" ? `₹${plan.costInr}` : "Custom Quote";
+    const features = plan.perks.join(",");
+
+    const url = `/quotation?service=${encodeURIComponent(service)}&package=${encodeURIComponent(tier)}&price=${encodeURIComponent(price)}&features=${encodeURIComponent(features)}`;
+    window.open(url, "_blank");
+  };
+
   return (
     <section className="py-24 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
@@ -74,12 +84,12 @@ export default function AppDevelopmentPricing() {
                 ))}
               </ul>
 
-              <a
-                href="/contact"
-                className="block text-center py-4 bg-[#064268] text-white rounded-xl font-bold text-sm tracking-wide transition-all duration-300 hover:bg-[#4DB7FF] hover:shadow-lg hover:shadow-[#4DB7FF]/20 active:scale-95"
+              <button
+                onClick={() => handleGetQuote(plan)}
+                className="w-full text-center py-4 bg-[#064268] text-white rounded-xl font-bold text-sm tracking-wide transition-all duration-300 hover:bg-[#4DB7FF] hover:shadow-lg hover:shadow-[#4DB7FF]/20 active:scale-95"
               >
                 Get Started
-              </a>
+              </button>
             </div>
           ))}
         </div>
