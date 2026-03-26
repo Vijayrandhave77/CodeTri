@@ -25,12 +25,12 @@ const QuotationContent = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white md:bg-gray-50 py-0 md:py-8 px-0 md:px-4 font-sans text-slate-900 border-box print:bg-white print:py-0 print:px-0 overflow-x-hidden">
-      <div className="max-w-[900px] mx-auto bg-white shadow-none md:shadow-2xl px-8 md:px-12 py-10 print:p-0 print:shadow-none flex flex-col w-full min-h-[1050px] print:min-h-0 relative overflow-hidden print-container">
+    <div className="min-h-screen bg-white md:bg-gray-50 py-0 md:py-8 px-0 sm:px-4 font-sans text-slate-900 border-box print:bg-white print:py-0 print:px-0 overflow-x-hidden">
+      <div className="max-w-[900px] mx-auto bg-white shadow-none md:shadow-2xl px-4 sm:px-8 md:px-12 py-6 md:py-10 print:p-0 print:shadow-none flex flex-col w-full min-h-[1050px] print:min-h-0 relative overflow-hidden print-container">
         
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row print:flex-row justify-between items-start border-b border-slate-200 pb-6 gap-8 relative z-10">
-          <div>
+        <div className="flex flex-col md:flex-row print:flex-row justify-between items-start border-b border-slate-200 pb-6 gap-6 md:gap-8 relative z-10 w-full">
+          <div className="w-full md:w-auto flex flex-col items-center md:items-start">
             <Image
               src="/sublogo.webp"
               alt="Kodetri Technologies"
@@ -38,7 +38,7 @@ const QuotationContent = () => {
               height={60}
               className="object-contain mb-4 cursor-default"
             />
-            <div className="text-[11px] leading-relaxed text-slate-600 font-medium">
+            <div className="hidden md:block text-[11px] leading-relaxed text-slate-600 font-medium">
               <p className="font-bold text-slate-900 uppercase tracking-widest text-[8px] mb-1 text-[#4DB7FF]">Source Entity</p>
               <p className="text-slate-900 font-black text-sm">Kodetri Technologies</p>
               <p>Indore, MP, India</p>
@@ -47,49 +47,57 @@ const QuotationContent = () => {
             </div>
           </div>
           
-          <div className="text-left md:text-right print:text-right flex flex-col items-start md:items-end print:items-end">
-            <h1 className="text-6xl font-black text-[#064268]/5 uppercase tracking-tighter mb-2 select-none leading-none">Quote</h1>
-            <div className="space-y-2 text-sm flex flex-col items-start md:items-end print:items-end">
-                <div className="flex flex-col items-start md:items-end print:items-end">
-                    <span className="text-slate-400 uppercase tracking-widest text-[8px] font-black">Reference ID</span> 
-                    <span className="font-black text-lg text-slate-900 tracking-tight leading-none">{quoteNumber}</span>
-                </div>
-                <div className="flex flex-col items-start md:items-end print:items-end">
-                    <span className="text-slate-400 uppercase tracking-widest text-[8px] font-black">Issued On</span> 
-                    <span className="text-slate-900 font-bold text-xs">{date}</span>
-                </div>
+          <div className="flex flex-row md:flex-col print:flex-col justify-between items-end md:items-end print:items-end w-full md:w-auto gap-4">
+            <div className="md:hidden text-left text-[10px] leading-tight text-slate-600 font-medium">
+              <p className="text-slate-900 font-black text-xs">Kodetri Technologies</p>
+              <p>Indore, MP, India</p>
+              <p className="text-[9px]">kodetritechnologies@gmail.com</p>
+            </div>
+
+            <div className="flex flex-col items-end print:items-end">
+              <h1 className="hidden md:block text-4xl sm:text-5xl md:text-6xl font-black text-[#064268]/5 uppercase tracking-tighter mb-2 select-none leading-none">Quote</h1>
+              <div className="space-y-2 text-sm flex flex-col items-end print:items-end">
+                  <div className="flex flex-col items-end print:items-end">
+                      <span className="text-slate-400 uppercase tracking-widest text-[8px] font-black">Reference ID</span> 
+                      <span className="font-black text-sm md:text-lg text-slate-900 tracking-tight leading-none">{quoteNumber}</span>
+                  </div>
+                  <div className="flex flex-col items-end print:items-end">
+                      <span className="text-slate-400 uppercase tracking-widest text-[8px] font-black">Issued On</span> 
+                      <span className="text-slate-900 font-bold text-[10px] md:text-xs">{date}</span>
+                  </div>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Recipient info - Compact */}
-        <div className="py-6 flex flex-col md:flex-row print:flex-row justify-between gap-12 border-b border-slate-100 relative z-10">
+        <div className="py-6 flex flex-row justify-between gap-4 md:gap-12 border-b border-slate-100 relative z-10 w-full">
           <div className="flex-1">
-            <h3 className="font-black text-[#064268] uppercase tracking-[0.2em] text-[10px] mb-3 flex items-center gap-2">
-                <span className="w-4 h-[1px] bg-[#4DB7FF]"></span>
+            <h3 className="font-black text-[#064268] uppercase tracking-[0.2em] text-[8px] md:text-[10px] mb-2 md:mb-3 flex items-center gap-1 md:gap-2">
+                <span className="w-2 md:w-4 h-[1px] bg-[#4DB7FF]"></span>
                 Billable To
             </h3>
-            <div className="ml-6 border-l-2 border-[#4DB7FF]/10 pl-4 py-0.5">
-               <p className="text-lg font-black mb-0 p-0 m-0 leading-tight text-slate-800">Our Valued Customer</p>
-               <p className="text-slate-400 font-bold uppercase text-[9px] tracking-widest mt-1 opacity-80">Strategic Stakeholder</p>
+            <div className="ml-3 md:ml-6 border-l-2 border-[#4DB7FF]/10 pl-2 md:pl-4 py-0.5">
+               <p className="text-sm md:text-lg font-black mb-0 p-0 m-0 leading-tight text-slate-800">Our Valued Customer</p>
+               <p className="text-slate-400 font-bold uppercase text-[7px] md:text-[9px] tracking-widest mt-1 opacity-80">Strategic Stakeholder</p>
             </div>
           </div>
-          <div className="flex-1 text-left md:text-right print:text-right">
-            <h3 className="font-black text-[#064268] uppercase tracking-[0.2em] text-[10px] mb-3 flex items-center gap-2 md:justify-end print:justify-end">
+          <div className="flex-1 text-right print:text-right">
+            <h3 className="font-black text-[#064268] uppercase tracking-[0.2em] text-[8px] md:text-[10px] mb-2 md:mb-3 flex items-center gap-1 md:gap-2 justify-end print:justify-end">
                 Service Domain
-                <span className="w-4 h-[1px] bg-[#4DB7FF]"></span>
+                <span className="w-2 md:w-4 h-[1px] bg-[#4DB7FF]"></span>
             </h3>
-            <div className="mr-0 md:mr-6 print:mr-6 border-r-0 md:border-r-2 print:border-r-2 border-[#064268]/10 pr-0 md:pr-4 print:pr-4 py-0.5">
-               <p className="text-[#064268] font-black text-lg uppercase tracking-tighter leading-tight">{service}</p>
-               <p className="text-[#4DB7FF] font-black uppercase text-[9px] tracking-widest mt-1">{packageName} Edition</p>
+            <div className="mr-0 md:mr-6 print:mr-6 border-r-2 md:border-r-2 print:border-r-2 border-[#064268]/10 pr-2 md:pr-4 print:pr-4 py-0.5">
+               <p className="text-[#064268] font-black text-sm md:text-lg uppercase tracking-tighter leading-tight">{service}</p>
+               <p className="text-[#4DB7FF] font-black uppercase text-[7px] md:text-[9px] tracking-widest mt-1">{packageName}</p>
             </div>
           </div>
         </div>
 
         {/* Table area - Optimized Height */}
-        <div className="flex-grow py-6 relative z-10">
-          <div className="overflow-hidden rounded-lg border border-slate-100">
-            <table className="w-full text-left border-collapse">
+        <div className="flex-grow py-6 relative z-10 w-full overflow-hidden">
+          <div className="overflow-x-auto rounded-lg border border-slate-100">
+            <table className="min-w-[600px] md:min-w-full text-left border-collapse">
                 <thead>
                 <tr className="bg-[#064268] text-white font-black uppercase tracking-widest text-[8px]">
                     <th className="py-3 px-5 w-10">#</th>
@@ -126,7 +134,7 @@ const QuotationContent = () => {
                     <td className="py-2 px-5 text-center">
                         <span className="text-[8px] font-black text-slate-200 uppercase tracking-widest whitespace-nowrap">Included</span>
                     </td>
-                    <td className="py-2 px-5 text-right text-slate-100 font-mono tracking-tighter">—</td>
+                    <td className="py-2 px-5 text-right text-slate-100 font-mono tracking-tighter print:text-slate-100">—</td>
                     </tr>
                 ))}
                 
