@@ -9,6 +9,8 @@ import Faq from "@/components/faq";
 import Technology2 from "@/components/Technology2";
 import ServicesUI from "@/components/Service";
 import Cta from "@/components/Cta";
+import { Suspense } from "react";
+import BlogSkeleton from "@/components/BlogSkeleton";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +26,9 @@ export default function Home() {
       <Faq />
       <Testimonial />
       <Counter />
-      <Blog />
+      <Suspense fallback={<BlogSkeleton />}>
+        <Blog />
+      </Suspense>
       <Cta />
     </div>
   );

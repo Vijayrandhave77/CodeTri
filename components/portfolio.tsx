@@ -6,22 +6,19 @@ import Tilt from "react-parallax-tilt";
 const projects = [
   {
     title: "E-Commerce Website Development",
-    image:
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200",
+    image: "/img/portfolio/ecommerce.png",
     category: "Web Development",
     desc: "Scalable e-commerce platform with secure payment gateway integration, product management, and performance optimization.",
   },
   {
     title: "Mobile App UI/UX Design",
-    image:
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200",
+    image: "/img/portfolio/mobile_app.png",
     category: "Mobile Application",
     desc: "User-centric mobile application design focused on intuitive navigation, modern UI/UX, and smooth performance.",
   },
   {
     title: "Corporate Portfolio Website",
-    image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200",
+    image: "/img/portfolio/corporate.png",
     category: "Brand Identity",
     desc: "Professional portfolio and corporate website designed to strengthen brand presence and online credibility.",
   },
