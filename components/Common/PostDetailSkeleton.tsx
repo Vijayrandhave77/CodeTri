@@ -3,7 +3,6 @@
 const PostDetailSkeleton = () => {
   return (
     <div className="animate-pulse">
-      {/* Banner Skeleton */}
       <div className="w-full h-[400px] bg-gray-200 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent shimmer-animation"></div>
         <div className="max-w-[1180px] mx-auto px-4 h-full flex flex-col justify-center">
@@ -14,36 +13,29 @@ const PostDetailSkeleton = () => {
 
       <section className="bg-[#f6f9f8] py-12 md:py-20">
         <div className="max-w-[1180px] mx-auto px-4 flex flex-col lg:flex-row gap-10">
-
-          {/* Main Content Skeleton */}
           <div className="w-full lg:w-[760px]">
-            {/* Featured Image Skeleton */}
             <div className="w-full h-[240px] md:h-[420px] bg-gray-200 rounded-[14px] mb-8"></div>
 
-            {/* Meta Info Skeleton */}
             <div className="flex gap-4 mb-6">
               <div className="h-4 w-24 bg-gray-200 rounded"></div>
               <div className="h-4 w-24 bg-gray-200 rounded"></div>
               <div className="h-4 w-24 bg-gray-200 rounded"></div>
             </div>
 
-            {/* Title Skeleton */}
             <div className="h-10 w-3/4 bg-gray-200 rounded mb-6"></div>
             <div className="h-10 w-1/2 bg-gray-200 rounded mb-8"></div>
 
-            {/* Content Skeleton */}
             <div className="space-y-4">
               <div className="h-4 w-full bg-gray-200 rounded"></div>
               <div className="h-4 w-full bg-gray-200 rounded"></div>
               <div className="h-4 w-5/6 bg-gray-200 rounded"></div>
-              <div className="h-20"></div> {/* Spacer */}
+              <div className="h-20"></div>
               <div className="h-4 w-full bg-gray-200 rounded"></div>
               <div className="h-4 w-full bg-gray-200 rounded"></div>
               <div className="h-4 w-2/3 bg-gray-200 rounded"></div>
             </div>
           </div>
 
-          {/* Sidebar Skeleton */}
           <aside className="w-full lg:w-[360px] space-y-8">
             <div className="bg-white rounded-[24px] p-6 md:p-8 shadow-sm">
               <div className="h-8 w-32 bg-gray-200 rounded mb-8"></div>
@@ -59,7 +51,6 @@ const PostDetailSkeleton = () => {
               </div>
             </div>
           </aside>
-
         </div>
       </section>
 
