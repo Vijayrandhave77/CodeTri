@@ -15,6 +15,7 @@ const packages = [
       "Mobile Responsive Design",
       "Basic SEO Optimization",
       "Contact Form Integration",
+      "Domain & Hosting (Billed Separately)",
     ],
     disabled: [
       "Dynamic Content (CMS)",
@@ -36,6 +37,7 @@ const packages = [
       "Advanced SEO Setup",
       "Admin Panel & CMS",
       "Database Integration",
+      "Domain & Hosting (Billed Separately)",
     ],
     disabled: ["E-commerce Functionality"],
     link: "/dynamic-website",
@@ -54,6 +56,7 @@ const packages = [
       "E-commerce Ready",
       "Premium Plugins Setup",
       "1 Month Free Support",
+      "Domain & Hosting (Billed Separately)",
     ],
     link: "/word-press",
   },

@@ -7,6 +7,8 @@ const Wordpresspricing = () => {
     const prices = ["₹8,000 – ₹15,000", "₹15,000 – ₹30,000", "₹20,000 – ₹35,000", "₹25,000 – ₹60,000+", "₹50,000 – ₹1.5L+"];
     const featureRows = [
       ["Number of Pages", "5", "7–10", "Blog + Pages", "Products", "As Required"],
+      ["Domain (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
+      ["Hosting (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
       ["Responsive Design", "✔", "✔", "✔", "✔", "✔"],
       ["Theme Type", "Basic", "Premium", "Premium", "WooCommerce", "Custom"],
       ["Contact Form", "✔", "✔", "✔", "✔", "✔"],
@@ -77,6 +79,8 @@ const Wordpresspricing = () => {
 
                 {[
                   ["Number of Pages", "5", "7–10", "Blog + Pages", "Products", "As Required"],
+                  ["Domain (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
+                  ["Hosting (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
                   ["Responsive Design", "✔", "✔", "✔", "✔", "✔"],
                   ["Theme Type", "Basic", "Premium", "Premium", "WooCommerce", "Custom"],
                   ["Contact Form", "✔", "✔", "✔", "✔", "✔"],
