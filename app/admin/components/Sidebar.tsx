@@ -84,7 +84,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         <Link href="/admin/dashboard" className="flex items-center">
           <Image
             src="/sublogo.webp"
-            alt="KodeTri Logo"
+            alt="Kodetri Logo"
             width={100}
             height={32}
             className="object-contain brightness-0 invert p-1"
