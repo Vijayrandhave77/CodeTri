@@ -22,6 +22,7 @@ const Footer = () => {
         { label: "Our Portfolio", href: "/portfolio" },
         { label: "Latest News", href: "/news" },
         { label: "Contact Us", href: "/contact" },
+        { label: "Hire Us / Partner", href: "/partner" },
       ],
     },
     {

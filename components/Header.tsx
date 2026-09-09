@@ -19,7 +19,7 @@ const Header = () => {
         <Link href="/" className="flex items-center h-full">
           <Image
             src="/sublogo.webp"
-            alt="KodeTri Logo"
+            alt="Kodetri Logo"
             width={100}
             height={50}
             className="object-contain"
@@ -109,6 +109,10 @@ const Header = () => {
 
           <Link href="/portfolio" className="h-full flex items-center hover:text-[#064268] font-bold transition-all">
             Portfolio
+          </Link>
+
+          <Link href="/partner" className="h-full flex items-center hover:text-[#064268] font-bold transition-all text-red-500">
+            Hire Us
           </Link>
 
           <Link href="/blog" className="h-full flex items-center hover:text-[#064268] font-bold transition-all">

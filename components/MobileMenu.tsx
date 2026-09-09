@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FiMenu, FiX, FiHome, FiInfo, FiServer, FiBriefcase, FiEdit, FiChevronDown } from "react-icons/fi";
+import { FiMenu, FiX, FiHome, FiInfo, FiServer, FiBriefcase, FiEdit, FiChevronDown, FiUsers } from "react-icons/fi";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);
@@ -45,7 +45,7 @@ const MobileMenu = () => {
             src="/sublogo.webp"
             width={90}
             height={45}
-            alt="KodeTri Logo"
+            alt="Kodetri Logo"
             className="object-contain"
           />
 
@@ -138,6 +138,14 @@ const MobileMenu = () => {
           >
             <FiBriefcase className="text-xl" />
             Portfolio
+          </Link>
+          <Link
+            onClick={() => setOpen(false)}
+            href="/partner"
+            className="flex items-center gap-3 hover:text-[#064268] transition-colors text-red-500"
+          >
+            <FiUsers className="text-xl" />
+            Hire Us
           </Link>
           <Link
             onClick={() => setOpen(false)}
