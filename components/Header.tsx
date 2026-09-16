@@ -111,9 +111,6 @@ const Header = () => {
             Portfolio
           </Link>
 
-          <Link href="/partner" className="h-full flex items-center hover:text-[#064268] font-bold transition-all text-red-500">
-            Hire Us
-          </Link>
 
           <Link href="/blog" className="h-full flex items-center hover:text-[#064268] font-bold transition-all">
             Blog
