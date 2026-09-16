@@ -83,6 +83,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta name="p:domain_verify" content="69e6fbb75e3fc5bddef8b5ef54f0b368" />
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-QEHKZM7B2C"

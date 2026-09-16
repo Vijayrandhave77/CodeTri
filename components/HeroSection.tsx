@@ -57,18 +57,7 @@ export default function HeroSection() {
             </Link>
           </div>
 
-          <div data-aos="fade-up" data-aos-delay="300" className="mt-12 flex items-center gap-6">
-            <div className="flex -space-x-3">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
-                  <img src={`https://i.pravatar.cc/150?u=${i}`} alt={`Kodetri Technologies client avatar ${i}`} className="w-full h-full object-cover" />
-                </div>
-              ))}
-            </div>
-            <p className="text-sm text-slate-500 font-semibold">
-              Trusted by <span className="text-[#064268]">50+ companies</span> worldwide
-            </p>
-          </div>
+
         </div>
 
         <div data-aos="zoom-in" data-aos-delay="300" className="relative z-20 flex justify-center w-full">

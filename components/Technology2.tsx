@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 const Technology2 = () => {
   const frontend = [
-    { name: 'React.js', img: 'https://cdn.worldvectorlogo.com/logos/react-2.svg' },
+    { name: 'React.js', img: 'https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg' },
     { name: 'Tailwind CSS', img: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg' },
     { name: 'Next.js', img: 'https://cdn.worldvectorlogo.com/logos/next-js.svg' },
     { name: 'TypeScript', img: 'https://cdn.worldvectorlogo.com/logos/typescript.svg' },
@@ -11,8 +11,8 @@ const Technology2 = () => {
 
   const backend = [
     { name: 'Node.js', img: 'https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg' },
-    { name: 'PostgreSQL', img: 'https://cdn.worldvectorlogo.com/logos/postgresql.svg' },
-    { name: 'Redis', img: '/images/technologies/redis.svg' },
+    { name: 'PostgreSQL', img: 'https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg' },
+    { name: 'Redis', img: '/img/redis_generated.jpg' },
     { name: 'Docker', img: 'https://cdn.worldvectorlogo.com/logos/docker-4.svg' },
   ];
 

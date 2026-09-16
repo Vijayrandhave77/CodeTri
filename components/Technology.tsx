@@ -8,21 +8,21 @@ const Technology = () => {
     // TOP
     {
       name: "React",
-      logo: "https://cdn.worldvectorlogo.com/logos/react-2.svg",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
       style: { top: "4%", left: "46%" },
     },
 
     // TOP RIGHT
     {
       name: "JavaScript",
-      logo: "https://cdn.worldvectorlogo.com/logos/logo-javascript.svg",
+      logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
       style: { top: "14%", right: "22%" },
     },
 
     // RIGHT
     {
       name: "Figma",
-      logo: "https://cdn.worldvectorlogo.com/logos/figma-1.svg",
+      logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg",
       style: { top: "34%", right: "10%" },
     },
 
@@ -74,6 +74,18 @@ const Technology = () => {
       name: "Node.js",
       logo: "https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg",
       style: { top: "28%", left: "30%" },
+    },
+    // INNER RIGHT
+    {
+      name: "PostgreSQL",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg",
+      style: { top: "28%", right: "30%" },
+    },
+    // INNER BOTTOM
+    {
+      name: "Redis",
+      logo: "/img/redis_generated.jpg",
+      style: { bottom: "25%", right: "35%" },
     },
   ];
 

@@ -11,7 +11,8 @@ import {
   FiPlus,
   FiTrash2,
   FiHelpCircle,
-  FiStar
+  FiStar,
+  FiLayout
 } from "react-icons/fi";
 import Link from "next/link";
 import Image from "next/image";
@@ -29,14 +30,18 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   // Open menus based on current path on initial load
   const [blogOpen, setBlogOpen] = useState(false);
   const [portfolioOpen, setPortfolioOpen] = useState(false);
+  const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [crmOpen, setCrmOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(false);
   const [testimonialsOpen, setTestimonialsOpen] = useState(false);
 
   useEffect(() => {
     if (pathname.includes('/admin/blogs')) setBlogOpen(true);
     if (pathname.includes('/admin/portfolio')) setPortfolioOpen(true);
+    if (pathname.includes('/admin/case-studies')) setCaseStudiesOpen(true);
     if (pathname.includes('/admin/contact')) setContactOpen(true);
+    if (pathname.includes('/admin/crm')) setCrmOpen(true);
     if (pathname.includes('/admin/faq')) setFaqOpen(true);
     if (pathname.includes('/admin/testimonials')) setTestimonialsOpen(true);
   }, [pathname]);
@@ -176,6 +181,70 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <div className={getSubmenuItemClasses(pathname === "/admin/portfolio/trash", true)}>
                   <FiTrash2 size={14} />
                   Trash
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* Case Studies */}
+          <div className="mb-1">
+            <div onClick={() => setCaseStudiesOpen(!caseStudiesOpen)} className={getMenuItemClasses(false, caseStudiesOpen)}>
+              <FiBriefcase size={18} className={caseStudiesOpen ? "text-[#4DB7FF]" : "text-blue-300"} />
+              <span>Case Studies</span>
+              <span className="ml-auto transition-transform duration-200">
+                {caseStudiesOpen ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
+              </span>
+            </div>
+
+            <div className={getSubmenuWrapperClasses(caseStudiesOpen)}>
+              <Link href="/admin/case-studies" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/case-studies")}>
+                  <FiFileText size={14} />
+                  View All
+                </div>
+              </Link>
+              <Link href="/admin/case-studies/create" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/case-studies/create")}>
+                  <FiPlus size={14} />
+                  Add Case Study
+                </div>
+              </Link>
+              <Link href="/admin/case-studies/trash" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/case-studies/trash", true)}>
+                  <FiTrash2 size={14} />
+                  Trash
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* CRM */}
+          <div className="mb-1">
+            <div onClick={() => setCrmOpen(!crmOpen)} className={getMenuItemClasses(false, crmOpen)}>
+              <FiLayout size={18} className={crmOpen ? "text-[#4DB7FF]" : "text-blue-300"} />
+              <span>CRM</span>
+              <span className="ml-auto transition-transform duration-200">
+                {crmOpen ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
+              </span>
+            </div>
+
+            <div className={getSubmenuWrapperClasses(crmOpen)}>
+              <Link href="/admin/crm" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/crm")}>
+                  <FiLayout size={14} />
+                  Kanban Board
+                </div>
+              </Link>
+              <Link href="/admin/crm/search" className="block">
+                <div className={getSubmenuItemClasses(pathname.includes("/admin/crm/search"))}>
+                  <FiFileText size={14} />
+                  Lead Search
+                </div>
+              </Link>
+              <Link href="/admin/crm/ai-chat" className="block">
+                <div className={getSubmenuItemClasses(pathname === "/admin/crm/ai-chat")}>
+                  <FiStar size={14} />
+                  AI Assistant
                 </div>
               </Link>
             </div>
