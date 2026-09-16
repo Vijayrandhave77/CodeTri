@@ -141,6 +141,14 @@ const MobileMenu = () => {
           </Link>
           <Link
             onClick={() => setOpen(false)}
+            href="/partner"
+            className="flex items-center gap-3 hover:text-[#064268] transition-colors text-red-500"
+          >
+            <FiUsers className="text-xl" />
+            Hire Us
+          </Link>
+          <Link
+            onClick={() => setOpen(false)}
             href="/blog"
             className="flex items-center gap-3 hover:text-[#064268] transition-colors"
           >
