@@ -73,6 +73,7 @@ export async function PUT(
     
     // Extract fields
     const name = formData.get("name") as string;
+    const slugInput = formData.get("slug") as string;
     const shortDescription = formData.get("shortDescription") as string;
     const projectUrl = formData.get("projectUrl") as string;
     const image = formData.get("image") as File | null;
@@ -80,6 +81,7 @@ export async function PUT(
 
     let updateData: any = {};
     if (name) updateData.name = name;
+    if (slugInput) updateData.slug = slugInput;
     if (shortDescription) updateData.shortDescription = shortDescription;
     if (projectUrl) updateData.projectUrl = projectUrl;
 

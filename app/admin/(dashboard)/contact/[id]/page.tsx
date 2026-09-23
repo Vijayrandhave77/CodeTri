@@ -89,7 +89,7 @@ export default function ContactDetailPage({ params }: { params: Promise<{ id: st
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <button
           onClick={() => router.push("/admin/contact")}
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors bg-white px-4 py-2 border border-gray-200 rounded-lg shadow-sm font-medium text-sm"
+          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors bg-white px-4 py-2 border border-gray-200 rounded-lg font-medium text-sm"
         >
           <FiArrowLeft size={16} /> Back to Inquiries
         </button>
@@ -97,13 +97,13 @@ export default function ContactDetailPage({ params }: { params: Promise<{ id: st
         <div className="flex items-center gap-3">
           <a
             href={`mailto:${inquiry.email}?subject=Reply to your inquiry`}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-medium shadow-sm transition-colors"
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-medium transition-colors"
           >
             <FiMail size={16} /> Reply via Email
           </a>
           <button
             onClick={handleDelete}
-            className="flex items-center gap-2 bg-white text-red-600 border border-red-200 hover:bg-red-50 px-4 py-2 rounded-lg shadow-sm transition-colors text-sm font-medium"
+            className="flex items-center gap-2 bg-white text-red-600 border border-red-200 hover:bg-red-50 px-4 py-2 rounded-lg transition-colors text-sm font-medium"
           >
             <FiTrash2 size={16} /> Trash
           </button>
@@ -111,7 +111,7 @@ export default function ContactDetailPage({ params }: { params: Promise<{ id: st
       </div>
 
       {/* Email-style Container */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
 
         {/* Email Header */}
         <div className="p-6 md:p-8 border-b border-gray-100 bg-[#fefefe]">
@@ -122,7 +122,7 @@ export default function ContactDetailPage({ params }: { params: Promise<{ id: st
 
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold text-lg shadow-inner shrink-0 mt-1">
+              <div className="w-12 h-12 bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold text-lg shrink-0 mt-1">
                 {initials}
               </div>
               <div className="flex flex-col">

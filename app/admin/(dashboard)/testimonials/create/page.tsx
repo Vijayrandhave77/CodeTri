@@ -85,7 +85,7 @@ export default function CreateTestimonialPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div className="lg:col-span-2 space-y-6">
                         {/* Main Details */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Client Details
                             </div>
@@ -114,7 +114,7 @@ export default function CreateTestimonialPage() {
                         </div>
 
                         {/* Feedback Description */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Feedback Description
                             </div>
@@ -137,7 +137,7 @@ export default function CreateTestimonialPage() {
                     {/* RIGHT SIDE */}
                     <div className="space-y-6">
                         {/* Publish Action */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Publish
                             </div>
@@ -162,7 +162,7 @@ export default function CreateTestimonialPage() {
                         </div>
 
                         {/* Client Photo Area */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Client Photo
                             </div>
@@ -175,7 +175,7 @@ export default function CreateTestimonialPage() {
                                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                                     />
                                     {imagePreview ? (
-                                        <div className="relative w-32 h-32 rounded-full overflow-hidden shadow-sm">
+                                        <div className="relative w-32 h-32 rounded-full overflow-hidden">
                                             <Image src={imagePreview} alt="Preview" fill className="object-cover" />
                                         </div>
                                     ) : (

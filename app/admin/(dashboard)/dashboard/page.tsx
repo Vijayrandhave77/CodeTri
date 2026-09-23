@@ -4,6 +4,8 @@ import Card from "../../components/Card";
 import { useEffect, useState } from "react";
 import BasicProvider from "@/utils/BasicProvider";
 
+import { FiFileText, FiImage, FiMail, FiActivity } from "react-icons/fi";
+
 export default function DashboardPage() {
   const [stats, setStats] = useState({ blogs: 0, portfolio: 0, contacts: 0 });
   const [recentContacts, setRecentContacts] = useState<any[]>([]);
@@ -40,18 +42,14 @@ export default function DashboardPage() {
     <div className="space-y-10 pb-10">
       <div className="flex flex-col gap-1">
         <h2 className="text-3xl font-extrabold text-[#064268] tracking-tight">Dashboard Overview</h2>
-        <div className="flex items-center gap-3">
-          <span className="flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
-          <p className="text-gray-500 text-sm font-medium">Welcome back, Administrator. Systems are running smoothly.</p>
-        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-        <Card title="Total Blogs" value={stats.blogs} />
-        <Card title="Portfolio Items" value={stats.portfolio} />
-        <Card title="Contact Messages" value={stats.contacts} />
+        <Card title="Total Blogs" value={stats.blogs} icon={<FiFileText size={20} />} />
+        <Card title="Portfolio Items" value={stats.portfolio} icon={<FiImage size={20} />} />
+        <Card title="Contact Messages" value={stats.contacts} icon={<FiMail size={20} />} />
         {/* Added a placeholder for visitor metrics to balance the grid if needed, or just keep 3 */}
-        <Card title="System Performance" value="98%" />
+        <Card title="System Performance" value="98%" icon={<FiActivity size={20} />} />
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-10">
@@ -61,7 +59,6 @@ export default function DashboardPage() {
               <div className="w-1.5 h-6 bg-[#4DB7FF] rounded-full"></div>
               Recent Inquiries
             </h3>
-            <span className="bg-blue-50 text-blue-600 text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-widest border border-blue-100 shadow-sm">Real-time</span>
           </div>
           
           <div className="admin-table-container">
@@ -99,7 +96,6 @@ export default function DashboardPage() {
               <div className="w-1.5 h-6 bg-emerald-400 rounded-full"></div>
               Recent Portfolio
             </h3>
-            <span className="bg-emerald-50 text-emerald-600 text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-widest border border-emerald-100 shadow-sm">Syncing</span>
           </div>
           
           <div className="admin-table-container">

@@ -1,4 +1,4 @@
-import CommonBanner from "@/components/about-us/CommonBanner";
+ import CommonBanner from "@/components/about-us/CommonBanner";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Pagination from "@/components/Common/Pagination";
@@ -45,7 +45,11 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
             <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6">
               Empowering Businesses with <span className="text-[#4DB7FF]">Digital Solutions</span>
             </h2>
-            <div className="w-24 h-1 bg-[#4DB7FF] mx-auto rounded-full" />
+            <div className="w-24 h-1 bg-[#4DB7FF] mx-auto rounded-full mb-8" />
+            <Link href="/case-studies" className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-[#064268] to-[#064268] rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 gap-2">
+              View Detailed Case Studies
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -66,9 +70,7 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
                 </div>
 
                 <Link
-                  href={item.projectUrl || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={item.slug ? `/case-studies/${item.slug}` : "#"}
                   className="block relative aspect-[4/3] overflow-hidden bg-gray-100"
                 >
                   <Image
@@ -101,17 +103,13 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
 
                   <div className="mt-8 pt-6 border-t border-gray-100 flex items-center justify-between">
                     <Link
-                      href={item.projectUrl || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={item.slug ? `/case-studies/${item.slug}` : "#"}
                       className="text-[#064268] font-bold text-sm tracking-widest uppercase hover:text-[#4DB7FF] transition-colors"
                     >
-                      SEE EXPERIENCE
+                      VIEW CASE STUDY
                     </Link>
                     <Link
-                      href={item.projectUrl || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={item.slug ? `/case-studies/${item.slug}` : "#"}
                       className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all"
                     >
                       <ArrowUpRight className="w-4 h-4" />

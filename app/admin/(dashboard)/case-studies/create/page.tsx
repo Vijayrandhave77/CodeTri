@@ -113,7 +113,7 @@ export default function CreateCaseStudyPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           {/* Main Details */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Main Details of Case Study
             </div>
@@ -199,7 +199,7 @@ export default function CreateCaseStudyPage() {
           </div>
 
           {/* Deep Dive Sections */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               The Challenge & Solution
             </div>
@@ -239,7 +239,7 @@ export default function CreateCaseStudyPage() {
         {/* RIGHT SIDE */}
         <div className="space-y-6">
           {/* Publish Action */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Publish
             </div>
@@ -257,7 +257,7 @@ export default function CreateCaseStudyPage() {
           </div>
 
           {/* Featured Image */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Featured Image <span className="text-red-500">*</span>
             </div>
@@ -285,7 +285,7 @@ export default function CreateCaseStudyPage() {
                   <button
                     type="button"
                     onClick={() => setFeaturedImage(null)}
-                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm hover:bg-red-600"
+                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-600"
                   >
                     Remove
                   </button>
@@ -295,7 +295,7 @@ export default function CreateCaseStudyPage() {
           </div>
 
           {/* Meta Data & Results */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
              <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Metadata & Stats
             </div>

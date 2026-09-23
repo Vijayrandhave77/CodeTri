@@ -123,12 +123,26 @@ function FaqPageContent() {
         <div className="space-y-6">
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div className="mb-2">
+                
+                {/* Left Side: Nav and Actions */}
+                <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                     <PageHeaderNav options={faqNavOptions} />
+                    
+                    <a href="/admin/faq/create" className="admin-btn flex items-center gap-2 py-1.5 px-3">
+                        <FiPlus size={14} />
+                        <span>Create FAQ</span>
+                    </a>
+
+                    {selected.length > 0 && (
+                        <button onClick={handleBulkDelete} className="admin-btn-danger flex items-center gap-2 py-1.5 px-3">
+                            <FiTrash2 size={14} />
+                            <span>Delete Selected ({selected.length})</span>
+                        </button>
+                    )}
                 </div>
 
+                {/* Right Side: Search */}
                 <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-                    {/* Search */}
                     <div className="relative w-full sm:w-64">
                         <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                         <input
@@ -136,33 +150,19 @@ function FaqPageContent() {
                             placeholder="Search FAQs"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                            className="admin-input pl-9"
                         />
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                        {selected.length > 0 && (
-                            <button onClick={handleBulkDelete} className="admin-btn-danger flex items-center gap-2 py-1.5 px-3">
-                                <FiTrash2 size={14} />
-                                <span>Delete Selected ({selected.length})</span>
-                            </button>
-                        )}
-
-                        <a href="/admin/faq/create" className="admin-btn flex items-center gap-2 py-1.5 px-3">
-                            <FiPlus size={14} />
-                            <span>Create FAQ</span>
-                        </a>
                     </div>
                 </div>
             </div>
 
             {/* Table */}
-            <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+            <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-200">
-                        <thead className="bg-[#fcfdfd]">
+                        <thead className="bg-[#064268]">
                             <tr>
-                                <th className="px-5 py-4 w-12 text-center border-b border-gray-200">
+                                <th className="px-5 py-4 w-12 text-center border-b border-[#042a42]">
                                     <div className="flex items-center justify-center">
                                         <input
                                             type="checkbox"
@@ -172,11 +172,11 @@ function FaqPageContent() {
                                         />
                                     </div>
                                 </th>
-                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Title</th>
-                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Slug</th>
-                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Type</th>
-                                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Date</th>
-                                <th className="px-5 py-4 text-center text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Actions</th>
+                                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Title</th>
+                                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Slug</th>
+                                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Type</th>
+                                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Date</th>
+                                <th className="px-5 py-4 text-center text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Actions</th>
                             </tr>
                         </thead>
 

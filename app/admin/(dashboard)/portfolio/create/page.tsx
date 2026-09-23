@@ -75,7 +75,7 @@ export default function CreatePortfolioPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           {/* Main Details */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Main Details of Portfolio
             </div>
@@ -131,7 +131,7 @@ export default function CreatePortfolioPage() {
         {/* RIGHT SIDE */}
         <div className="space-y-6">
           {/* Publish Action */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Publish
             </div>
@@ -156,7 +156,7 @@ export default function CreatePortfolioPage() {
           </div>
 
           {/* Featured Image */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Featured Image
             </div>
@@ -184,7 +184,7 @@ export default function CreatePortfolioPage() {
                   <button
                     type="button"
                     onClick={() => setFeaturedImage(null)}
-                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm hover:bg-red-600"
+                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-600"
                   >
                     Remove
                   </button>

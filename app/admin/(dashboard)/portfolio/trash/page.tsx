@@ -205,12 +205,12 @@ function PortfolioTrashPageContent() {
         </div>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-[#fcfdfd]">
+            <thead className="bg-[#064268]">
               <tr>
-                <th className="px-5 py-4 w-12 text-center border-b border-gray-200">
+                <th className="px-5 py-4 w-12 text-center border-b border-[#042a42]">
                   <div className="flex items-center justify-center">
                     <input
                       type="checkbox"
@@ -220,9 +220,9 @@ function PortfolioTrashPageContent() {
                     />
                   </div>
                 </th>
-                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Title</th>
-                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Deleted Date</th>
-                <th className="px-5 py-4 text-center text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Actions</th>
+                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Title</th>
+                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Deleted Date</th>
+                <th className="px-5 py-4 text-center text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Actions</th>
               </tr>
             </thead>
 

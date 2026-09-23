@@ -29,7 +29,7 @@ export default function PageHeaderNav({ options, currentHref }: PageHeaderNavPro
             <select
                 value={selectedValue}
                 onChange={handleChange}
-                className="appearance-none bg-white border border-gray-200 hover:border-gray-300 px-4 py-2 pr-10 rounded-lg text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-sm"
+                className="appearance-none bg-white border border-gray-200 hover:border-gray-300 px-4 py-2 pr-10 rounded-lg text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all"
             >
                 {options.map((option) => (
                     <option key={option.href} value={option.href} className="text-sm font-medium text-gray-700">

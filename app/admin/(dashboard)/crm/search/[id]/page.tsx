@@ -236,23 +236,23 @@ export default function LeadDetailsPage() {
     <div className="space-y-8 pb-10">
       {/* Header */}
       <div className="flex items-center gap-5">
-        <Link href="/admin/crm/search" className="p-3 bg-white border border-gray-100 hover:bg-gray-50 rounded-xl transition-all shadow-sm group">
+        <Link href="/admin/crm/search" className="p-3 bg-white border border-gray-100 hover:bg-gray-50 rounded-xl transition-all group">
           <ArrowLeft className="w-5 h-5 text-[#064268] group-hover:-translate-x-1 transition-transform" />
         </Link>
         <div className="flex flex-col gap-1">
           <h2 className="text-3xl font-extrabold text-[#064268] tracking-tight">{b.name}</h2>
           <div className="flex items-center gap-3">
-            <span className="flex h-2 w-2 rounded-full bg-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.5)]"></span>
+            <span className="flex h-2 w-2 rounded-full bg-indigo-500 -[0_0_10px_rgba(99,102,241,0.5)]"></span>
             <p className="text-gray-500 text-sm font-medium">{b.industry} • {b.city}</p>
           </div>
         </div>
         <div className="ml-auto flex items-center gap-3">
           {analysis && (
-            <span className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm ${analysis.opportunityScore > 75 ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : analysis.opportunityScore > 40 ? 'bg-yellow-50 text-yellow-600 border border-yellow-200' : 'bg-red-50 text-red-600 border border-red-200'}`}>
+            <span className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest ${analysis.opportunityScore > 75 ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : analysis.opportunityScore > 40 ? 'bg-yellow-50 text-yellow-600 border border-yellow-200' : 'bg-red-50 text-red-600 border border-red-200'}`}>
               Score: {analysis.opportunityScore}
             </span>
           )}
-          <span className="bg-[#4DB7FF]/10 text-[#4DB7FF] border border-[#4DB7FF]/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm">
+          <span className="bg-[#4DB7FF]/10 text-[#4DB7FF] border border-[#4DB7FF]/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
             {lead.status}
           </span>
         </div>
@@ -262,7 +262,7 @@ export default function LeadDetailsPage() {
         
         {/* Left Col - Info */}
         <div className="space-y-6">
-          <div className="bg-white/80 backdrop-blur-xl p-6 rounded-2xl border border-gray-100/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <div className="bg-white p-6 rounded-2xl border border-gray-100/50 -[0_8px_30px_rgb(0,0,0,0.04)]">
             <h3 className="text-xl font-bold text-[#064268] flex items-center gap-3 mb-6">
               <div className="w-1.5 h-6 bg-[#4DB7FF] rounded-full"></div>
               Business Info
@@ -289,19 +289,19 @@ export default function LeadDetailsPage() {
         </div>
 
         {/* Right Col - Tabs */}
-        <div className="lg:col-span-2 bg-white/80 backdrop-blur-xl rounded-2xl border border-gray-100/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col h-[600px] overflow-hidden">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-gray-100/50 -[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col h-[600px] overflow-hidden">
           {/* Tab Headers */}
           <div className="flex border-b border-gray-100 bg-gray-50/30 px-2 pt-2">
-            <button onClick={() => setActiveTab('tasks')} className={`px-6 py-4 font-bold text-sm rounded-t-xl transition-all ${activeTab === 'tasks' ? 'bg-white text-[#064268] shadow-[0_-4px_10px_rgba(0,0,0,0.02)]' : 'text-gray-400 hover:text-[#064268] hover:bg-white/50'}`}>
+            <button onClick={() => setActiveTab('tasks')} className={`px-6 py-4 font-bold text-sm rounded-t-xl transition-all ${activeTab === 'tasks' ? 'bg-white text-[#064268] -[0_-4px_10px_rgba(0,0,0,0.02)]' : 'text-gray-400 hover:text-[#064268] hover:bg-white/50'}`}>
               Tasks <span className="ml-2 bg-[#064268] text-white px-2 py-0.5 rounded-full text-[10px]">{tasks?.length || 0}</span>
             </button>
-            <button onClick={() => setActiveTab('activities')} className={`px-6 py-4 font-bold text-sm rounded-t-xl transition-all ${activeTab === 'activities' ? 'bg-white text-[#064268] shadow-[0_-4px_10px_rgba(0,0,0,0.02)]' : 'text-gray-400 hover:text-[#064268] hover:bg-white/50'}`}>
+            <button onClick={() => setActiveTab('activities')} className={`px-6 py-4 font-bold text-sm rounded-t-xl transition-all ${activeTab === 'activities' ? 'bg-white text-[#064268] -[0_-4px_10px_rgba(0,0,0,0.02)]' : 'text-gray-400 hover:text-[#064268] hover:bg-white/50'}`}>
               Timeline
             </button>
-            <button onClick={() => setActiveTab('audit')} className={`px-6 py-4 font-bold text-sm rounded-t-xl transition-all flex items-center gap-2 ${activeTab === 'audit' ? 'bg-white text-indigo-500 shadow-[0_-4px_10px_rgba(0,0,0,0.02)]' : 'text-gray-400 hover:text-indigo-500 hover:bg-white/50'}`}>
+            <button onClick={() => setActiveTab('audit')} className={`px-6 py-4 font-bold text-sm rounded-t-xl transition-all flex items-center gap-2 ${activeTab === 'audit' ? 'bg-white text-indigo-500 -[0_-4px_10px_rgba(0,0,0,0.02)]' : 'text-gray-400 hover:text-indigo-500 hover:bg-white/50'}`}>
               AI Audit
             </button>
-            <button onClick={() => setActiveTab('ai')} className={`px-6 py-4 font-bold text-sm rounded-t-xl transition-all flex items-center gap-2 ${activeTab === 'ai' ? 'bg-white text-[#4DB7FF] shadow-[0_-4px_10px_rgba(0,0,0,0.02)]' : 'text-gray-400 hover:text-[#4DB7FF] hover:bg-white/50'}`}>
+            <button onClick={() => setActiveTab('ai')} className={`px-6 py-4 font-bold text-sm rounded-t-xl transition-all flex items-center gap-2 ${activeTab === 'ai' ? 'bg-white text-[#4DB7FF] -[0_-4px_10px_rgba(0,0,0,0.02)]' : 'text-gray-400 hover:text-[#4DB7FF] hover:bg-white/50'}`}>
               <Sparkles size={16}/> AI Outreach
             </button>
           </div>
@@ -319,7 +319,7 @@ export default function LeadDetailsPage() {
                     placeholder="Enter a new task..." 
                     className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#064268]/20 focus:border-[#064268] transition-all" 
                   />
-                  <button type="submit" className="bg-[#064268] text-white px-6 py-3 rounded-xl text-sm font-bold shadow-md hover:bg-[#0a5a8c] transition-all">
+                  <button type="submit" className="bg-[#064268] text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-[#0a5a8c] transition-all">
                     Add Task
                   </button>
                 </form>
@@ -346,10 +346,10 @@ export default function LeadDetailsPage() {
               <div className="space-y-6 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-[#4DB7FF]/30 before:to-transparent">
                 {activities?.map((a: any) => (
                   <div key={a._id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#064268] text-white shadow-lg shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                    <div className="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#064268] text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
                       <Clock size={18} />
                     </div>
-                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] p-5 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] p-5 rounded-2xl border border-gray-100 bg-white hover: transition-">
                       <div className="flex items-center justify-between mb-2">
                         <span className="font-bold text-[#4DB7FF] text-xs uppercase tracking-widest">{a.type.replace('_', ' ')}</span>
                         <time className="text-xs font-semibold text-gray-400">{new Date(a.createdAt).toLocaleDateString()}</time>
@@ -372,7 +372,7 @@ export default function LeadDetailsPage() {
                   <button 
                     disabled={scanningWebsite}
                     onClick={handleRunAudit}
-                    className="px-5 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl flex items-center gap-2 transition-all shadow-md shadow-indigo-500/20 disabled:opacity-50 text-sm"
+                    className="px-5 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl flex items-center gap-2 transition-all -indigo-500/20 disabled:opacity-50 text-sm"
                   >
                     <span>{scanningWebsite ? 'Auditing with Gemini...' : 'Run AI Website Audit'}</span>
                   </button>
@@ -381,12 +381,12 @@ export default function LeadDetailsPage() {
                 {analysis ? (
                   <div className="space-y-8">
                     <div className="flex flex-col md:flex-row gap-6">
-                      <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm flex flex-col items-center justify-center text-center w-full md:w-1/3 relative overflow-hidden">
+                      <div className="bg-white border border-gray-100 rounded-2xl p-6 flex flex-col items-center justify-center text-center w-full md:w-1/3 relative overflow-hidden">
                         <div className="text-4xl font-extrabold text-[#064268] mb-1">{analysis.opportunityScore}</div>
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Opportunity Score</span>
                         <div className={`absolute bottom-0 left-0 w-full h-1.5 ${analysis.opportunityScore > 75 ? 'bg-emerald-500' : analysis.opportunityScore > 40 ? 'bg-yellow-500' : 'bg-red-500'}`}></div>
                       </div>
-                      <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm flex-1">
+                      <div className="bg-white border border-gray-100 rounded-2xl p-6 flex-1">
                         <h4 className="font-bold text-sm text-[#064268] mb-3 uppercase tracking-wider">Audit Summary & Opportunities</h4>
                         <ul className="list-disc pl-5 space-y-2 text-gray-600 text-sm font-medium">
                           {analysis.reasons?.map((r: string, i: number) => <li key={i}>{r}</li>)}
@@ -400,19 +400,19 @@ export default function LeadDetailsPage() {
                     </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      <div className="bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
+                      <div className="bg-white border border-gray-100 p-4 rounded-xl">
                         <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-1">Mobile Responsive</p>
                         <p className="font-bold text-[#064268]">{analysis.mobileResponsive ? 'Yes' : 'No'}</p>
                       </div>
-                      <div className="bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
+                      <div className="bg-white border border-gray-100 p-4 rounded-xl">
                         <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-1">SEO Score</p>
                         <p className="font-bold text-[#064268]">{analysis.seoScore}/100</p>
                       </div>
-                      <div className="bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
+                      <div className="bg-white border border-gray-100 p-4 rounded-xl">
                         <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-1">Speed</p>
                         <p className="font-bold text-[#064268]">{analysis.loadingSpeed}</p>
                       </div>
-                      <div className="bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
+                      <div className="bg-white border border-gray-100 p-4 rounded-xl">
                         <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-1">SSL Certificate</p>
                         <p className="font-bold text-[#064268]">{analysis.sslCertificate ? 'Valid' : 'Missing'}</p>
                       </div>
@@ -436,13 +436,13 @@ export default function LeadDetailsPage() {
                   <div className="flex items-center gap-3 bg-gray-100 p-1.5 rounded-xl">
                     <button 
                       onClick={() => setActiveChannel('email')}
-                      className={`px-6 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${activeChannel === 'email' ? 'bg-white text-[#064268] shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                      className={`px-6 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${activeChannel === 'email' ? 'bg-white text-[#064268] ' : 'text-gray-500 hover:text-gray-700'}`}
                     >
                       <Mail size={16} /> Email
                     </button>
                     <button 
                       onClick={() => setActiveChannel('whatsapp')}
-                      className={`px-6 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${activeChannel === 'whatsapp' ? 'bg-emerald-500 text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                      className={`px-6 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${activeChannel === 'whatsapp' ? 'bg-emerald-500 text-white ' : 'text-gray-500 hover:text-gray-700'}`}
                     >
                       <MessageCircle size={16} /> WhatsApp
                     </button>
@@ -451,7 +451,7 @@ export default function LeadDetailsPage() {
 
                 {activeChannel === 'email' && (
                   <div className="space-y-8 animate-in fade-in duration-300">
-                    <div className="relative overflow-hidden bg-gradient-to-br from-[#064268] to-[#0a5a8c] rounded-2xl p-8 text-white text-center shadow-xl">
+                    <div className="relative overflow-hidden bg-gradient-to-br from-[#064268] to-[#0a5a8c] rounded-2xl p-8 text-white text-center">
                       <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white/5 blur-3xl"></div>
                       <Sparkles className="w-10 h-10 mx-auto mb-4 text-[#4DB7FF]" />
                       <h3 className="font-extrabold text-2xl tracking-tight">AI Email Generator</h3>
@@ -485,14 +485,14 @@ export default function LeadDetailsPage() {
                       <button 
                         onClick={handleGenerateEmail} 
                         disabled={generating}
-                        className="bg-[#4DB7FF] text-[#064268] font-extrabold px-8 py-3.5 rounded-xl shadow-[0_0_20px_rgba(77,183,255,0.4)] hover:shadow-[0_0_30px_rgba(77,183,255,0.6)] hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:hover:translate-y-0 flex items-center justify-center mx-auto gap-2"
+                        className="bg-[#4DB7FF] text-[#064268] font-extrabold px-8 py-3.5 rounded-xl -[0_0_20px_rgba(77,183,255,0.4)] hover:-[0_0_30px_rgba(77,183,255,0.6)] hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:hover:translate-y-0 flex items-center justify-center mx-auto gap-2"
                       >
                         {generating ? 'Drafting with Gemini...' : 'Generate AI Email'}
                       </button>
                     </div>
 
                     {(emailSubject || emailBody) && (
-                      <div className="border border-gray-100 rounded-2xl p-6 bg-gray-50/50 space-y-5 shadow-sm">
+                      <div className="border border-gray-100 rounded-2xl p-6 bg-gray-50/50 space-y-5">
                         <div>
                           <label className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5 block">Subject</label>
                           <input type="text" value={emailSubject} onChange={e => setEmailSubject(e.target.value)} className="w-full p-3 border border-gray-200 rounded-xl bg-white text-sm font-semibold text-[#064268] focus:outline-none focus:ring-2 focus:ring-[#4DB7FF]/50 focus:border-[#4DB7FF] transition-all" />
@@ -504,7 +504,7 @@ export default function LeadDetailsPage() {
                         <button 
                           onClick={handleSendEmail}
                           disabled={sendingEmail}
-                          className="w-full bg-blue-600 text-white font-extrabold py-3.5 rounded-xl hover:bg-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-blue-500/20"
+                          className="w-full bg-blue-600 text-white font-extrabold py-3.5 rounded-xl hover:bg-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-50 -blue-500/20"
                         >
                           <Mail size={18} /> {sendingEmail ? 'Transmitting Email...' : 'Send Live Email'}
                         </button>
@@ -542,14 +542,14 @@ export default function LeadDetailsPage() {
                       <button 
                         disabled={generatingWhatsapp}
                         onClick={handleGenerateWhatsapp}
-                        className="w-full py-3.5 bg-[#064268] hover:bg-[#0a5a8c] text-white font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                        className="w-full py-3.5 bg-[#064268] hover:bg-[#0a5a8c] text-white font-extrabold rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                       >
                         {generatingWhatsapp ? 'Generating Pitch...' : 'Generate AI WhatsApp Pitch'}
                       </button>
                     </div>
 
                     {generatedWhatsapp && (
-                      <div className="border border-emerald-100 rounded-2xl p-6 bg-emerald-50/30 space-y-5 shadow-sm">
+                      <div className="border border-emerald-100 rounded-2xl p-6 bg-emerald-50/30 space-y-5">
                         <div>
                           <label className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 block">Generated Pitch</label>
                           <textarea
@@ -568,7 +568,7 @@ export default function LeadDetailsPage() {
                           <button 
                             disabled={loggingWhatsapp}
                             onClick={handleLaunchWhatsapp}
-                            className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold rounded-xl text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                            className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold rounded-xl text-sm -emerald-500/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                           >
                             <MessageCircle size={18} />
                             <span>{loggingWhatsapp ? 'Opening WhatsApp...' : 'Start WhatsApp Chat'}</span>

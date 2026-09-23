@@ -124,15 +124,30 @@ function BlogsPageContent() {
 
   return (
     <div className="space-y-6">
-      <div className="mb-2">
-        <PageHeaderNav options={blogNavOptions} />
-      </div>
-
       {/* Filters and Actions Bar */}
-      <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        
+        {/* Left Side: Nav and Actions */}
+        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <PageHeaderNav options={blogNavOptions} />
+          
+          <a href="/admin/blogs/create" className="admin-btn flex items-center gap-2">
+            <FiPlus size={16} />
+            <span>Create Blog</span>
+          </a>
 
-        <div className="flex flex-col sm:flex-row items-center gap-3 w-full xl:w-auto">
-          {/* Search */}
+          {selected.length > 0 && (
+            <button
+              onClick={handleBulkDelete}
+              className="admin-btn-danger flex items-center gap-2"
+            >
+              <FiTrash2 size={16} /> Delete ({selected.length})
+            </button>
+          )}
+        </div>
+
+        {/* Right Side: Search */}
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
           <div className="relative w-full sm:w-64">
             <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
@@ -140,34 +155,19 @@ function BlogsPageContent() {
               placeholder="Search Blogs"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="admin-input pl-9"
             />
           </div>
-        </div>
-
-        <div className="flex items-center gap-3 w-full xl:w-auto mt-2 xl:mt-0 justify-end">
-          {selected.length > 0 && (
-            <button
-              onClick={handleBulkDelete}
-              className="px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg text-sm font-medium hover:bg-red-100 flex items-center gap-2 transition-colors whitespace-nowrap"
-            >
-              <FiTrash2 size={16} /> Delete ({selected.length})
-            </button>
-          )}
-
-          <a href="/admin/blogs/create" className="px-5 py-2 bg-[#8bc751] hover:bg-[#7ab541] focus:ring-2 focus:ring-[#8bc751]/50 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap shadow-sm">
-            Create Blog
-          </a>
         </div>
       </div>
 
       {/* Table Container */}
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-[#fcfdfd]">
+            <thead className="bg-[#064268]">
               <tr>
-                <th className="px-5 py-4 w-12 text-center border-b border-gray-200">
+                <th className="px-5 py-4 w-12 text-center border-b border-[#042a42]">
                   <div className="flex items-center justify-center">
                     <input
                       type="checkbox"
@@ -177,12 +177,12 @@ function BlogsPageContent() {
                     />
                   </div>
                 </th>
-                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Blog Title</th>
-                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Category</th>
-                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Tags</th>
-                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Submission Date</th>
-                <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Status</th>
-                <th className="px-5 py-4 text-center text-xs font-semibold text-gray-500 tracking-wider border-b border-gray-200">Actions</th>
+                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Blog Title</th>
+                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Category</th>
+                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Tags</th>
+                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Submission Date</th>
+                <th className="px-5 py-4 text-left text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Status</th>
+                <th className="px-5 py-4 text-center text-xs font-semibold text-white tracking-wider border-b border-[#042a42]">Actions</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-100">

@@ -105,7 +105,7 @@ export default function EditTestimonialPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div className="lg:col-span-2 space-y-6">
                         {/* Main Details */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Client Details
                             </div>
@@ -134,7 +134,7 @@ export default function EditTestimonialPage() {
                         </div>
 
                         {/* Feedback Description */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Feedback Description
                             </div>
@@ -157,7 +157,7 @@ export default function EditTestimonialPage() {
                     {/* RIGHT SIDE */}
                     <div className="space-y-6">
                         {/* Publish Action */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Update
                             </div>
@@ -182,14 +182,14 @@ export default function EditTestimonialPage() {
                         </div>
 
                         {/* Client Photo Area */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Client Photo
                             </div>
                             <div className="p-4">
                                 <label className="border-2 border-dashed border-gray-300 rounded p-6 flex flex-col items-center justify-center text-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer relative" style={{ minHeight: '180px' }}>
                                     {imagePreview ? (
-                                        <div className="relative w-32 h-32 rounded-full overflow-hidden shadow-sm">
+                                        <div className="relative w-32 h-32 rounded-full overflow-hidden">
                                             <Image src={imagePreview} alt="Preview" fill className="object-cover" />
                                             <button
                                                 type="button"

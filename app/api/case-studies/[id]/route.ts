@@ -37,6 +37,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
 
     const formData = await req.formData();
     const name = formData.get("name") as string;
+    const slugInput = formData.get("slug") as string;
     const industry = formData.get("industry") as string;
     const shortDescription = formData.get("shortDescription") as string;
     const projectOverview = formData.get("projectOverview") as string;
@@ -56,6 +57,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
       solution,
       liveUrl,
     };
+    if (slugInput) updateData.slug = slugInput;
 
     if (resultsRaw) {
         try { updateData.results = JSON.parse(resultsRaw); } catch(e) {}

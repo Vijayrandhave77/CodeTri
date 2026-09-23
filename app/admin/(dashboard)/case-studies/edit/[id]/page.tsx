@@ -26,6 +26,7 @@ export default function EditCaseStudyPage() {
   
   const [formData, setFormData] = useState({
     name: "",
+    slug: "",
     industry: "",
     liveUrl: "",
     shortDescription: "",
@@ -49,6 +50,7 @@ export default function EditCaseStudyPage() {
         const doc = res.data;
         setFormData({
           name: doc.name || "",
+          slug: doc.slug || "",
           industry: doc.industry || "",
           liveUrl: doc.liveUrl || "",
           shortDescription: doc.shortDescription || "",
@@ -91,6 +93,7 @@ export default function EditCaseStudyPage() {
     try {
       const data = new FormData();
       data.append("name", formData.name);
+      data.append("slug", formData.slug);
       data.append("industry", formData.industry);
       data.append("liveUrl", formData.liveUrl);
       data.append("shortDescription", formData.shortDescription);
@@ -149,7 +152,7 @@ export default function EditCaseStudyPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Main Details of Case Study
             </div>
@@ -165,6 +168,20 @@ export default function EditCaseStudyPage() {
                   value={formData.name}
                   onChange={handleChange}
                   className="w-full border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Slug (URL Segment) <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="slug"
+                  required
+                  value={formData.slug}
+                  onChange={handleChange}
+                  className="w-full border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500 font-mono"
                 />
               </div>
 
@@ -224,7 +241,7 @@ export default function EditCaseStudyPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               The Challenge & Solution
             </div>
@@ -257,7 +274,7 @@ export default function EditCaseStudyPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Update
             </div>
@@ -274,7 +291,7 @@ export default function EditCaseStudyPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Featured Image
             </div>
@@ -305,7 +322,7 @@ export default function EditCaseStudyPage() {
                         setFeaturedImage(null);
                         setPreviewImage(null);
                     }}
-                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm hover:bg-red-600"
+                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-600"
                   >
                     Remove
                   </button>
@@ -314,7 +331,7 @@ export default function EditCaseStudyPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
              <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Metadata & Stats
             </div>

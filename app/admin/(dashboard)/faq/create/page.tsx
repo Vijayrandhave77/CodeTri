@@ -82,7 +82,7 @@ export default function CreateFaqPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div className="lg:col-span-2 space-y-6">
                         {/* Main Info */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Basic Information
                             </div>
@@ -99,7 +99,7 @@ export default function CreateFaqPage() {
                         </div>
 
                         {/* Questions */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="flex justify-between items-center bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Questions & Answers
                                 <button type="button" onClick={addQuestion} className="flex items-center gap-1 text-xs bg-white text-[#042b3d] px-2 py-1 rounded hover:bg-gray-100 transition-colors">
@@ -125,7 +125,7 @@ export default function CreateFaqPage() {
                         </div>
 
                         {/* SEO Info */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 SEO Metadata
                             </div>
@@ -149,7 +149,7 @@ export default function CreateFaqPage() {
                     {/* RIGHT SIDE */}
                     <div className="space-y-6">
                         {/* Publish Action */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Publish
                             </div>
@@ -174,7 +174,7 @@ export default function CreateFaqPage() {
                         </div>
 
                         {/* Slug Area */}
-                        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-white rounded border border-gray-100 overflow-hidden">
                             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
                                 Slug
                             </div>

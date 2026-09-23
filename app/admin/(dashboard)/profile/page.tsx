@@ -109,9 +109,9 @@ export default function AdminProfile() {
 
       <div className="grid lg:grid-cols-3 gap-8">
         {/* LEFT PROFILE CARD */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 flex flex-col items-center text-center">
+        <div className="bg-white rounded-xl border border-gray-100 p-8 flex flex-col items-center text-center">
           <div className="relative group">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#064268] to-[#4DB7FF] text-white flex items-center justify-center text-4xl font-bold shadow-md overflow-hidden">
+            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#064268] to-[#4DB7FF] text-white flex items-center justify-center text-4xl font-bold overflow-hidden">
               {imagePreview ? (
                 <img src={imagePreview} alt="Profile" className="w-full h-full object-cover" />
               ) : (
@@ -123,13 +123,13 @@ export default function AdminProfile() {
               <button
                 onClick={handleDeleteImage}
                 type="button"
-                className="absolute bottom-0 right-0 bg-red-500 p-2 rounded-full shadow-md border-2 border-white cursor-pointer hover:bg-red-600 transition-all transform hover:scale-110"
+                className="absolute bottom-0 right-0 bg-red-500 p-2 rounded-full border-2 border-white cursor-pointer hover:bg-red-600 transition-all transform hover:scale-110"
                 title="Remove Photo"
               >
                 <FiTrash2 className="h-4 w-4 text-white" />
               </button>
             ) : (
-              <label className="absolute bottom-0 right-0 bg-white p-2 rounded-full shadow-md border-2 border-white cursor-pointer hover:bg-gray-50 transition-all transform hover:scale-110" title="Upload Photo">
+              <label className="absolute bottom-0 right-0 bg-white p-2 rounded-full border-2 border-white cursor-pointer hover:bg-gray-50 transition-all transform hover:scale-110" title="Upload Photo">
                 <input type="file" className="hidden" accept="image/*" onChange={handleImageChange} />
                 <FiCamera className="h-4 w-4 text-[#064268]" />
               </label>
@@ -163,7 +163,7 @@ export default function AdminProfile() {
         </div>
 
         {/* RIGHT FORM CARD */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-8 sm:p-10">
+        <div className="lg:col-span-2 bg-white rounded-xl border border-gray-100 p-8 sm:p-10">
           <h3 className="text-xl font-semibold text-gray-800 mb-6">
             Account Settings
           </h3>

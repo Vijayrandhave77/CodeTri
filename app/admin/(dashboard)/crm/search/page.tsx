@@ -105,13 +105,13 @@ export default function LeadSearchPage() {
         <div className="flex flex-col gap-1">
           <h2 className="text-3xl font-extrabold text-[#064268] tracking-tight">Lead Database</h2>
           <div className="flex items-center gap-3">
-            <span className="flex h-2 w-2 rounded-full bg-[#4DB7FF] shadow-[0_0_10px_rgba(77,183,255,0.5)]"></span>
+            <span className="flex h-2 w-2 rounded-full bg-[#4DB7FF] -[0_0_10px_rgba(77,183,255,0.5)]"></span>
             <p className="text-gray-500 text-sm font-medium">Search and filter through your compiled leads.</p>
           </div>
         </div>
         <button 
           onClick={() => setModalOpen(true)}
-          className="flex items-center gap-2 bg-[#064268] text-white px-5 py-2.5 rounded-xl hover:bg-[#0a5a8c] transition-all shadow-md font-semibold text-sm"
+          className="flex items-center gap-2 bg-[#064268] text-white px-5 py-2.5 rounded-xl hover:bg-[#0a5a8c] transition-all font-semibold text-sm"
         >
           <Plus size={18} />
           <span>Add Lead</span>
@@ -125,7 +125,7 @@ export default function LeadSearchPage() {
         <button onClick={() => setSourceFilter('AI Generated')} className={`px-4 py-2 text-sm font-bold transition-all border-b-2 ${sourceFilter === 'AI Generated' ? 'border-[#4DB7FF] text-[#064268]' : 'border-transparent text-gray-400 hover:text-gray-600'}`}>AI Generated</button>
       </div>
 
-      <div className="bg-white/80 backdrop-blur-xl p-5 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100/50 space-y-4">
+      <div className="bg-white p-5 rounded-2xl -[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100/50 space-y-4">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#4DB7FF] w-5 h-5" />
@@ -183,7 +183,7 @@ export default function LeadSearchPage() {
                         <div className="flex items-center gap-2">
                           <div className="font-bold text-[#064268]">{b.name || 'Unknown'}</div>
                           {lead.source === 'AI Generated' && (
-                            <span className="bg-indigo-50 text-indigo-600 text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest border border-indigo-100 shadow-sm">AI Agent</span>
+                            <span className="bg-indigo-50 text-indigo-600 text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest border border-indigo-100">AI Agent</span>
                           )}
                         </div>
                         <div className="text-gray-400 text-xs mt-0.5 font-medium uppercase tracking-wide">{b.industry || 'Unknown'}</div>
@@ -212,10 +212,10 @@ export default function LeadSearchPage() {
                         </div>
                       </td>
                       <td className="admin-td text-right space-x-3">
-                        <Link href={`/admin/crm/search/${lead._id}`} className="inline-block px-4 py-2 bg-[#064268] text-white rounded-lg hover:bg-[#0a5a8c] transition-colors text-xs font-bold uppercase tracking-wider shadow-sm">
+                        <Link href={`/admin/crm/search/${lead._id}`} className="inline-block px-4 py-2 bg-[#064268] text-white rounded-lg hover:bg-[#0a5a8c] transition-colors text-xs font-bold uppercase tracking-wider">
                           Inspect
                         </Link>
-                        <button onClick={() => handleDeleteLead(lead._id)} className="inline-block p-2 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors shadow-sm border border-transparent hover:border-red-100">
+                        <button onClick={() => handleDeleteLead(lead._id)} className="inline-block p-2 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-transparent hover:border-red-100">
                           <Trash2 size={18} />
                         </button>
                       </td>
@@ -235,14 +235,14 @@ export default function LeadSearchPage() {
               <button 
                 disabled={page === 1} 
                 onClick={() => setPage(p => Math.max(1, p - 1))}
-                className="p-2 border border-gray-200 rounded-lg bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 text-[#064268] transition-colors shadow-sm"
+                className="p-2 border border-gray-200 rounded-lg bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 text-[#064268] transition-colors"
               >
                 <ChevronLeft size={18} />
               </button>
               <button 
                 disabled={page === totalPages} 
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                className="p-2 border border-gray-200 rounded-lg bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 text-[#064268] transition-colors shadow-sm"
+                className="p-2 border border-gray-200 rounded-lg bg-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 text-[#064268] transition-colors"
               >
                 <ChevronRight size={18} />
               </button>
@@ -253,8 +253,8 @@ export default function LeadSearchPage() {
 
       {/* Manual Insert Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white border border-gray-100 rounded-2xl shadow-2xl p-8 w-full max-w-2xl animate-in fade-in zoom-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  p-4">
+          <div className="bg-white border border-gray-100 rounded-2xl p-8 w-full max-w-2xl animate-in fade-in zoom-in duration-200">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-extrabold text-[#064268]">Add Business Lead Manually</h2>
               <button onClick={() => setModalOpen(false)} className="text-gray-400 hover:text-gray-600"><X size={24} /></button>
@@ -342,7 +342,7 @@ export default function LeadSearchPage() {
                 <button 
                   type="submit"
                   disabled={creating}
-                  className="px-6 py-2.5 bg-[#064268] text-white rounded-xl hover:bg-[#0a5a8c] font-bold shadow-md disabled:opacity-50 transition-colors"
+                  className="px-6 py-2.5 bg-[#064268] text-white rounded-xl hover:bg-[#0a5a8c] font-bold disabled:opacity-50 transition-colors"
                 >
                   {creating ? 'Inserting...' : 'Insert Lead'}
                 </button>

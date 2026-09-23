@@ -49,11 +49,20 @@ export async function POST(req: Request) {
       );
     }
 
-    const slug = name
+    let baseSlug = name
       .toLowerCase()
       .trim()
       .replace(/[^a-z0-9\s-]/g, "")
-      .replace(/\s+/g, "-") + "-" + Date.now();
+      .replace(/\s+/g, "-");
+
+    let slug = baseSlug;
+    let slugExists = await Portfolio.findOne({ slug });
+    let counter = 1;
+    while (slugExists) {
+      slug = `${baseSlug}-${counter}`;
+      slugExists = await Portfolio.findOne({ slug });
+      counter++;
+    }
 
     let imageUrl = "";
 

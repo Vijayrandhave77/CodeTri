@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AdminHeader from "@/app/admin/components/AdminHeader";
 import Sidebar from "../components/Sidebar";
 import AdminFooter from "../components/AdminFooter";
@@ -10,6 +10,15 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  // Set initial state based on window size on mount
+  useEffect(() => {
+    setIsClient(true);
+    if (window.innerWidth >= 1024) {
+      setIsSidebarOpen(true);
+    }
+  }, []);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -20,11 +29,11 @@ export default function AdminLayout({
   };
 
   return (
-    <div className="flex h-screen bg-light-color relative overflow-hidden">
+    <div className="flex h-screen bg-white relative overflow-hidden">
       {/* Mobile Backdrop */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden  transition-opacity"
           onClick={closeSidebar}
         />
       )}

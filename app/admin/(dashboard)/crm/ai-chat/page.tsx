@@ -107,7 +107,7 @@ export default function AIChatPage() {
   };
 
   return (
-    <div className="h-[calc(100vh-6rem)] flex flex-col md:flex-row overflow-hidden rounded-3xl border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white/80 backdrop-blur-xl">
+    <div className="h-[calc(100vh-6rem)] flex flex-col md:flex-row overflow-hidden rounded-3xl border border-gray-100 -[0_8px_30px_rgb(0,0,0,0.04)] bg-white">
       
       {/* Mobile Header Toggle */}
       <div className="md:hidden flex items-center justify-between p-4 border-b border-gray-100 bg-white">
@@ -124,7 +124,7 @@ export default function AIChatPage() {
         <div className="p-5 border-b border-gray-100">
           <button 
             onClick={handleNewChat}
-            className="w-full flex items-center justify-center gap-2 bg-[#064268] hover:bg-[#0a5a8c] text-white font-bold py-3.5 rounded-xl transition-all shadow-md shadow-[#064268]/10"
+            className="w-full flex items-center justify-center gap-2 bg-[#064268] hover:bg-[#0a5a8c] text-white font-bold py-3.5 rounded-xl transition-all -[#064268]/10"
           >
             <Plus size={18} /> New Chat Session
           </button>
@@ -138,7 +138,7 @@ export default function AIChatPage() {
               <button
                 key={session._id}
                 onClick={() => loadChatHistory(session._id)}
-                className={`w-full flex items-center gap-3 p-3.5 rounded-xl text-left transition-all ${chatId === session._id ? 'bg-[#4DB7FF]/10 text-[#064268] font-bold border border-[#4DB7FF]/20 shadow-sm' : 'hover:bg-white text-gray-600 font-medium border border-transparent hover:border-gray-100'}`}
+                className={`w-full flex items-center gap-3 p-3.5 rounded-xl text-left transition-all ${chatId === session._id ? 'bg-[#4DB7FF]/10 text-[#064268] font-bold border border-[#4DB7FF]/20 ' : 'hover:bg-white text-gray-600 font-medium border border-transparent hover:border-gray-100'}`}
               >
                 <MessageSquare size={16} className={chatId === session._id ? 'text-[#4DB7FF]' : 'text-gray-400'} />
                 <div className="flex-1 truncate text-sm">{session.title}</div>
@@ -158,7 +158,7 @@ export default function AIChatPage() {
               {chatId ? sessions.find(s => s._id === chatId)?.title : 'New AI Session'}
             </h2>
             <div className="flex items-center gap-2">
-              <span className="flex h-1.5 w-1.5 rounded-full bg-[#4DB7FF] shadow-[0_0_10px_rgba(77,183,255,0.5)]"></span>
+              <span className="flex h-1.5 w-1.5 rounded-full bg-[#4DB7FF] -[0_0_10px_rgba(77,183,255,0.5)]"></span>
               <p className="text-gray-400 text-xs font-semibold uppercase tracking-widest">Powered by Google Gemini</p>
             </div>
           </div>
@@ -168,20 +168,20 @@ export default function AIChatPage() {
         <div className="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 admin-scrollbar">
           {messages.map((msg, i) => (
             <div key={i} className={`flex gap-4 max-w-[95%] lg:max-w-[85%] ${msg.role === 'user' ? 'ml-auto flex-row-reverse' : ''}`}>
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-md ${msg.role === 'user' ? 'bg-[#064268] text-white' : 'bg-gradient-to-br from-[#4DB7FF] to-blue-500 text-white'}`}>
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-[#064268] text-white' : 'bg-gradient-to-br from-[#4DB7FF] to-blue-500 text-white'}`}>
                 {msg.role === 'user' ? <User size={18} /> : <Bot size={18} />}
               </div>
-              <div className={`p-5 rounded-2xl text-[15px] leading-relaxed shadow-sm font-medium ${msg.role === 'user' ? 'bg-[#064268] text-white rounded-tr-sm' : 'bg-white border border-gray-100/80 rounded-tl-sm text-gray-700'}`}>
+              <div className={`p-5 rounded-2xl text-[15px] leading-relaxed font-medium ${msg.role === 'user' ? 'bg-[#064268] text-white rounded-tr-sm' : 'bg-white border border-gray-100/80 rounded-tl-sm text-gray-700'}`}>
                 <div className="whitespace-pre-wrap">{msg.content}</div>
               </div>
             </div>
           ))}
           {loading && (
             <div className="flex gap-4 max-w-[85%]">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4DB7FF] to-blue-500 text-white flex items-center justify-center shrink-0 shadow-md">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4DB7FF] to-blue-500 text-white flex items-center justify-center shrink-0">
                 <Bot size={18} />
               </div>
-              <div className="p-5 rounded-2xl bg-white border border-gray-100/80 rounded-tl-sm flex items-center gap-3 text-gray-500 font-bold text-sm shadow-sm">
+              <div className="p-5 rounded-2xl bg-white border border-gray-100/80 rounded-tl-sm flex items-center gap-3 text-gray-500 font-bold text-sm">
                 <Loader2 size={18} className="animate-spin text-[#4DB7FF]" /> Processing Request...
               </div>
             </div>
@@ -197,13 +197,13 @@ export default function AIChatPage() {
               value={input} 
               onChange={e => setInput(e.target.value)}
               placeholder="Ask the AI anything..." 
-              className="w-full pl-6 pr-14 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#4DB7FF]/50 focus:border-[#4DB7FF] bg-white text-[15px] font-medium text-[#064268] placeholder:text-gray-400 shadow-sm transition-all"
+              className="w-full pl-6 pr-14 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#4DB7FF]/50 focus:border-[#4DB7FF] bg-white text-[15px] font-medium text-[#064268] placeholder:text-gray-400 transition-all"
               disabled={loading}
             />
             <button 
               type="submit" 
               disabled={!input.trim() || loading}
-              className="absolute right-3 p-2.5 bg-[#4DB7FF] text-white rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-500 transition-all shadow-md hover:shadow-lg"
+              className="absolute right-3 p-2.5 bg-[#4DB7FF] text-white rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-500 transition-all hover:"
             >
               <Send size={18} className="ml-0.5" />
             </button>

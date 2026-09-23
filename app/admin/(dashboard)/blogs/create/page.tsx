@@ -87,7 +87,7 @@ export default function CreateBlogPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           {/* Main Details of Blog */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Main Details of Blog
             </div>
@@ -120,7 +120,7 @@ export default function CreateBlogPage() {
           </div>
 
           {/* SEO Card (Moved from sidebar to keep image fidelity on right) */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               SEO Settings
             </div>
@@ -152,7 +152,7 @@ export default function CreateBlogPage() {
         {/* RIGHT SIDE (col-4) */}
         <div className="space-y-6">
           {/* Publish Action */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Publish
             </div>
@@ -211,7 +211,7 @@ export default function CreateBlogPage() {
           </div>
 
           {/* Slug */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Slug
             </div>
@@ -227,7 +227,7 @@ export default function CreateBlogPage() {
           </div>
 
           {/* Category & Tags */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Category & Tags
             </div>
@@ -256,7 +256,7 @@ export default function CreateBlogPage() {
           </div>
 
           {/* Featured Image */}
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Featured Image
             </div>
@@ -282,7 +282,7 @@ export default function CreateBlogPage() {
                   <button
                     type="button"
                     onClick={() => setFeaturedImage(null)}
-                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm hover:bg-red-600"
+                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-600"
                   >
                     Remove
                   </button>

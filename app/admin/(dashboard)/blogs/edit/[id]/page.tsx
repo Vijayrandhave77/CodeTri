@@ -127,7 +127,7 @@ export default function EditBlogPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Main Details of Blog
             </div>
@@ -159,7 +159,7 @@ export default function EditBlogPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               SEO Settings
             </div>
@@ -189,7 +189,7 @@ export default function EditBlogPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Publish
             </div>
@@ -247,7 +247,7 @@ export default function EditBlogPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Slug
             </div>
@@ -262,7 +262,7 @@ export default function EditBlogPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Category & Tags
             </div>
@@ -290,7 +290,7 @@ export default function EditBlogPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded border border-gray-100 overflow-hidden">
             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
               Featured Image
             </div>
@@ -316,7 +316,7 @@ export default function EditBlogPage() {
                   <button
                     type="button"
                     onClick={() => setFeaturedImage(null)}
-                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm hover:bg-red-600"
+                    className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-600"
                   >
                     Remove
                   </button>
@@ -331,7 +331,7 @@ export default function EditBlogPage() {
                     className="w-full h-40 object-cover opacity-75"
                   />
                   <div className="absolute top-2 right-2 flex gap-2">
-                    <div className="bg-gray-800/70 text-white text-xs px-2 py-1 rounded shadow-sm">
+                    <div className="bg-gray-800/70 text-white text-xs px-2 py-1 rounded">
                       Current Image
                     </div>
                     <button
@@ -340,7 +340,7 @@ export default function EditBlogPage() {
                         setExistingImage(null);
                         setRemoveImageFlag(true);
                       }}
-                      className="bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm hover:bg-red-600"
+                      className="bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-600"
                     >
                       Remove
                     </button>

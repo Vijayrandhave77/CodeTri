@@ -34,7 +34,8 @@
     "react-icons": "^5.5.0",
     "react-parallax-tilt": "^1.7.319",
     "sweetalert2": "^11.26.21",
-    "swiper": "^12.0.3"
+    "swiper": "^12.0.3",
+    "twitter-api-v2": "^1.29.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

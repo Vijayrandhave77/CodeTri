@@ -78,17 +78,14 @@ export default function CRMPage() {
 
   return (
     <div className="space-y-6 text-sm h-[calc(100vh-6rem)] flex flex-col p-6">
-      
+
       {/* Title */}
       <div className="flex flex-col gap-1">
         <h2 className="text-3xl font-extrabold text-[#064268] tracking-tight flex items-center gap-3">
           <FolderKanban className="w-8 h-8 text-[#4DB7FF]" />
           Sales Pipeline
         </h2>
-        <div className="flex items-center gap-3">
-          <span className="flex h-2 w-2 rounded-full bg-[#4DB7FF] shadow-[0_0_10px_rgba(77,183,255,0.5)]"></span>
-          <p className="text-gray-500 text-sm font-medium">Manage client discovery stages and outreach states in columns.</p>
-        </div>
+
       </div>
 
       {/* Tabs Navigation */}
@@ -101,11 +98,10 @@ export default function CRMPage() {
               <button
                 key={stage.key}
                 onClick={() => setActiveTab(stage.key)}
-                className={`px-5 py-3 text-sm font-bold rounded-t-xl transition-colors whitespace-nowrap flex items-center gap-2 border-b-4 ${
-                  isActive 
-                  ? 'border-[#4DB7FF] bg-white text-[#064268]' 
+                className={`px-5 py-3 text-sm font-bold rounded-t-xl transition-colors whitespace-nowrap flex items-center gap-2 border-b-4 ${isActive
+                  ? 'border-[#4DB7FF] bg-white text-[#064268]'
                   : 'border-transparent text-gray-500 hover:bg-gray-50 hover:text-gray-700'
-                }`}
+                  }`}
               >
                 {stage.label}
                 <span className={`px-2 py-0.5 rounded-full text-[10px] ${isActive ? 'bg-[#064268] text-white' : 'bg-gray-200 text-gray-600'}`}>
@@ -118,10 +114,10 @@ export default function CRMPage() {
       </div>
 
       {/* Leads Table for Active Tab */}
-      <div className="flex-1 overflow-y-auto pb-8 admin-table-container shadow-sm border border-gray-100/50 bg-white/80 backdrop-blur-xl rounded-2xl p-4">
+      <div className="flex-1 overflow-y-auto pb-8 admin-table-container border border-gray-100/50 bg-white rounded-2xl p-4">
         {(() => {
           const activeLeads = leads.filter(l => l.status === activeTab);
-          
+
           if (activeLeads.length === 0) {
             return (
               <div className="py-20 text-center text-gray-400 font-medium italic border-2 border-dashed border-gray-100 rounded-xl">
@@ -144,7 +140,7 @@ export default function CRMPage() {
                 <tbody className="divide-y divide-gray-50/50">
                   {activeLeads.map((lead) => {
                     const b = lead.business || { name: 'Unknown', industry: 'Unknown', city: 'Unknown', rating: 0 };
-                    
+
                     return (
                       <tr key={lead._id} className="admin-tr">
                         <td className="admin-td">
@@ -163,7 +159,7 @@ export default function CRMPage() {
                         </td>
                         <td className="admin-td text-right">
                           <div className="flex items-center justify-end space-x-2">
-                            <button 
+                            <button
                               onClick={() => moveStage(lead._id, lead.status, -1)}
                               className="p-2 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-400 hover:text-gray-900 transition-colors disabled:opacity-30 disabled:hover:bg-gray-50 border border-transparent hover:border-gray-200"
                               title="Move to previous stage"
@@ -173,11 +169,11 @@ export default function CRMPage() {
                             </button>
                             <Link
                               href={`/admin/crm/search/${lead._id}`}
-                              className="px-4 py-2 bg-[#064268] text-white rounded-lg hover:bg-[#0a5a8c] transition-colors text-xs font-bold uppercase tracking-wider shadow-sm"
+                              className="px-4 py-2 bg-[#064268] text-white rounded-lg hover:bg-[#0a5a8c] transition-colors text-xs font-bold uppercase tracking-wider"
                             >
                               Inspect
                             </Link>
-                            <button 
+                            <button
                               onClick={() => moveStage(lead._id, lead.status, 1)}
                               className="p-2 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-400 hover:text-gray-900 transition-colors disabled:opacity-30 disabled:hover:bg-gray-50 border border-transparent hover:border-gray-200"
                               title="Move to next stage"

@@ -45,7 +45,7 @@ const AdminPagination = ({ data }: any) => {
 
     return (
         <div className="flex items-center justify-center">
-            <div className="flex items-stretch border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm divide-x divide-gray-200">
+            <div className="flex items-stretch border border-gray-200 rounded-lg overflow-hidden bg-white divide-x divide-gray-200">
                 <button
                     disabled={!hasPrevPage}
                     onClick={() => prevPage && changePage(prevPage)}

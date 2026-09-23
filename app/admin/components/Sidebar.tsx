@@ -12,7 +12,9 @@ import {
   FiTrash2,
   FiHelpCircle,
   FiStar,
-  FiLayout
+  FiLayout,
+  FiShare2,
+  FiActivity
 } from "react-icons/fi";
 import Link from "next/link";
 import Image from "next/image";
@@ -54,7 +56,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   // Helper function for primary menu item classes
   const getMenuItemClasses = (isActive: boolean, isOpen: boolean) => {
     return `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-300 select-none ${isActive
-      ? "bg-gradient-to-r from-white/15 to-transparent text-white font-semibold shadow-lg shadow-black/10 translate-x-1"
+      ? "bg-gradient-to-r from-white/15 to-transparent text-white font-semibold translate-x-1"
       : isOpen
         ? "bg-white/5 text-white"
         : "text-blue-100/70 hover:bg-white/10 hover:text-white hover:translate-x-1"
@@ -80,9 +82,9 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   return (
     <aside className={`
-      fixed lg:sticky top-0 left-0 h-screen w-72 bg-gradient-to-b from-[#064268] via-[#053654] to-[#042a42] text-white flex flex-col shadow-2xl z-50 shrink-0
-      transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] border-r border-white/5
-      ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
+      fixed lg:sticky top-0 left-0 h-screen w-72 bg-gradient-to-b from-[#064268] via-[#053654] to-[#042a42] text-white flex flex-col z-50 shrink-0
+      transition-all duration-300 ease-in-out border-r border-white/5
+      ${isOpen ? "translate-x-0 ml-0" : "-translate-x-full lg:-ml-72"}
     `}>
       {/* Logo Area */}
       <div className="h-20 flex items-center justify-center px-8 border-b border-white/5 shrink-0 relative">
@@ -153,6 +155,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               </Link>
             </div>
           </div>
+
 
           {/* Portfolio */}
           <div className="mb-1">
