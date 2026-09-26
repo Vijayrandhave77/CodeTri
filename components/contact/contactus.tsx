@@ -180,9 +180,9 @@ const ContactUs = () => {
             </p>
             <div className="flex gap-4">
               {[
-                { Icon: FiFacebook, href: "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/?rdid=8ilhuCn8v29kFLmT&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1J6snfgjbc%2F" },
-                { Icon: FiLinkedin, href: "https://www.linkedin.com/company/kodetritechnologies" },
-                { Icon: FiInstagram, href: "https://www.instagram.com/kodetritechnologies" },
+                { Icon: FiFacebook, href: "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/?rdid=8ilhuCn8v29kFLmT&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1J6snfgjbc%2F", label: "Facebook" },
+                { Icon: FiLinkedin, href: "https://www.linkedin.com/company/kodetritechnologies", label: "LinkedIn" },
+                { Icon: FiInstagram, href: "https://www.instagram.com/kodetritechnologies", label: "Instagram" },
               ].map(
                 (social, idx) => (
                   <a
@@ -190,6 +190,7 @@ const ContactUs = () => {
                     href={social.href}
                     target={social.href !== "#" ? "_blank" : undefined}
                     rel={social.href !== "#" ? "noopener noreferrer" : undefined}
+                    aria-label={social.label}
                     className="w-12 h-12 flex items-center justify-center rounded-2xl bg-[#064268]/5 text-[#064268] hover:bg-[#4DB7FF] hover:text-white transition-all duration-300 hover:-translate-y-1 shadow-sm"
                   >
                     <social.Icon size={20} />
@@ -212,10 +213,11 @@ const ContactUs = () => {
             <form className="space-y-6" onSubmit={handleSubmit} noValidate>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
+                  <label htmlFor="name" className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
                     Your Name
                   </label>
                   <input
+                    id="name"
                     type="text"
                     name="name"
                     placeholder="John Doe"
@@ -227,10 +229,11 @@ const ContactUs = () => {
                   {errors.name && <p className="text-red-500 text-xs mt-1 ml-1">{errors.name}</p>}
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
+                  <label htmlFor="phone" className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
                     Phone Number
                   </label>
                   <input
+                    id="phone"
                     type="text"
                     name="phone"
                     value={formData.phone}
@@ -244,10 +247,11 @@ const ContactUs = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
+                <label htmlFor="email" className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
                   Email Address
                 </label>
                 <input
+                  id="email"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -260,10 +264,11 @@ const ContactUs = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
+                <label htmlFor="subject" className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
                   Subject
                 </label>
                 <input
+                  id="subject"
                   type="text"
                   name="subject"
                   value={formData.subject}
@@ -276,10 +281,11 @@ const ContactUs = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
+                <label htmlFor="message" className="text-xs font-bold text-[#064268] uppercase tracking-widest ml-1">
                   Message
                 </label>
                 <textarea
+                  id="message"
                   rows={4}
                   name="message"
                   value={formData.message}

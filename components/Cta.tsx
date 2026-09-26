@@ -30,7 +30,7 @@ const Cta = () => {
               <div className="w-12 h-12 rounded-xl  flex items-center justify-center">
                 <Image
                   src="/img/sublogo.webp"
-                  alt="CodeTri Logo"
+                  alt="Kodetri Logo"
                   width={100}
                   height={100}
                   className="object-contain"
@@ -51,7 +51,7 @@ const Cta = () => {
             </h2>
 
             <p className="mt-5 text-[#334155] leading-relaxed max-w-xl">
-              Looking for a reliable web development company in India? CodeTri
+              Looking for a reliable web development company in India? Kodetri
               Technologies provides expert web developers and designers who
               build secure, scalable, and high-performance websites and software
               solutions tailored to your business goals.
