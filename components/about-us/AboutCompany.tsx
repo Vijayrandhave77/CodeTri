@@ -27,15 +27,15 @@ const AboutCompany = () => {
           <div className="space-y-6 text-gray-600 leading-relaxed text-lg">
             <p>
               <span className="font-extrabold text-[#064268]">
-                Kodetri Technologies
+                Our Story:
               </span>{" "}
-              is a premier Indian IT services company founded with a vision to revolutionize the digital landscape. We provide innovative and reliable digital solutions for startups, SMEs, and enterprises globally.
+              Founded in 2025 in Indore, Kodetri Technologies has grown into a full-stack IT services firm. We help businesses—from startups to enterprises—transform their ideas into market-ready web and mobile products.
             </p>
             <p>
-              We specialize in <span className="text-[#064268] font-bold">web development, mobile applications, and UI/UX design</span>, utilizing modern technologies to build products that are scalable, secure, and user-centric.
+              Our dedicated team of experts specializes in <Link href="/services" className="text-[#064268] font-bold hover:text-[#4DB7FF] transition-colors">web development, mobile applications, and UI/UX design</Link> using modern technologies like React, Next.js, and Node.js. This ensures every solution is scalable, secure, and user-centric.
             </p>
             <p>
-              At Kodetri, we don't just build software; we build <span className="text-[#4DB7FF] font-bold">partnerships</span>. Our mission is to help businesses strengthen their online presence and achieve sustainable growth through cutting-edge technology and a dedicated team of experts.
+              At Kodetri, we don't just build software; we build <span className="text-[#4DB7FF] font-bold">partnerships</span>. Our mission is to help businesses strengthen their online presence—feel free to explore our <Link href="/portfolio" className="text-[#064268] font-bold hover:text-[#4DB7FF] transition-colors">portfolio</Link> or read more insights on our <Link href="/blog" className="text-[#064268] font-bold hover:text-[#4DB7FF] transition-colors">blog</Link>. We drive sustainable growth through cutting-edge technology.
             </p>
           </div>
 
@@ -46,18 +46,6 @@ const AboutCompany = () => {
                 <MoveRight className="ml-3 transition-transform duration-300 group-hover:translate-x-2" size={20} />
               </button>
             </Link>
-            <div className="flex items-center gap-4">
-              <div className="flex -space-x-4">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="w-12 h-12 rounded-full border-4 border-white bg-gray-200 overflow-hidden">
-                    <div className="w-full h-full bg-[#064268]/10 animate-pulse"></div>
-                  </div>
-                ))}
-              </div>
-              <p className="text-[#064268] font-bold text-sm tracking-wide">
-                Trusted by 50+ Clients
-              </p>
-            </div>
           </div>
         </div>
 
@@ -68,7 +56,7 @@ const AboutCompany = () => {
             <div className="absolute inset-0 bg-gradient-to-tr from-[#064268]/20 to-transparent z-10 pointer-events-none"></div>
             <Image
               src="/img/about12.webp"
-              alt="Kodetri Technologies Team"
+              alt="Kodetri Technologies software development team in Indore"
               width={700}
               height={500}
               className="object-cover w-full h-[500px]"
@@ -80,7 +68,7 @@ const AboutCompany = () => {
           <div className="absolute -bottom-12 -left-12 z-20 hidden md:block w-72 h-56 rounded-3xl overflow-hidden border-[8px] border-white shadow-2xl transition-all duration-500 group-hover:-translate-y-4 group-hover:rotate-3">
             <Image
               src="/img/about11.webp"
-              alt="IT Solutions"
+              alt="IT Solutions and digital transformation services"
               width={350}
               height={250}
               className="object-cover h-full w-full"
