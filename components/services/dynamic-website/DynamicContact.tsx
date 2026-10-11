@@ -10,7 +10,7 @@ export default function DynamicContact() {
       <div className="absolute inset-0 bg-gradient-to-r from-[#064268]/90 to-slate-900/80 z-10"></div>
 
       {/* InteractionContainer */}
-      <div className="relative z-20 text-white px-6 max-w-3xl" data-aos="fade-up">
+      <div className="relative z-20 text-white px-6 max-w-3xl">
         <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/20 text-[#4DB7FF] text-xs font-bold tracking-widest uppercase mb-6 border border-[#4DB7FF]/30 backdrop-blur-sm">
           GET IN TOUCH
         </span>

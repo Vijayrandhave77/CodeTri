@@ -13,7 +13,7 @@ const AboutCompany = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
 
         {/* TEXT CONTENT */}
-        <div data-aos="fade-right" className="space-y-8">
+        <div className="space-y-8">
           <div>
             <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
               OUR STORY
@@ -62,7 +62,7 @@ const AboutCompany = () => {
         </div>
 
         {/* IMAGE CONTENT */}
-        <div data-aos="fade-left" className="relative group">
+        <div className="relative group">
           {/* Main Image Frame */}
           <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
             <div className="absolute inset-0 bg-gradient-to-tr from-[#064268]/20 to-transparent z-10 pointer-events-none"></div>

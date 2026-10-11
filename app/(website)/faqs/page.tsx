@@ -48,7 +48,7 @@ export default function FAQPage() {
 
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center mb-16" data-aos="fade-up">
+          <div className="text-center mb-16">
             <span className="inline-block px-4 py-1.5 bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold uppercase tracking-widest rounded-full mb-4 italic">
               Knowledge Base
             </span>
@@ -61,7 +61,7 @@ export default function FAQPage() {
             {faqs.map((section, sIdx) => {
               const Icon = iconsList[sIdx % iconsList.length];
               return (
-                <div key={sIdx} className="space-y-6" data-aos="fade-up" data-aos-delay={sIdx * 100}>
+                <div key={sIdx} className="space-y-6">
                   <div className="flex items-center gap-4 mb-4 border-l-4 border-[#4DB7FF] pl-4">
                     <div className="w-12 h-12 rounded-2xl bg-[#064268] flex items-center justify-center shadow-lg">
                       {Icon}
@@ -115,7 +115,6 @@ export default function FAQPage() {
 
           {/* Premium CTA */}
           <div
-            data-aos="zoom-in"
             className="mt-24 relative overflow-hidden bg-[#064268] rounded-[40px] p-10 md:p-16 text-center text-white shadow-2xl"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#4DB7FF]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>

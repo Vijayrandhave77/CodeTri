@@ -6,7 +6,7 @@ const Logodesigncompany = () => {
   return (
     <section className="py-24 bg-gradient-to-b from-white to-gray-50">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16 max-w-4xl mx-auto" data-aos="fade-up">
+        <div className="text-center mb-16 max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-4">
             Best Logo Designing Company for your <span className="text-[#4DB7FF]">Business Brand</span>
           </h2>
@@ -20,7 +20,7 @@ const Logodesigncompany = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
           {/* LEFT IMAGE */}
-          <div className="relative group" data-aos="fade-right">
+          <div className="relative group">
             <div className="absolute inset-0 bg-[#4DB7FF] opacity-10 rounded-3xl transform rotate-3 scale-[1.05] transition-transform duration-500 group-hover:rotate-6"></div>
             <Image
               src="/img/logodesign.webp"
@@ -32,7 +32,7 @@ const Logodesigncompany = () => {
           </div>
 
           {/* RIGHT CONTENT */}
-          <div className="space-y-6" data-aos="fade-left">
+          <div className="space-y-6">
 
             <p className="text-gray-600 leading-relaxed text-lg">
               Our highly experienced, talented and professional graphic designers

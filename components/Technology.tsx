@@ -93,7 +93,7 @@ const Technology = () => {
       </div>
 
       {/* Header */}
-      <div data-aos="fade-up" className="relative z-10 text-center mb-12 max-w-3xl">
+      <div className="relative z-10 text-center mb-12 max-w-3xl">
         <h2 className="text-5xl font-bold text-slate-900 mb-4">
           Technologies We Use
         </h2>
@@ -110,7 +110,7 @@ const Technology = () => {
         <div className="absolute w-[520px] h-[520px] rounded-full border border-dashed border-slate-300" />
 
         {/* Center Content */}
-        <div data-aos="zoom-in" data-aos-delay="200" className="relative z-20 w-[420px] h-[420px] bg-white rounded-full shadow-xl flex flex-col items-center justify-center text-center px-12 animate-3d-float">
+        <div className="relative z-20 w-[420px] h-[420px] bg-white rounded-full shadow-xl flex flex-col items-center justify-center text-center px-12 animate-3d-float">
           <h3 className="text-4xl font-semibold text-slate-900 mb-5">
             Technologies <br /> We Use
           </h3>
@@ -124,8 +124,6 @@ const Technology = () => {
         {techs.map((tech, index) => (
           <div
             key={index}
-            data-aos="zoom-in"
-            data-aos-delay={index * 100}
             style={tech.style}
             className="absolute z-20"
           >

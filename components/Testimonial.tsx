@@ -70,7 +70,7 @@ export default function Testimonial() {
   return (
     <section className="py-20 overflow-hidden ">
       <div className="max-w-7xl mx-auto px-4 lg:px-6">
-        <div data-aos="fade-up" className="text-center mb-10">
+        <div className="text-center mb-10">
           <h2 className="text-4xl font-bold text-[#0A1A4F]">
             What Our Clients Say for Us?
           </h2>
@@ -97,7 +97,7 @@ export default function Testimonial() {
         </div>
 
         <div className="flex flex-col lg:flex-row lg:items-start items-center gap-10 lg:gap-16">
-          <div data-aos="fade-right" className="relative flex flex-col items-center flex-shrink-0 z-0">
+          <div className="relative flex flex-col items-center flex-shrink-0 z-0">
             <div className="bg-gradient-to-b from-[#E3F0FF] to-[#B8DCFF] rounded-2xl p-4 shadow-xl">
               <div className="bg-white p-3 rounded-xl">
                 <div className="relative h-[300px] w-[260px] rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
@@ -125,7 +125,7 @@ export default function Testimonial() {
 
           </div>
 
-          <div data-aos="fade-left" className="flex flex-col items-center lg:items-start flex-1 min-w-0 z-10 w-full lg:pt-8">
+          <div className="flex flex-col items-center lg:items-start flex-1 min-w-0 z-10 w-full lg:pt-8">
             <div
               className="
                 relative

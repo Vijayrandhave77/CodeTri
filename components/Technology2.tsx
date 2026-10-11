@@ -17,22 +17,22 @@ const Technology2 = () => {
   ];
 
   return (
-    <div className="tech-container flex flex-col items-center py-10 lg:py-20 font-sans px-6">
+    <div className="tech-container flex flex-col items-center py-10 lg:py-20 font-sans px-6 lg:px-12">
 
       {/* Brand Header */}
-      <div data-aos="fade-up" className="text-center mb-12 lg:mb-24">
+      <div className="text-center mb-12 lg:mb-24">
         <h1 className="text-white text-2xl lg:text-3xl font-bold tracking-[0.25em] uppercase">
           Kodetri <span className="font-extralight text-[var(--secondary-color)]">Technology Hub</span>
         </h1>
       </div>
 
-      <div className="relative flex flex-col lg:flex-row items-center justify-between w-full max-w-7xl gap-12 lg:gap-0">
+      <div className="relative flex flex-col lg:flex-row items-center justify-between w-full max-w-6xl mx-auto gap-12 lg:gap-0">
 
         {/* Left Column (Frontend) */}
         <div className="flex flex-col gap-6 lg:gap-10 z-20 w-full lg:w-auto items-center lg:items-start order-2 lg:order-1">
           <h2 className="lg:hidden text-[var(--secondary-color)] font-bold tracking-widest uppercase text-sm mb-2">Frontend Stack</h2>
           {frontend.map((tech, index) => (
-            <div data-aos="fade-right" data-aos-delay={index * 100} key={index} className="tech-box-layout flex items-center p-4 w-full max-w-[340px] lg:w-80 group cursor-pointer">
+            <div key={index} className="tech-box-layout flex items-center p-4 w-full max-w-[340px] lg:w-80 group cursor-pointer">
               <div className="tech-image w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center p-2.5 relative">
                 <Image src={tech.img} alt={tech.name} fill className="object-contain p-2" />
               </div>
@@ -47,7 +47,7 @@ const Technology2 = () => {
         </div>
 
         {/* Central Hub - Becomes a divider on mobile */}
-        <div data-aos="zoom-in" data-aos-delay="200" className="relative flex items-center justify-center z-20 order-1 lg:order-2">
+        <div className="relative flex items-center justify-center z-20 order-1 lg:order-2">
           <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-white flex items-center justify-center p-4 lg:p-6 border-4 border-[var(--secondary-color)] shadow-[0_0_50px_rgba(176,224,233,0.4)] relative overflow-hidden">
             <Image
               src="/img/sublogo.webp"
@@ -75,7 +75,7 @@ const Technology2 = () => {
         <div className="flex flex-col gap-6 lg:gap-10 z-20 w-full lg:w-auto items-center lg:items-end order-3">
           <h2 className="lg:hidden text-[var(--secondary-color)] font-bold tracking-widest uppercase text-sm mb-2">Backend Stack</h2>
           {backend.map((tech, index) => (
-            <div data-aos="fade-left" data-aos-delay={index * 100} key={index} className="tech-box-layout flex items-center p-4 w-full max-w-[340px] lg:w-80 flex-row lg:flex-row-reverse group cursor-pointer">
+            <div key={index} className="tech-box-layout flex items-center p-4 w-full max-w-[340px] lg:w-80 flex-row lg:flex-row-reverse group cursor-pointer">
               <div className="tech-image w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center p-2.5 relative">
                 <Image src={tech.img} alt={tech.name} fill className="object-contain p-2" />
               </div>

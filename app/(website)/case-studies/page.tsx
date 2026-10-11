@@ -1,0 +1,127 @@
+import CommonBanner from "@/components/about-us/CommonBanner";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import Pagination from "@/components/Common/Pagination";
+import { serviceProvider } from "@/utils/serviceProvider";
+import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Case Studies | Kodetri Technologies",
+  description: "Explore our successful case studies and see how Kodetri Technologies transforms businesses with innovative digital solutions.",
+  alternates: {
+    canonical: "/case-studies",
+  },
+};
+
+const fetchCaseStudies = async (page: number, count: number) => {
+  try {
+    const serverProvider = await serviceProvider();
+    const response = await serverProvider.getMethod(`api/case-studies?page=${page}&count=${count}`);
+    return response?.data || {};
+  } catch (error) {
+    return null;
+  }
+};
+
+const CaseStudiesListing = async (props: { searchParams: Promise<{ page?: string; count?: string }> }) => {
+  const searchParams = await props.searchParams;
+  const page = Number(searchParams?.page) || 1;
+  const count = Number(searchParams?.count) || 6;
+
+  const caseStudiesData = await fetchCaseStudies(page, count);
+  const caseStudies = caseStudiesData?.data || [];
+
+  return (
+    <div className="bg-white">
+      <CommonBanner
+        title="Our Success Stories"
+        imageUrl="/img/banner.webp"
+        height="h-[450px]"
+        subtitle="Explore our journey of transforming ideas into digital excellence through innovative design and development."
+      />
+
+      <section className="py-24 bg-gray-50 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#4DB7FF]/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#064268]/5 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+
+          <div className="text-center mb-16 max-w-3xl mx-auto">
+            <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
+              FEATURED CASE STUDIES
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6">
+              Empowering Businesses with <span className="text-[#4DB7FF]">Digital Solutions</span>
+            </h2>
+            <div className="w-24 h-1 bg-[#4DB7FF] mx-auto rounded-full" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {caseStudies.map((item: any, index: number) => (
+              <div
+                key={index}
+                className="group relative bg-white rounded-[2rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.05)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.15)] transition-all duration-500 hover:-translate-y-3 cursor-pointer flex flex-col"
+              >
+                <Link
+                  href={`/case-studies/${item.slug}`}
+                  className="block relative aspect-[4/3] overflow-hidden bg-gray-100"
+                >
+                  <Image
+                    src={item.featured_image || "/img/static.webp"}
+                    alt={item.name}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-[#064268]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6 text-center">
+                    <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                      <span className="inline-flex items-center justify-center w-14 h-14 bg-[#4DB7FF] rounded-full text-[#064268] mb-4 shadow-xl">
+                        <ArrowUpRight className="w-7 h-7" />
+                      </span>
+                      <p className="text-white font-medium text-lg leading-relaxed">
+                        Read Case Study
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+
+                <div className="p-8 bg-white flex flex-col flex-grow">
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="text-xs font-bold text-[#4DB7FF] uppercase tracking-wider">{item.industry}</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[#064268] group-hover:text-[#4DB7FF] transition-colors duration-300 mb-3 line-clamp-2">
+                    {item.name}
+                  </h3>
+                  <p className="text-gray-500 text-sm leading-6 line-clamp-3 mb-6 flex-grow">
+                    {item.shortDescription}
+                  </p>
+
+                  <div className="pt-6 border-t border-gray-100 flex items-center justify-between mt-auto">
+                    <Link
+                      href={`/case-studies/${item.slug}`}
+                      className="text-[#064268] font-bold text-sm tracking-widest uppercase hover:text-[#4DB7FF] transition-colors"
+                    >
+                      VIEW CASE STUDY
+                    </Link>
+                    <Link
+                      href={`/case-studies/${item.slug}`}
+                      className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#4DB7FF] group-hover:text-[#064268] transition-all"
+                    >
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <Pagination data={caseStudiesData} />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default CaseStudiesListing;

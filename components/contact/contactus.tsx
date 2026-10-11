@@ -137,7 +137,7 @@ const ContactUs = () => {
     <section className="bg-white py-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-20">
         <div className="space-y-12">
-          <div data-aos="fade-right">
+          <div>
             <span className="inline-block px-4 py-1.5 bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold uppercase tracking-widest rounded-full mb-6 italic">
               Connect with Excellence
             </span>
@@ -157,8 +157,6 @@ const ContactUs = () => {
             {contactInfo.map((item, idx) => (
               <div
                 key={idx}
-                data-aos="fade-up"
-                data-aos-delay={item.delay}
                 className="group flex flex-col p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(77,183,255,0.12)] transition-all duration-500 hover:-translate-y-2"
               >
                 <div className="w-14 h-14 rounded-2xl bg-[#064268] flex items-center justify-center text-[#4DB7FF] mb-6 group-hover:bg-[#4DB7FF] group-hover:text-white transition-all duration-500 transform group-hover:rotate-6">
@@ -174,7 +172,7 @@ const ContactUs = () => {
             ))}
           </div>
 
-          <div data-aos="fade-right" data-aos-delay="500" className="pt-8">
+          <div className="pt-8">
             <p className="text-[#064268] font-bold text-sm uppercase tracking-widest mb-6 border-l-4 border-[#4DB7FF] pl-4">
               Social Connection
             </p>
@@ -200,7 +198,7 @@ const ContactUs = () => {
           </div>
         </div>
 
-        <div data-aos="zoom-in" className="relative">
+        <div className="relative">
           <div className="absolute inset-0 bg-gradient-to-tr from-[#064268] to-[#4DB7FF] rounded-[40px] transform rotate-3 scale-105 opacity-5 blur-2xl"></div>
           <div className="relative bg-white rounded-[40px] shadow-[0_30px_100px_rgba(6,66,104,0.1)] p-10 md:p-14 border border-gray-100 overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#4DB7FF]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
@@ -338,7 +336,6 @@ const ContactUs = () => {
 
       <div className="mt-24 px-6 lg:px-12">
         <div
-          data-aos="fade-up"
           className="rounded-[40px] overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border-8 border-white"
         >
           <iframe

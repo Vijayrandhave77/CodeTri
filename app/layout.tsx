@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Hammersmith_One } from "next/font/google";
+import { Geist, Geist_Mono, Hammersmith_One, Montserrat } from "next/font/google";
 import "./globals.css";
 import "./main.css";
 import Script from "next/script";
@@ -19,6 +19,12 @@ const hammersmithOne = Hammersmith_One({
   weight: "400",
   variable: "--font-hammersmith",
   subsets: ["latin"],
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -116,7 +122,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} ${montserrat.variable} antialiased overflow-x-hidden`}
       >
         <Toaster position="top-center" />
         {children}

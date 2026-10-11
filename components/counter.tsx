@@ -28,7 +28,7 @@ const Counter = () => {
         <div className="counter-wrapper flex flex-col lg:flex-row gap-12">
 
           {/* LEFT SECTION (SMALL WIDTH) */}
-          <div data-aos="fade-right" className="lg:w-2/5">
+          <div className="lg:w-2/5">
             <span className="inline-block bg-[var(--secondary-color)] text-[var(--primary-color)] text-sm font-semibold px-6 py-2 rounded-full mb-4">
               INSIGHTS
             </span>
@@ -52,7 +52,7 @@ const Counter = () => {
           {/* RIGHT SECTION (BIG WIDTH) */}
           <div className="lg:w-3/5 grid grid-cols-1 md:grid-cols-3 gap-8">
             {stats.map((item, index) => (
-              <div data-aos="fade-up" data-aos-delay={index * 150} key={item.id} className="counter-card">
+              <div key={item.id} className="counter-card">
                 <div className="icon-wrapper">
                   <span className="icon-bg"></span>
                   {item.icon}

@@ -1,114 +1,126 @@
 "use client";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay } from "swiper/modules";
+import React from "react";
 import Image from "next/image";
-import Tilt from "react-parallax-tilt";
-import "swiper/css";
-import "swiper/css/pagination";
-
-import {
-  FaCode,
-  FaMobileAlt,
-  FaPaintBrush,
-  FaBullhorn,
-} from "react-icons/fa";
+import Link from "next/link";
 
 const services = [
   {
-    title: "Web Development",
-    desc: "Modern & scalable web solutions",
-    image: "/img/external/service-pexels.webp",
-    icon: <FaCode />,
-    points: ["Responsive UI", "SEO Friendly", "Fast Performance"],
+    title: "Website Design & Development",
+    desc: "Business websites, corporate websites, landing pages and custom website redesign.",
+    image: "/img/services/ill-web-design.svg",
+    link: "/static-website",
+  },
+  {
+    title: "WordPress Website Development",
+    desc: "Custom WordPress websites, business websites, portfolio websites, theme customization and CMS solutions.",
+    image: "/img/services/ill-wordpress.svg",
+    link: "/word-press",
+  },
+  {
+    title: "E-commerce Development",
+    desc: "Online stores, product catalogues, payment gateway integration and order management.",
+    image: "/img/services/ill-ecommerce.svg",
+    link: "/dynamic-website",
+  },
+  {
+    title: "Custom Web Application Development",
+    desc: "Business portals, admin panels, dashboards, booking systems and custom web platforms.",
+    image: "/img/services/ill-web-app.svg",
+    link: "/services",
   },
   {
     title: "Mobile App Development",
-    desc: "Android & iOS applications",
-    image: "/img/appdevelopment.webp",
-    icon: <FaMobileAlt />,
-    points: ["Flutter & React Native", "Secure APIs", "App Store Support"],
+    desc: "Android apps, iOS apps, cross-platform applications and custom mobile solutions.",
+    image: "/img/services/ill-mobile-app.svg",
+    link: "/mobile-app",
   },
   {
-    title: "UI / UX Design",
-    desc: "User-centered design approach",
-    image: "/img/uiux.webp",
-    icon: <FaPaintBrush />,
-    points: ["Figma Design", "Wireframing", "Prototyping"],
+    title: "AI-Based Platform Development",
+    desc: "AI-powered platforms, intelligent business solutions, AI integration and workflow automation.",
+    image: "/img/services/ill-ai-platform.svg",
+    link: "/services",
   },
   {
-    title: "Digital Marketing",
-    desc: "Grow your business online",
-    image: "/img/digitalmarketing.webp",
-    icon: <FaBullhorn />,
-    points: ["SEO Optimization", "Social Media", "Lead Generation"],
+    title: "UI/UX Design",
+    desc: "Wireframes, prototypes, user-friendly interfaces and responsive design systems.",
+    image: "/img/services/ill-ui-ux.svg",
+    link: "/logo-&-graphic-design",
   },
-
+  {
+    title: "SEO & Website Optimization",
+    desc: "On-page SEO, technical SEO, website performance, speed optimization and search ranking improvement.",
+    image: "/img/services/ill-seo.svg",
+    link: "/services",
+  },
 ];
 
 export default function ServiceUI() {
   return (
-    <section className="py-20 service-section">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* HEADING */}
-        <div data-aos="fade-up" className="package-heading text-center mb-16">
-          <h2 className="package-title-heading">Our Services</h2>
-          <p className="package-desc-heading">
+    <section className="relative w-full py-14 md:py-18 px-4 sm:px-6 flex flex-col items-center justify-center bg-[#F8FAFC] border-t border-slate-100">
+      {/* Content wrapper */}
+      <div className="relative z-10 w-full max-w-[1240px] mx-auto flex flex-col items-center">
+        {/* SECTION HEADER */}
+        <div className="text-center max-w-3xl mb-11 md:mb-13 px-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-2.5">
+            Our Services
+          </h2>
+          <p className="text-sm sm:text-base md:text-lg text-slate-500 font-normal italic">
             Transforming Ideas Into Scalable Solutions
           </p>
-          <span className="package-heading-line"></span>
         </div>
 
-        {/* SWIPER */}
-        <Swiper
-          data-aos="fade-up"
-          data-aos-delay="200"
-          modules={[Pagination, Autoplay]}
-          spaceBetween={24}
-          loop={true}
-          autoplay={{
-            delay: 2500,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-          }}
-          pagination={{ clickable: true }}
-          breakpoints={{
-            0: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 4 },
-          }}
-          className="service-swiper"
-        >
+        {/* 8 CARDS GRID (4 columns x 2 rows) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 w-full mb-10 md:mb-12">
           {services.map((item, index) => (
-            <SwiperSlide key={index}>
-              <Tilt tiltMaxAngleX={8} tiltMaxAngleY={8} scale={1.02} transitionSpeed={2000} className="service-card h-full">
-                {/* IMAGE */}
-                <div className="card-image absolute inset-0 w-full h-full z-0 pointer-events-none">
-                  <Image src={item.image} alt={item.title} fill className="object-cover" />
-                </div>
+            <div
+              key={index}
+              onClick={() => (window.location.href = item.link)}
+              className="group bg-white rounded-[22px] p-[18px] pb-6 flex flex-col items-center text-center border border-slate-100/90 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_-8px_rgba(0,0,0,0.12)] hover:border-slate-200 hover:-translate-y-2 transition-all duration-300 cursor-pointer relative"
+            >
+              {/* Card Top Image Thumbnail */}
+              <div className="relative w-full h-[155px] rounded-[16px] overflow-hidden mb-[18px] bg-[#091E33]">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  priority={index < 4}
+                />
+              </div>
 
-                {/* CONTENT */}
-                <div className="card-content relative z-10 flex flex-col h-full p-8 text-left">
-                  <div className="card-icon">{item.icon}</div>
+              {/* Title */}
+              <h3 className="text-[17px] font-bold text-slate-900 mb-2 tracking-tight group-hover:text-[#0D6EFD] transition-colors">
+                {item.title}
+              </h3>
 
-                  <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                  <p className="text-sm mb-6">{item.desc}</p>
+              {/* Description (Italic style matching demo) */}
+              <p className="text-[13px] text-slate-500 italic leading-relaxed mb-5 px-1 min-h-[48px] line-clamp-3">
+                {item.desc}
+              </p>
 
-                  <ul className="service-points space-y-2 mt-auto">
-                    {item.points.map((point, i) => (
-                      <li key={i} className="flex items-center text-sm">
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* CTA */}
-                  <span className="service-cta inline-flex mt-4 font-semibold text-blue-500 hover:text-blue-400">Learn More →</span>
-                </div>
-              </Tilt>
-            </SwiperSlide>
+              {/* MORE Button */}
+              <Link
+                href={item.link}
+                onClick={(e) => e.stopPropagation()}
+                className="mt-auto inline-block text-[11px] font-bold tracking-[0.14em] uppercase text-slate-800 border-b-2 border-slate-800 pb-0.5 group-hover:text-[#0D6EFD] group-hover:border-[#0D6EFD] transition-all"
+              >
+                MORE
+              </Link>
+            </div>
           ))}
-        </Swiper>
+        </div>
+
+        {/* BOTTOM ACTION BUTTON */}
+        <div className="flex justify-center">
+          <Link
+            href="/services"
+            className="inline-flex items-center justify-center px-10 py-3.5 rounded-full bg-[#064268] hover:bg-[#084D79] text-white text-sm font-semibold tracking-wide shadow-[0_4px_16px_rgba(6,66,104,0.25)] hover:shadow-[0_6px_22px_rgba(6,66,104,0.35)] transition-all duration-300 hover:-translate-y-0.5"
+          >
+            View More Services
+          </Link>
+        </div>
       </div>
     </section>
   );

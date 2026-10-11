@@ -39,8 +39,6 @@ function NewscardContent() {
           {news?.map((item: any, index: number) => (
             <div
               key={item._id || index}
-              data-aos="fade-up"
-              data-aos-delay={index * 150}
               className="group bg-white rounded-[32px] overflow-hidden border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_60px_rgba(6,66,104,0.12)] transition-all duration-500 hover:-translate-y-3 flex flex-col h-full"
             >
               <div className="relative h-72 overflow-hidden shrink-0">
@@ -95,7 +93,7 @@ function NewscardContent() {
         </div>
 
         {news?.length > 0 && (
-          <div data-aos="fade-up" className="mt-12">
+          <div className="mt-12">
             <Pagination data={pagination} />
           </div>
         )}

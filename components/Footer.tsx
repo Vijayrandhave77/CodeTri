@@ -47,11 +47,11 @@ const Footer = () => {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#4DB7FF]/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#4DB7FF]/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+      <div className="w-full px-6 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
 
           {/* Brand Column */}
-          <div data-aos="fade-up" className="space-y-8">
+          <div className="space-y-8">
             <Link href="/" className="inline-block transition-transform duration-300 hover:scale-105">
               <div className="flex items-center gap-3">
                 <span className="text-3xl font-extrabold text-white tracking-tighter">
@@ -79,7 +79,7 @@ const Footer = () => {
 
           {/* Link Columns */}
           {footerLinks.map((group, groupIdx) => (
-            <div key={groupIdx} data-aos="fade-up" data-aos-delay={100 * (groupIdx + 1)} className="space-y-8">
+            <div key={groupIdx} className="space-y-8">
               <h3 className="text-white font-bold text-lg tracking-wide uppercase flex items-center gap-3">
                 <span className="w-6 h-[2px] bg-[#4DB7FF] rounded-full"></span>
                 {group.title}
@@ -101,7 +101,7 @@ const Footer = () => {
           ))}
 
           {/* Contact Column */}
-          <div data-aos="fade-up" data-aos-delay="300" className="space-y-8">
+          <div className="space-y-8">
             <h3 className="text-white font-bold text-lg tracking-wide uppercase flex items-center gap-3">
               <span className="w-6 h-[2px] bg-[#4DB7FF] rounded-full"></span>
               Join Us

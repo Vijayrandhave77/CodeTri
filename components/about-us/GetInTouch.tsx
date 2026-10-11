@@ -15,7 +15,7 @@ const GetInTouch = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#064268]/80 via-transparent to-[#064268]/80" />
       </div>
 
-      <div className="relative z-10 text-center px-6 max-w-4xl" data-aos="fade-up">
+      <div className="relative z-10 text-center px-6 max-w-4xl">
         <span className="inline-block py-1.5 px-6 rounded-full bg-[#4DB7FF]/10 text-[#4DB7FF] text-[10px] font-bold tracking-[0.3em] uppercase mb-8 border border-[#4DB7FF]/20 backdrop-blur-md">
           LET'S COLLABORATE
         </span>

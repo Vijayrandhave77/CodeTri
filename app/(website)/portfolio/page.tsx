@@ -38,7 +38,7 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
 
-          <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
             <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
               FEATURED WORK
             </span>
@@ -53,8 +53,6 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
               <div
                 key={index}
                 className="group relative bg-white rounded-[2rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.05)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.15)] transition-all duration-500 hover:-translate-y-3 cursor-pointer"
-                data-aos="fade-up"
-                data-aos-delay={index * 100}
               >
                 <div className="flex items-center gap-1.5 px-5 py-3.5 bg-gray-50 group-hover:bg-[#064268]/5 transition-colors">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
@@ -122,7 +120,7 @@ const PortfolioSection = async (props: { searchParams: Promise<{ page?: string; 
             ))}
           </div>
 
-          <div data-aos="fade-up">
+          <div>
             <Pagination data={portfolioData} />
           </div>
         </div>

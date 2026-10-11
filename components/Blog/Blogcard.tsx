@@ -62,7 +62,7 @@ const Blogcard = () => {
       <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#4DB7FF]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+        <div className="text-center mb-16 max-w-3xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             INSIGHTS & NEWS
           </span>
@@ -81,8 +81,6 @@ const Blogcard = () => {
               <article
                 key={index}
                 className="group bg-white rounded-[2rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.12)] transition-all duration-500 hover:-translate-y-3 flex flex-col h-full"
-                data-aos="fade-up"
-                data-aos-delay={index * 100}
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
@@ -137,7 +135,7 @@ const Blogcard = () => {
             ))}
         </div>
 
-        <div data-aos="fade-up">
+        <div>
           <Pagination data={pagination} />
         </div>
       </div>

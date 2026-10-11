@@ -42,11 +42,19 @@ const MobileMenu = () => {
       >
         <div className="flex justify-between items-center p-5 border-b-[0.5px] border-black/10">
           <Image
+<<<<<<< Updated upstream
             src="/sublogo.webp"
             width={90}
             height={45}
             alt="KodeTri Logo"
             className="object-contain"
+=======
+            src="/kodetri-logo-enhanced.png"
+            width={80}
+            height={44}
+            alt="Kodetri Technologies Logo"
+            className="h-10 w-auto object-contain"
+>>>>>>> Stashed changes
           />
 
           <button
@@ -57,11 +65,11 @@ const MobileMenu = () => {
           </button>
         </div>
 
-        <nav className="flex flex-col gap-6 p-6 text-lg font-medium">
+        <nav className="flex flex-col gap-5 p-6 text-base font-bold text-[#064268] font-montserrat">
           <Link
             onClick={() => setOpen(false)}
             href="/"
-            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
+            className="flex items-center gap-3 hover:text-[#1AA1BF] transition-colors"
           >
             <FiHome className="text-xl" />
             Home
@@ -69,15 +77,15 @@ const MobileMenu = () => {
           <Link
             onClick={() => setOpen(false)}
             href="/about"
-            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
+            className="flex items-center gap-3 hover:text-[#1AA1BF] transition-colors"
           >
             <FiInfo className="text-xl" />
-            About
+            About Us
           </Link>
           <div className="flex flex-col">
             <button
               onClick={() => setServicesOpen(!servicesOpen)}
-              className="flex justify-between items-center w-full hover:text-[#064268] transition-colors"
+              className="flex justify-between items-center w-full hover:text-[#1AA1BF] transition-colors font-bold text-[#064268]"
             >
               <div className="flex items-center gap-3">
                 <FiServer className="text-xl" />
@@ -88,43 +96,43 @@ const MobileMenu = () => {
               />
             </button>
             <div 
-              className={`flex flex-col gap-4 overflow-hidden transition-all duration-300 ${
-                servicesOpen ? "max-h-[500px] mt-4 opacity-100" : "max-h-0 opacity-0"
+              className={`flex flex-col gap-3 overflow-hidden transition-all duration-300 ${
+                servicesOpen ? "max-h-[500px] mt-3 opacity-100" : "max-h-0 opacity-0"
               }`}
             >
-              <div className="flex flex-col gap-4 ml-8 text-base text-gray-600">
+              <div className="flex flex-col gap-3 ml-7 text-sm font-semibold text-slate-600">
                 <Link
                   onClick={() => setOpen(false)}
                   href="/static-website"
-                  className="hover:text-[#064268] transition-colors"
+                  className="hover:text-[#1AA1BF] transition-colors"
                 >
                   Static Website Development
                 </Link>
                 <Link
                   onClick={() => setOpen(false)}
                   href="/dynamic-website"
-                  className="hover:text-[#064268] transition-colors"
+                  className="hover:text-[#1AA1BF] transition-colors"
                 >
                   Web Application Development
                 </Link>
                 <Link
                   onClick={() => setOpen(false)}
                   href="/mobile-app"
-                  className="hover:text-[#064268] transition-colors"
+                  className="hover:text-[#1AA1BF] transition-colors"
                 >
                   Mobile App Development
                 </Link>
                 <Link
                   onClick={() => setOpen(false)}
                   href="/word-press"
-                  className="hover:text-[#064268] transition-colors"
+                  className="hover:text-[#1AA1BF] transition-colors"
                 >
                   WordPress Development
                 </Link>
                 <Link
                   onClick={() => setOpen(false)}
                   href="/logo-&-graphic-design"
-                  className="hover:text-[#064268] transition-colors"
+                  className="hover:text-[#1AA1BF] transition-colors"
                 >
                   UI / UX Design
                 </Link>
@@ -134,7 +142,7 @@ const MobileMenu = () => {
           <Link
             onClick={() => setOpen(false)}
             href="/portfolio"
-            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
+            className="flex items-center gap-3 hover:text-[#1AA1BF] transition-colors"
           >
             <FiBriefcase className="text-xl" />
             Portfolio
@@ -142,18 +150,26 @@ const MobileMenu = () => {
           <Link
             onClick={() => setOpen(false)}
             href="/blog"
-            className="flex items-center gap-3 hover:text-[#064268] transition-colors"
+            className="flex items-center gap-3 hover:text-[#1AA1BF] transition-colors"
           >
             <FiEdit className="text-xl" />
             Blog
+          </Link>
+          <Link
+            onClick={() => setOpen(false)}
+            href="/contact"
+            className="flex items-center gap-3 hover:text-[#1AA1BF] transition-colors"
+          >
+            <FiUsers className="text-xl" />
+            Contact Us
           </Link>
 
           <Link
             onClick={() => setOpen(false)}
             href="/contact"
-            className="mt-4 px-6 py-3 text-center font-bold text-white bg-gradient-to-r from-[#064268] to-[#064268] rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+            className="mt-4 px-6 py-3.5 text-center font-bold text-white bg-[#1AA1BF] hover:bg-[#148A9F] rounded-full shadow-[0_4px_16px_rgba(26,161,191,0.35)] transition-all duration-300"
           >
-            Contact Now
+            Book Consultation
           </Link>
         </nav>
       </aside>

@@ -65,10 +65,10 @@ const packages = [
 const Package = () => {
   return (
     <section className="package-wrapper py-20">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full px-6 lg:px-12">
 
         {/* ===== SECTION HEADING (Portfolio Style) ===== */}
-        <div data-aos="fade-up" className="package-heading text-center mb-16">
+        <div className="package-heading text-center mb-16">
           <h2 className="package-title-heading">Our Pricing Packages</h2>
           <p className="package-desc-heading">
             Choose a flexible pricing plan tailored to your business needs.
@@ -84,8 +84,6 @@ const Package = () => {
           {packages.map((item, index) => (
             <div
               key={item.id}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
               className={`package-card ${index === 1 ? "featured" : ""
                 }`}
             >

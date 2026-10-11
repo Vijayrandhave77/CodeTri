@@ -18,7 +18,7 @@ export default async function Blog() {
 
   return (
     <section className="p-5 pb-10">
-      <div data-aos="fade-up" className="package-heading text-center mb-16">
+      <div className="package-heading text-center mb-16">
         <h2 className="package-title-heading">
           {" "}
           Stay Updated With Our Latest Blogs
@@ -33,8 +33,6 @@ export default async function Blog() {
       <div className="grid md:grid-cols-3 gap-6">
         {blogs.map((blog: any, index: any) => (
           <div
-            data-aos="fade-up"
-            data-aos-delay={index * 150}
             key={index}
             className="bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:-translate-y-1 will-change-transform p-5"
           >

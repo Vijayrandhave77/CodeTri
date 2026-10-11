@@ -27,9 +27,9 @@ const projects = [
 const Portfolio = () => {
   return (
     <section className="portfolio-section">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="w-full px-6 lg:px-12">
         {/* HEADING */}
-        <div data-aos="fade-up" className="text-center mb-16">
+        <div className="text-center mb-16">
           <h2 className="portfolio-title">Our Portfolio</h2>
           <p className="portfolio-desc">
             Explore some of the digital solutions delivered by Kodetri
@@ -43,7 +43,7 @@ const Portfolio = () => {
         {/* GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {projects.map((project, index) => (
-            <div data-aos="fade-up" data-aos-delay={index * 100} key={index}>
+            <div key={index}>
               <Tilt tiltMaxAngleX={10} tiltMaxAngleY={10} scale={1.02} transitionSpeed={2000} className="portfolio-card group h-full">
                 <Image
                   src={project.image}

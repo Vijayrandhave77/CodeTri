@@ -30,7 +30,7 @@ export default function MissionVision() {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Heading */}
-        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+        <div className="text-center mb-16 max-w-3xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             OUR PURPOSE
           </span>
@@ -48,8 +48,6 @@ export default function MissionVision() {
                 group bg-white rounded-[2.5rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.12)] transition-all duration-500 hover:-translate-y-3 relative flex flex-col
                 ${item.isCore ? "bg-gradient-to-br from-[#064268] to-[#064268]/90 text-white border-transparent" : ""}
               `}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
             >
               {/* Top Accent Bar */}
               {!item.isCore && (

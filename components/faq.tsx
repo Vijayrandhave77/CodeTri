@@ -31,7 +31,7 @@ export default function Faq() {
       <div className="faq-overlay" />
 
       <div className="relative max-w-7xl mx-auto px-6 py-24 flex justify-end">
-        <div data-aos="fade-left" className="faq-card w-full max-w-xl rounded-2xl p-10 text-white">
+        <div className="faq-card w-full max-w-xl rounded-2xl p-10 text-white">
           <h2 className="text-3xl font-semibold mb-6">
             Frequently Asked Questions
           </h2>

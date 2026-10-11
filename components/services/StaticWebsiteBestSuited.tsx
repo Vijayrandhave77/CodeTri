@@ -24,7 +24,7 @@ const StaticWebsiteBestSuited = () => {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* HEADER */}
-        <div className="text-center mb-32 max-w-3xl mx-auto" data-aos="fade-up">
+        <div className="text-center mb-32 max-w-3xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             WHO IS IT FOR?
           </span>
@@ -50,8 +50,6 @@ const StaticWebsiteBestSuited = () => {
                 <div
                   key={index}
                   className="relative flex flex-col items-center group"
-                  data-aos="zoom-in"
-                  data-aos-delay={index * 100}
                 >
                   {/* CONTENT (TOP or BOTTOM) */}
                   <div className={`
