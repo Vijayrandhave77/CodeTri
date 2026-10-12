@@ -5,6 +5,7 @@ import Testimonial from "@/components/Testimonial";
 import About from "@/components/About";
 import Counter from "@/components/counter";
 import Portfolio from "@/components/portfolio";
+import Industries from "@/components/Industries";
 import Faq from "@/components/faq";
 import Technology2 from "@/components/Technology2";
 import ServicesUI from "@/components/Service";
@@ -23,7 +24,7 @@ export default function Home() {
       <Package />
       <Technology2 />
       <Portfolio />
-      <Faq />
+      <Industries />
       <Testimonial />
       <Counter />
       <Suspense fallback={<BlogSkeleton />}>

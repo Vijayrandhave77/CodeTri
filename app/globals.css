@@ -698,3 +698,34 @@ span a {
 .animate-whatsapp {
   animation: whatsapp-pulse 2s infinite;
 }
+
+/* Testimonial Infinite Marquee Slider */
+@keyframes testimonial-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-testimonial-marquee {
+  display: flex;
+  width: max-content;
+  animation: testimonial-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.group-marquee:hover .animate-testimonial-marquee,
+.animate-testimonial-marquee:hover,
+.animate-testimonial-marquee.is-paused {
+  animation-play-state: paused !important;
+}
+
+.testimonial-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+}

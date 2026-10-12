@@ -16,82 +16,106 @@ const fetchData = async () => {
     return [];
   }
 };
+const cleanText = (html: string) => {
+  if (!html) return "";
+  return html
+    .replace(/<[^>]*>?/gm, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+};
+
 export default async function Blog() {
   const blogs = (await fetchData()) || [];
 
   return (
-    <section className="p-5 pb-10">
-      <div data-aos="fade-up" className="package-heading text-center mb-16">
-        <h2 className="package-title-heading">
-          {" "}
-          Stay Updated With Our Latest Blogs
-        </h2>
-        <p className="package-desc-heading">
-          Explore expert insights, development guides, and the latest technology
-          trends from the team at Kodetri Technologies.
-        </p>
-        <span className="package-heading-line"></span>
-      </div>
+    <section className="py-20 lg:py-28 bg-[#F8FAFC]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div data-aos="fade-up" className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#64bcd0]/40 shadow-xs text-[#064268] text-xs sm:text-sm font-semibold tracking-wide mb-4">
+            <span className="text-sm text-[#64bcd0]">★</span>
+            <span>Our Latest Insights</span>
+          </div>
 
-      <div className="grid md:grid-cols-3 gap-10">
-        {blogs.map((blog: any, index: any) => (
-          <article
-            key={index}
-            className="group bg-white rounded-[2rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.12)] transition-all duration-500 hover:-translate-y-3 flex flex-col h-full"
-            data-aos="fade-up"
-            data-aos-delay={index * 150}
-          >
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <Image
-                src={blog?.featured_image || "/img/Image-not-found.webp"}
-                alt={blog?.title || "Blog Image"}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#064268]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-[1.2]">
+            Stay Updated With{" "}
+            <span className="text-[#64bcd0]">Our Latest Blogs</span>
+          </h2>
 
-              <div className="absolute top-6 left-6 z-20">
-                <span className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-xl text-[#064268] text-xs font-bold shadow-lg group-hover:bg-[#4DB7FF] group-hover:text-white transition-colors duration-300">
-                  <BiCategory size={12} />
-                  {blog?.category || "Blog"}
-                </span>
-              </div>
-            </div>
+          <div className="mt-4 mx-auto h-1 w-20 rounded-full bg-gradient-to-r from-[#064268] to-[#64bcd0]" />
 
-            <div className="p-8 flex flex-col flex-grow">
-              <div className="flex items-center gap-5 text-gray-400 text-xs font-bold tracking-widest uppercase mb-4">
-                <span className="flex items-center gap-1.5 group-hover:text-[#4DB7FF] transition-colors">
-                  <Calendar size={14} />
-                  {formatDate(blog?.createdAt)}
-                </span>
-              </div>
-              <Link href={`/blog/${blog?.slug}`}>
-                <h3 className="text-2xl font-bold text-[#064268] leading-tight mb-6 group-hover:text-[#4DB7FF] transition-colors duration-300">
-                  {blog?.title}
-                </h3>
-              </Link>
+          <p className="text-slate-600 mt-4 text-base sm:text-lg font-medium leading-relaxed">
+            Explore expert insights, development guides, and the latest technology trends from the team at Kodetri Technologies.
+          </p>
+        </div>
 
-              <div
-                className="text-[15px] md:text-[16px] leading-[26px] md:leading-[28px] text-gray-600 blog-content line-clamp-3"
-                dangerouslySetInnerHTML={{ __html: blog?.content || "" }}
-              />
+        {/* Blog Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {blogs.map((blog: any, index: any) => (
+            <article
+              key={blog?._id || index}
+              className="group bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(6,66,104,0.05)] border border-slate-200/80 hover:shadow-[0_16px_36px_rgba(6,66,104,0.12)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full"
+              data-aos="fade-up"
+              data-aos-delay={index * 150}
+            >
+              {/* Featured Image (aspect-video so 16:9 thumbnails are not cut) */}
+              <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
+                <Image
+                  src={blog?.featured_image || "/img/Image-not-found.webp"}
+                  alt={blog?.title || "Blog Image"}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
 
-              <div className="mt-auto pt-6 border-t border-gray-50">
-                <Link
-                  href={`/blog/${blog?.slug}`}
-                  className="inline-flex items-center gap-3 text-[#064268] font-bold text-sm tracking-widest uppercase group/link"
-                >
-                  Read Narrative
-                  <span className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover/link:bg-[#064268] group-hover/link:text-white transition-all duration-300 translate-x-0 group-hover/link:translate-x-1">
-                    <ArrowRight size={16} />
+                {/* Category Badge on Top-Right of Image */}
+                <div className="absolute top-3.5 right-3.5 z-10">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#064268] font-bold text-xs shadow-md border border-white/60">
+                    <BiCategory size={12} className="text-[#64bcd0]" />
+                    {blog?.category || "Technology"}
                   </span>
-                </Link>
+                </div>
               </div>
-            </div>
 
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#064268] to-[#4DB7FF] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-          </article>
-        ))}
+              {/* Card Body */}
+              <div className="p-6 sm:p-7 flex flex-col flex-grow">
+                {/* Date */}
+                <div className="flex items-center gap-2 text-slate-400 font-medium text-xs mb-3">
+                  <Calendar size={13} className="text-[#64bcd0]" />
+                  <span>{formatDate(blog?.createdAt)}</span>
+                </div>
+
+                {/* Title */}
+                <Link href={`/blog/${blog?.slug}`} className="block mb-3">
+                  <h3 className="text-xl sm:text-[22px] font-bold text-[#064268] leading-snug line-clamp-2 group-hover:text-[#64bcd0] transition-colors">
+                    {blog?.title}
+                  </h3>
+                </Link>
+
+                {/* Clean Excerpt (No raw HTML tags) */}
+                <p className="text-slate-600 text-sm leading-relaxed line-clamp-3 mb-6 font-normal">
+                  {blog?.meta_description || cleanText(blog?.content)}
+                </p>
+
+                {/* Read More Button */}
+                <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <Link
+                    href={`/blog/${blog?.slug}`}
+                    className="inline-flex items-center gap-2 text-[#064268] font-bold text-sm tracking-wide group/link hover:text-[#64bcd0] transition-colors"
+                  >
+                    <span>Read More</span>
+                    <span className="w-7 h-7 rounded-full bg-[#064268]/5 flex items-center justify-center text-[#064268] group-hover/link:bg-[#064268] group-hover/link:text-white transition-all duration-300 group-hover/link:translate-x-1">
+                      <ArrowRight size={14} />
+                    </span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Bottom Gradient Line on Hover (expands from left) */}
+              <div className="h-1 w-full bg-gradient-to-r from-[#064268] to-[#64bcd0] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
