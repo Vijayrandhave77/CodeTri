@@ -24,18 +24,22 @@ const projects = [
   },
 ];
 
+import Link from "next/link";
+
 const Portfolio = () => {
   return (
     <section className="portfolio-section">
       <div className="w-full px-6 lg:px-12">
         {/* HEADING */}
-        <div className="text-center mb-16">
-          <h2 className="portfolio-title">Our Portfolio</h2>
+        <div className="text-center mb-16 max-w-3xl mx-auto">
+          <span className="text-xs md:text-sm font-bold tracking-[0.18em] uppercase text-[#1AA1BF] mb-2 block">
+            — FEATURED PROJECTS —
+          </span>
+          <h2 className="portfolio-title">Featured Projects & Portfolio</h2>
           <p className="portfolio-desc">
-            Explore some of the digital solutions delivered by Kodetri
-            Technologies. Our portfolio showcases high-quality web, mobile, and
-            software projects designed to drive business growth and user
-            engagement.
+            Explore some of the high-impact digital products delivered by Kodetri
+            Technologies. From enterprise web applications to intuitive mobile experiences,
+            designed to accelerate growth.
           </p>
           <div className="portfolio-line" />
         </div>
@@ -69,6 +73,17 @@ const Portfolio = () => {
               </Tilt>
             </div>
           ))}
+        </div>
+
+        {/* Explore All CTA */}
+        <div className="mt-14 text-center">
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm bg-[#1AA1BF] hover:bg-[#148A9F] text-white shadow-[0_4px_18px_rgba(26,161,191,0.35)] hover:shadow-[0_8px_26px_rgba(26,161,191,0.5)] transition-all duration-200 group"
+          >
+            <span>Explore All Projects</span>
+            <span className="transition-transform group-hover:translate-x-1">→</span>
+          </Link>
         </div>
       </div>
     </section>

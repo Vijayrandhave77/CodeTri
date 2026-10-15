@@ -116,9 +116,10 @@ export default function ServiceUI() {
         <div className="flex justify-center">
           <Link
             href="/services"
-            className="inline-flex items-center justify-center px-10 py-3.5 rounded-full bg-[#064268] hover:bg-[#084D79] text-white text-sm font-semibold tracking-wide shadow-[0_4px_16px_rgba(6,66,104,0.25)] hover:shadow-[0_6px_22px_rgba(6,66,104,0.35)] transition-all duration-300 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center px-9 py-3.5 rounded-full font-bold text-white text-sm md:text-base bg-[#1AA1BF] hover:bg-[#148A9F] shadow-[0_4px_18px_rgba(26,161,191,0.35)] hover:shadow-[0_8px_26px_rgba(26,161,191,0.5)] transition-all duration-200 group"
           >
             View More Services
+            <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
       </div>
