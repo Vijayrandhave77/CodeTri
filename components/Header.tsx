@@ -46,18 +46,6 @@ const Header = () => {
             <span>Indore, MP, India</span>
           </div>
 
-<<<<<<< Updated upstream
-        {/* Logo */}
-        <Link href="/" className="flex items-center h-full">
-          <Image
-            src="/sublogo.webp"
-            alt="KodeTri Logo"
-            width={100}
-            height={50}
-            className="object-contain"
-          />
-        </Link>
-=======
           {/* Phone */}
           <div className="flex items-center gap-1.5">
             <svg
@@ -76,7 +64,6 @@ const Header = () => {
               +91 88178-54361
             </a>
           </div>
->>>>>>> Stashed changes
 
           {/* Email */}
           <div className="flex items-center gap-1.5">
@@ -294,11 +281,6 @@ const Header = () => {
               </Link>
             </li>
 
-<<<<<<< Updated upstream
-          <Link href="/blog" className="h-full flex items-center hover:text-[#064268] font-bold transition-all">
-            Blog
-          </Link>
-=======
             {/* Blog */}
             <li className="relative">
               <Link
@@ -323,7 +305,6 @@ const Header = () => {
               </Link>
             </li>
           </ul>
->>>>>>> Stashed changes
 
           {/* Right Action: Book Consultation Button */}
           <div className="hidden md:flex items-center">

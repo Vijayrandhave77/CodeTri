@@ -3,7 +3,18 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FiMenu, FiX, FiHome, FiInfo, FiServer, FiBriefcase, FiEdit, FiChevronDown } from "react-icons/fi";
+import { 
+  FiMenu, 
+  FiX, 
+  FiHome, 
+  FiInfo, 
+  FiServer, 
+  FiBriefcase, 
+  FiEdit, 
+  FiChevronDown, 
+  FiUsers, 
+  FiUser 
+} from "react-icons/fi";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);
@@ -42,19 +53,11 @@ const MobileMenu = () => {
       >
         <div className="flex justify-between items-center p-5 border-b-[0.5px] border-black/10">
           <Image
-<<<<<<< Updated upstream
-            src="/sublogo.webp"
-            width={90}
-            height={45}
-            alt="KodeTri Logo"
-            className="object-contain"
-=======
             src="/kodetri-logo-enhanced.png"
             width={80}
             height={44}
             alt="Kodetri Technologies Logo"
             className="h-10 w-auto object-contain"
->>>>>>> Stashed changes
           />
 
           <button
