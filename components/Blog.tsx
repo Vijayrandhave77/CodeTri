@@ -58,31 +58,40 @@ export default async function Blog() {
               data-aos="fade-up"
               data-aos-delay={index * 150}
             >
-              {/* Featured Image (aspect-video so 16:9 thumbnails are not cut) */}
-              <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
+              {/* Featured Image - 100% uncropped with ambient background */}
+              <div className="relative aspect-video w-full overflow-hidden bg-slate-100 flex items-center justify-center">
+                {/* Ambient blurred backdrop to seamlessly fill any aspect-ratio delta */}
+                <Image
+                  src={blog?.featured_image || "/img/Image-not-found.webp"}
+                  alt=""
+                  fill
+                  aria-hidden="true"
+                  className="object-cover blur-lg scale-125 opacity-40 select-none pointer-events-none"
+                />
+
+                {/* Full uncropped image */}
                 <Image
                   src={blog?.featured_image || "/img/Image-not-found.webp"}
                   alt={blog?.title || "Blog Image"}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  className="object-contain object-center relative z-10 transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-
-                {/* Category Badge on Top-Right of Image */}
-                <div className="absolute top-3.5 right-3.5 z-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#064268] font-bold text-xs shadow-md border border-white/60">
-                    <BiCategory size={12} className="text-[#64bcd0]" />
-                    {blog?.category || "Technology"}
-                  </span>
-                </div>
               </div>
 
               {/* Card Body */}
               <div className="p-6 sm:p-7 flex flex-col flex-grow">
-                {/* Date */}
-                <div className="flex items-center gap-2 text-slate-400 font-medium text-xs mb-3">
-                  <Calendar size={13} className="text-[#64bcd0]" />
-                  <span>{formatDate(blog?.createdAt)}</span>
+                {/* Category & Date Row */}
+                <div className="flex items-center justify-between gap-3 mb-3.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#064268]/5 text-[#064268] font-bold text-xs border border-[#064268]/10">
+                    <BiCategory size={12} className="text-[#64bcd0]" />
+                    {blog?.category || "Technology"}
+                  </span>
+
+                  <div className="flex items-center gap-1.5 text-slate-400 font-medium text-xs">
+                    <Calendar size={13} className="text-[#64bcd0]" />
+                    <span>{formatDate(blog?.createdAt)}</span>
+                  </div>
                 </div>
 
                 {/* Title */}
