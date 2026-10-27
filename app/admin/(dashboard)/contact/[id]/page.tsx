@@ -11,6 +11,7 @@ type ContactItem = {
   name: string;
   email: string;
   phone?: string;
+  subject?: string;
   message: string;
   createdAt: string;
 };
@@ -96,7 +97,7 @@ export default function ContactDetailPage({ params }: { params: Promise<{ id: st
 
         <div className="flex items-center gap-3">
           <a
-            href={`mailto:${inquiry.email}?subject=Reply to your inquiry`}
+            href={`mailto:${inquiry.email}?subject=Reply to: ${encodeURIComponent(inquiry.subject || "your inquiry")}`}
             className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-medium transition-colors"
           >
             <FiMail size={16} /> Reply via Email
@@ -117,7 +118,7 @@ export default function ContactDetailPage({ params }: { params: Promise<{ id: st
         <div className="p-6 md:p-8 border-b border-gray-100 bg-[#fefefe]">
           <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6 tracking-tight flex items-center gap-3">
             <span className="bg-blue-100 text-blue-800 text-xs px-2.5 py-1 rounded-md tracking-wider font-semibold uppercase shrink-0">Inquiry</span>
-            <span className="truncate">Message from {inquiry.name}</span>
+            <span className="truncate">{inquiry.subject || `Message from ${inquiry.name}`}</span>
           </h2>
 
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
