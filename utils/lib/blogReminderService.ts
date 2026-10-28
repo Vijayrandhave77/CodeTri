@@ -158,40 +158,83 @@ export function generateBlogReminderHtml(
 }
 
 /**
+ * Extracts date, time, and day-of-week components in the target timezone (default: Asia/Kolkata).
+ */
+export function getZonedTimeDetails(
+  date: Date,
+  timeZone: string = process.env.APP_TIMEZONE || "Asia/Kolkata"
+) {
+  try {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    const parts = formatter.formatToParts(date);
+    const get = (type: string) => parts.find((p) => p.type === type)?.value || "0";
+
+    const year = parseInt(get("year"), 10);
+    const month = parseInt(get("month"), 10);
+    const day = parseInt(get("day"), 10);
+    const hour = parseInt(get("hour"), 10);
+    const minute = parseInt(get("minute"), 10);
+
+    const weekdayFormatter = new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short" });
+    const weekdayStr = weekdayFormatter.format(date);
+    const dayMap: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const dayOfWeek = dayMap[weekdayStr] !== undefined ? dayMap[weekdayStr] : date.getDay();
+
+    const dateKey = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+    return { year, month, day, hour, minute, dayOfWeek, dateKey };
+  } catch {
+    return {
+      year: date.getFullYear(),
+      month: date.getMonth() + 1,
+      day: date.getDate(),
+      hour: date.getHours(),
+      minute: date.getMinutes(),
+      dayOfWeek: date.getDay(),
+      dateKey: date.toISOString().split("T")[0],
+    };
+  }
+}
+
+/**
  * Evaluates whether a given reminder is due to run right now.
  */
-export function isReminderDue(reminder: IBlogReminder, currentDate = new Date()): boolean {
+export function isReminderDue(
+  reminder: IBlogReminder,
+  currentDate = new Date(),
+  ignoreTime = false
+): boolean {
   if (!reminder.isActive) return false;
 
   const now = new Date(currentDate);
+  const nowZoned = getZonedTimeDetails(now);
 
-  // Normalize start and end dates (comparing date-only components)
-  const start = new Date(reminder.startDate);
-  start.setHours(0, 0, 0, 0);
+  const startZoned = getZonedTimeDetails(new Date(reminder.startDate));
+  const endZoned = getZonedTimeDetails(new Date(reminder.endDate));
 
-  const end = new Date(reminder.endDate);
-  end.setHours(23, 59, 59, 999);
-
-  // Check date range
-  if (now < start || now > end) {
+  // Check date range (dateKey: "YYYY-MM-DD")
+  if (nowZoned.dateKey < startZoned.dateKey || nowZoned.dateKey > endZoned.dateKey) {
     return false;
   }
 
   // Check if already sent today
   if (reminder.lastSentAt) {
-    const lastSent = new Date(reminder.lastSentAt);
-    const isSameDay =
-      lastSent.getFullYear() === now.getFullYear() &&
-      lastSent.getMonth() === now.getMonth() &&
-      lastSent.getDate() === now.getDate();
-
-    if (isSameDay) {
+    const lastSentZoned = getZonedTimeDetails(new Date(reminder.lastSentAt));
+    if (lastSentZoned.dateKey === nowZoned.dateKey) {
       return false;
     }
   }
 
   // Check frequency & day of week
-  const dayOfWeek = now.getDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+  const dayOfWeek = nowZoned.dayOfWeek;
 
   if (reminder.frequency === "weekdays") {
     // Only Mon-Fri (1 to 5)
@@ -205,20 +248,19 @@ export function isReminderDue(reminder: IBlogReminder, currentDate = new Date())
     }
   }
 
-  // Check reminder time (HH:mm in 24h format)
-  const [targetHourStr, targetMinuteStr] = (reminder.reminderTime || "09:00").split(":");
-  const targetHour = parseInt(targetHourStr, 10) || 0;
-  const targetMinute = parseInt(targetMinuteStr, 10) || 0;
+  // If time check is not bypassed, verify target hour and minute
+  if (!ignoreTime) {
+    const [targetHourStr, targetMinuteStr] = (reminder.reminderTime || "09:00").split(":");
+    const targetHour = parseInt(targetHourStr, 10) || 0;
+    const targetMinute = parseInt(targetMinuteStr, 10) || 0;
 
-  const currentHour = now.getHours();
-  const currentMinute = now.getMinutes();
-
-  // If current time is earlier than scheduled time, wait
-  if (
-    currentHour < targetHour ||
-    (currentHour === targetHour && currentMinute < targetMinute)
-  ) {
-    return false;
+    // If current time is earlier than scheduled time, wait
+    if (
+      nowZoned.hour < targetHour ||
+      (nowZoned.hour === targetHour && nowZoned.minute < targetMinute)
+    ) {
+      return false;
+    }
   }
 
   return true;
@@ -318,7 +360,7 @@ export async function sendSingleReminder(
 /**
  * Checks all active reminders and triggers due emails.
  */
-export async function processAllDueReminders() {
+export async function processAllDueReminders(options: { ignoreTime?: boolean } = {}) {
   await dbConnect();
 
   const now = new Date();
@@ -326,13 +368,11 @@ export async function processAllDueReminders() {
   // Find potentially active reminders
   const activeReminders = await BlogReminder.find({
     isActive: true,
-    startDate: { $lte: now },
-    endDate: { $gte: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0) },
   });
 
   const dueReminders: IBlogReminder[] = [];
   for (const reminder of activeReminders) {
-    if (isReminderDue(reminder, now)) {
+    if (isReminderDue(reminder, now, options.ignoreTime)) {
       dueReminders.push(reminder);
     }
   }

@@ -28,7 +28,11 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const summary = await processAllDueReminders();
+    const ignoreTime =
+      req.nextUrl.searchParams.get("ignoreTime") === "true" ||
+      req.nextUrl.searchParams.get("force") === "true";
+
+    const summary = await processAllDueReminders({ ignoreTime });
     return NextResponse.json({
       success: true,
       message: `Processed ${summary.dueCount} due reminders. Sent: ${summary.sentCount}.`,
