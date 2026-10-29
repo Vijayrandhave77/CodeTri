@@ -23,6 +23,7 @@ const Footer = () => {
         { label: "Latest News", href: "/news" },
         { label: "Contact Us", href: "/contact" },
         { label: "Hire Us / Partner", href: "/partner" },
+        { label: "Web Development in Indore", href: "/website-development-company-in-indore" },
       ],
     },
     {
@@ -114,7 +115,7 @@ const Footer = () => {
                 </div>
                 <div>
                   <p className="text-white font-bold text-sm mb-1 uppercase tracking-widest">Office Location</p>
-                  <p className="text-gray-400 text-sm font-medium">Indore, MP, India (Remote)</p>
+                  <p className="text-gray-400 text-sm font-medium">Indore, Madhya Pradesh 452001, India</p>
                 </div>
               </div>
 

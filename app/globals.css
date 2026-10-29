@@ -1,11 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: 'Inter';
-  src: url('/CodeTri/public/assets/fonts/MontserratAlternates-Black.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-}
 
 * {
   box-sizing: border-box;
@@ -19,8 +13,7 @@ body {
 }
 
 span a {
-  font-family: 'Inter', sans-serif !important;
-  font-weight: 600 !important;
+    font-weight: 600 !important;
 }
 
 :root {

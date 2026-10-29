@@ -21,9 +21,9 @@ const Technology2 = () => {
 
       {/* Brand Header */}
       <div data-aos="fade-up" className="text-center mb-12 lg:mb-24">
-        <h1 className="text-white text-2xl lg:text-3xl font-bold tracking-[0.25em] uppercase">
+        <h2 className="text-white text-2xl lg:text-3xl font-bold tracking-[0.25em] uppercase">
           Kodetri <span className="font-extralight text-[var(--secondary-color)]">Technology Hub</span>
-        </h1>
+        </h2>
       </div>
 
       <div className="relative flex flex-col lg:flex-row items-center justify-between w-full max-w-7xl gap-12 lg:gap-0">

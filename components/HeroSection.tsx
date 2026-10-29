@@ -26,7 +26,7 @@ export default function HeroSection() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0D6EFD] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0D6EFD]"></span>
             </span>
-            Innovation Starts Here
+            Top Web Development Company in Indore
           </div>
 
           <h1 data-aos="fade-up" className="text-4xl md:text-6xl font-extrabold text-[#064268] leading-[1.1] tracking-tight">
@@ -37,7 +37,7 @@ export default function HeroSection() {
           </h1>
 
           <p data-aos="fade-up" data-aos-delay="100" className="mt-8 text-lg md:text-xl text-slate-600 max-w-xl leading-relaxed font-medium">
-            Helping startups and enterprises build <span className="text-[#064268] font-bold">secure, scalable,</span> and future-ready digital products with clean architecture and world-class UI/UX.
+            Helping businesses in <span className="text-[#064268] font-bold">Indore</span> and worldwide build <span className="text-[#064268] font-bold">secure, scalable,</span> and future-ready digital products with clean architecture and world-class UI/UX.
           </p>
 
           <div data-aos="fade-up" data-aos-delay="200" className="mt-12 flex flex-wrap gap-5">

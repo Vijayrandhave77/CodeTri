@@ -7,10 +7,10 @@ import "aos/dist/aos.css";
 export default function AosInit() {
   useEffect(() => {
     AOS.init({
-      duration: 800,
-      once: false,
-      easing: "ease-in-out",
-      offset: 100,
+      duration: 700,
+      once: true,
+      easing: "ease-out-cubic",
+      offset: 60,
     });
   }, []);
 

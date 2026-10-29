@@ -6,14 +6,13 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: '/admin/',
+                disallow: ['/admin/', '/quotation'],
             },
             {
-                userAgent: ['GPTBot', 'ChatGPT-User', 'CCBot', 'ClaudeBot', 'Google-Extended', 'Amazonbot', 'Applebot-Extended', 'Bytespider', 'meta-externalagent'],
+                userAgent: ['CCBot', 'Bytespider'],
                 disallow: '/',
             }
         ],
         sitemap: 'https://www.kodetri.com/sitemap.xml',
     };
 }
-

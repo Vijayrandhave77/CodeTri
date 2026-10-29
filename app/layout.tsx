@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL("https://www.kodetri.com"),
-  alternates: {
-    canonical: "/",
+  other: {
+    "p:domain_verify": "69e6fbb75e3fc5bddef8b5ef54f0b368",
   },
   openGraph: {
     title: "Kodetri Technologies | Custom Software & Web Design India",
@@ -80,10 +80,41 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.kodetri.com/#organization",
+    "name": "Kodetri Technologies",
+    "url": "https://www.kodetri.com",
+    "logo": "https://www.kodetri.com/sublogo.webp",
+    "sameAs": [
+      "https://www.linkedin.com/company/kodetritechnologies",
+      "https://www.instagram.com/kodetritechnologies",
+      "https://twitter.com/kodetri",
+      "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+918817854361",
+      "contactType": "customer service",
+      "areaServed": ["IN", "US", "AE", "GB"],
+      "availableLanguage": ["English", "Hindi"]
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Indore",
+      "addressLocality": "Indore",
+      "addressRegion": "Madhya Pradesh",
+      "postalCode": "452001",
+      "addressCountry": "IN"
+    }
+  };
+
   return (
     <html lang="en">
-      <head>
-        <meta name="p:domain_verify" content="69e6fbb75e3fc5bddef8b5ef54f0b368" />
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased overflow-x-hidden`}
+      >
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-QEHKZM7B2C"
@@ -96,29 +127,12 @@ export default function RootLayout({
             gtag('config', 'G-QEHKZM7B2C');
           `}
         </Script>
-        <Script id="json-ld" type="application/ld+json" strategy="afterInteractive">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Kodetri Technologies",
-            "url": "https://www.kodetri.com",
-            "logo": "https://www.kodetri.com/sublogo.webp",
-            "sameAs": [
-              "https://www.linkedin.com/company/kodetri-technologies",
-              "https://twitter.com/kodetri",
-              "https://www.facebook.com/kodetri"
-            ],
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+91-XXXXXXXXXX",
-              "contactType": "customer service"
-            }
-          })}
-        </Script>
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased overflow-x-hidden`}
-      >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
+        />
         <Toaster position="top-center" />
         {children}
       </body>

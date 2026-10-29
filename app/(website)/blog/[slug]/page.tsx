@@ -1,31 +1,35 @@
 import CommonBanner from "@/components/about-us/CommonBanner";
-import { serviceProvider } from "@/utils/serviceProvider";
+import dbConnect from "@/utils/lib/dbConnect";
+import Blog from "@/models/Blog";
 import { formatDate } from "@/utils/helpers/dateHelper";
 import Link from "next/link";
+import Image from "next/image";
 import { Calendar, Tag } from "lucide-react";
 import { BiCategory } from "react-icons/bi";
 import { Metadata, ResolvingMetadata } from "next";
 
 const fetchData = async (slug: string) => {
   try {
-    const serverProvider = await serviceProvider();
-    const response = await serverProvider.getMethod(`/api/blog/${slug}?type=blog`)
-    return response?.data;
+    await dbConnect();
+    const blog = await Blog.findOne({ slug, deletedAt: null }).lean();
+    return blog ? JSON.parse(JSON.stringify(blog)) : null;
   } catch (error) {
     return null;
   }
-}
+};
 
 const fetchRecentBlogs = async (slug: string) => {
   try {
-    const serverProvider = await serviceProvider();
-    const response = await serverProvider.getMethod(`/api/blog/${slug}?page=1&count=4&type=blog&recent=true`);
-    return response?.data?.data || response?.data || [];
+    await dbConnect();
+    const recent = await Blog.find({ slug: { $ne: slug }, deletedAt: null, type: "blog" })
+      .sort({ createdAt: -1 })
+      .limit(4)
+      .lean();
+    return JSON.parse(JSON.stringify(recent));
   } catch (error) {
-    console.log(error);
     return [];
   }
-}
+};
 
 export async function generateMetadata(
   props: { params: Promise<{ slug: string }> },
@@ -35,11 +39,28 @@ export async function generateMetadata(
   const slug = params.slug;
   const data = await fetchData(slug);
 
+  const title = data?.meta_title || data?.title || "Blog Detail";
+  const description = data?.meta_description || "Read our latest blogs and articles on web development, mobile apps, and IT solutions.";
+  const image = data?.featured_image ? [data.featured_image] : ["/sublogo.webp"];
+
   return {
-    title: data?.meta_title || data?.title || "Blog Detail",
-    description: data?.meta_description || "Read our latest blogs and articles.",
+    title: `${title} | Kodetri Technologies`,
+    description,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
     openGraph: {
-      images: data?.featured_image ? [data.featured_image] : [],
+      title,
+      description,
+      url: `https://www.kodetri.com/blog/${slug}`,
+      type: "article",
+      images: image,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: image,
     },
   };
 }
@@ -51,10 +72,44 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
     fetchRecentBlogs(params.slug)
   ]);
 
+  const articleSchema = data ? {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": data.title,
+    "description": data.meta_description || data.title,
+    "image": data.featured_image ? [data.featured_image] : ["https://www.kodetri.com/sublogo.webp"],
+    "datePublished": data.createdAt,
+    "dateModified": data.updatedAt || data.createdAt,
+    "author": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "url": "https://www.kodetri.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.kodetri.com/sublogo.webp"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://www.kodetri.com/blog/${params.slug}`
+    }
+  } : null;
+
   return (
     <>
+      {articleSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        />
+      )}
       <CommonBanner
         title={"Blog Detail"}
+        headingLevel="h2"
         imageUrl={"/img/banner.webp"}
         lineColor="border-green-500"
         height="h-[400px]"
@@ -66,11 +121,14 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
 
           <div className="w-full lg:w-[760px]">
 
-            <div className="mb-6 md:mb-8">
-              <img
+            <div className="mb-6 md:mb-8 relative w-full h-[240px] md:h-[420px] overflow-hidden rounded-[14px]">
+              <Image
                 src={data?.featured_image || "https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1400"}
                 alt={data?.title || "Blog Image"}
-                className="w-full h-[240px] md:h-[420px] object-cover rounded-[14px]"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 760px"
+                className="object-cover rounded-[14px]"
               />
             </div>
 
@@ -120,11 +178,15 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
                   recentBlogs?.map((recentBlog: any, index: number) => (
                     <div key={index}>
                       <Link href={`/blog/${recentBlog?.slug || ""}`}>
-                        <img
-                          src={recentBlog?.featured_image || "/img/Image-not-found.webp"}
-                          alt={recentBlog?.title || "Recent post"}
-                          className="w-full h-[160px] md:h-[180px] object-cover rounded-[14px] transition-transform duration-500 hover:opacity-90"
-                        />
+                        <div className="relative w-full h-[160px] md:h-[180px] overflow-hidden rounded-[14px]">
+                          <Image
+                            src={recentBlog?.featured_image || "/img/Image-not-found.webp"}
+                            alt={recentBlog?.title || "Recent post"}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 360px"
+                            className="object-cover rounded-[14px] transition-transform duration-500 hover:scale-105"
+                          />
+                        </div>
                       </Link>
 
                       <div className="flex items-center gap-1.5 text-[13px] md:text-[14px] text-gray-500 mt-3 md:mt-4">

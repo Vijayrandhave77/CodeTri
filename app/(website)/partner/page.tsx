@@ -2,10 +2,19 @@ import React from "react";
 import ProjectSubmissionForm from "@/components/partner/ProjectSubmissionForm";
 import Testimonial from "@/components/Testimonial";
 import Faq from "@/components/faq";
+import { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Partner With Us | Outsource Projects to Kodetri",
   description: "Looking to outsource your next big project? Partner with Kodetri Technologies for top-tier Web, Mobile, and UI/UX development solutions.",
+  alternates: {
+    canonical: "/partner",
+  },
+  openGraph: {
+    title: "Partner With Us | Kodetri Technologies",
+    description: "Looking to outsource your next big project? Partner with Kodetri Technologies for top-tier Web, Mobile, and UI/UX development solutions.",
+    url: "https://www.kodetri.com/partner",
+  },
 };
 
 export default function PartnerPage() {

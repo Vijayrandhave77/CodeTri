@@ -1,3 +1,12 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions | Kodetri Technologies",
+  description: "Review the terms and conditions governing the use of Kodetri Technologies website, digital services, and software solutions.",
+  alternates: {
+    canonical: "/terms-&-condition",
+  },
+};
 import CommonBanner from "@/components/about-us/CommonBanner";
 import React from "react";
 

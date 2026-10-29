@@ -1,53 +1,72 @@
 import { MetadataRoute } from 'next';
 import dbConnect from '@/utils/lib/dbConnect';
 import Blog from '@/models/Blog';
+import CaseStudy from '@/models/CaseStudy';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://www.kodetri.com';
+    const currentDate = new Date();
+
     const staticRoutes = [
-        '',
-        '/about',
-        '/contact',
-        '/services',
-        '/blog',
-        '/news',
-        '/portfolio',
-        '/faqs',
-        '/privacy-policy',
-        '/dynamic-website',
-        '/static-website',
-        '/word-press',
-        '/logo-&-graphic-design',
-        '/mobile-app',
-        '/refund-&-return-policy',
-        '/terms-&-condition',
+        { route: '', priority: 1.0, changeFrequency: 'daily' as const },
+        { route: '/about', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/website-development-company-in-indore', priority: 0.95, changeFrequency: 'weekly' as const },
+        { route: '/services', priority: 0.9, changeFrequency: 'weekly' as const },
+        { route: '/portfolio', priority: 0.8, changeFrequency: 'weekly' as const },
+        { route: '/case-studies', priority: 0.8, changeFrequency: 'weekly' as const },
+        { route: '/partner', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/blog', priority: 0.8, changeFrequency: 'daily' as const },
+        { route: '/news', priority: 0.7, changeFrequency: 'daily' as const },
+        { route: '/contact', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/faqs', priority: 0.7, changeFrequency: 'monthly' as const },
+        { route: '/dynamic-website', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/static-website', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/mobile-app', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/word-press', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/logo-&-graphic-design', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' as const },
+        { route: '/terms-&-condition', priority: 0.3, changeFrequency: 'yearly' as const },
+        { route: '/refund-&-return-policy', priority: 0.3, changeFrequency: 'yearly' as const },
     ];
 
-    const staticSitemap = staticRoutes.map((route) => ({
-        url: `${baseUrl}${route}`,
-        lastModified: new Date('2024-01-01'), changeFrequency: 'weekly' as const,
-        priority: route === '' ? 1 : 0.8,
+    const staticSitemap = staticRoutes.map((item) => ({
+        url: `${baseUrl}${item.route}`,
+        lastModified: currentDate,
+        changeFrequency: item.changeFrequency,
+        priority: item.priority,
     }));
 
-    let dynamicSitemap: MetadataRoute.Sitemap = [];
+    let dynamicBlogs: MetadataRoute.Sitemap = [];
+    let dynamicCaseStudies: MetadataRoute.Sitemap = [];
 
     try {
         await dbConnect();
-        const dynamicItems = await Blog.find({ deletedAt: null })
-            .select('slug type updatedAt')
-            .lean();
 
-        dynamicSitemap = dynamicItems
-            .filter((item: any) => item.slug) 
+        const [blogItems, caseStudyItems] = await Promise.all([
+            Blog.find({ deletedAt: null }).select('slug type updatedAt').lean(),
+            CaseStudy.find({ deletedAt: null }).select('slug updatedAt').lean(),
+        ]);
+
+        dynamicBlogs = blogItems
+            .filter((item: any) => item.slug)
             .map((item: any) => ({
                 url: `${baseUrl}/${item.type === 'news' ? 'news' : 'blog'}/${item.slug}`,
-                lastModified: item.updatedAt || new Date(),
+                lastModified: item.updatedAt || currentDate,
                 changeFrequency: 'monthly' as const,
-                priority: 0.6,
+                priority: 0.7,
+            }));
+
+        dynamicCaseStudies = caseStudyItems
+            .filter((item: any) => item.slug)
+            .map((item: any) => ({
+                url: `${baseUrl}/case-studies/${item.slug}`,
+                lastModified: item.updatedAt || currentDate,
+                changeFrequency: 'monthly' as const,
+                priority: 0.7,
             }));
     } catch (error) {
         console.error("Sitemap generation error:", error);
     }
 
-    return [...staticSitemap, ...dynamicSitemap];
+    return [...staticSitemap, ...dynamicBlogs, ...dynamicCaseStudies];
 }

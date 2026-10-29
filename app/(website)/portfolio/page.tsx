@@ -1,3 +1,17 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Our Portfolio | Web & Mobile App Projects | Kodetri",
+  description: "Discover our featured web design, custom software development, and mobile application projects delivered for startups and global enterprises.",
+  alternates: {
+    canonical: "/portfolio",
+  },
+  openGraph: {
+    title: "Our Portfolio | Kodetri Technologies",
+    description: "Discover our featured web design, custom software development, and mobile application projects delivered for startups and global enterprises.",
+    url: "https://www.kodetri.com/portfolio",
+  },
+};
  import CommonBanner from "@/components/about-us/CommonBanner";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";

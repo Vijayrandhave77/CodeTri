@@ -3,49 +3,95 @@ import GetInTouch from "@/components/about-us/GetInTouch";
 import Technology from "@/components/Technology";
 import Image from "next/image";
 import { CheckCircle2, TrendingUp, Users, Zap, Briefcase } from "lucide-react";
-import { serviceProvider } from "@/utils/serviceProvider";
+import dbConnect from "@/utils/lib/dbConnect";
+import CaseStudy from "@/models/CaseStudy";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
+const fetchCaseStudy = async (slug: string) => {
+  try {
+    await dbConnect();
+    const item = await CaseStudy.findOne({ slug, deletedAt: null }).lean();
+    return item ? JSON.parse(JSON.stringify(item)) : null;
+  } catch (error) {
+    return null;
+  }
+};
+
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await props.params;
-  const serverProvider = await serviceProvider();
   
   try {
-    const response = await serverProvider.getMethod(`api/case-studies/${params.slug}`);
-    const caseStudy = response?.data;
+    const caseStudy = await fetchCaseStudy(params.slug);
     
     if (!caseStudy) {
       return { title: "Case Study Not Found" };
     }
     
     return {
-      title: `${caseStudy.name} | Kodetri Technologies`,
+      title: `${caseStudy.name} Case Study | Kodetri Technologies`,
       description: caseStudy.shortDescription,
+      alternates: {
+        canonical: `/case-studies/${params.slug}`,
+      },
+      openGraph: {
+        title: `${caseStudy.name} Case Study | Kodetri Technologies`,
+        description: caseStudy.shortDescription,
+        url: `https://www.kodetri.com/case-studies/${params.slug}`,
+        images: caseStudy.featured_image ? [caseStudy.featured_image] : ["/sublogo.webp"],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${caseStudy.name} Case Study | Kodetri Technologies`,
+        description: caseStudy.shortDescription,
+        images: caseStudy.featured_image ? [caseStudy.featured_image] : ["/sublogo.webp"],
+      },
     };
   } catch (error) {
-    return { title: "Case Study" };
+    return { title: "Case Study | Kodetri Technologies" };
   }
 }
 
 export default async function CaseStudyDetail(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const serverProvider = await serviceProvider();
-  
-  let caseStudy: any = null;
-  try {
-    const response = await serverProvider.getMethod(`api/case-studies/${params.slug}`);
-    caseStudy = response?.data;
-  } catch (error) {
-    console.error(error);
-  }
+    const caseStudy = await fetchCaseStudy(params.slug);
 
   if (!caseStudy) {
     notFound();
   }
+  const caseStudySchema = caseStudy ? {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": `${caseStudy.name} Case Study`,
+    "description": caseStudy.shortDescription,
+    "image": caseStudy.featured_image ? [caseStudy.featured_image] : ["https://www.kodetri.com/sublogo.webp"],
+    "author": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "url": "https://www.kodetri.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.kodetri.com/sublogo.webp"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://www.kodetri.com/case-studies/${params.slug}`
+    }
+  } : null;
 
   return (
     <div className="bg-white">
+      {caseStudySchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }}
+        />
+      )}
       <CommonBanner
         title={caseStudy.name}
         imageUrl="/img/banner.webp"

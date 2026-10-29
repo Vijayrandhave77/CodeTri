@@ -1,44 +1,62 @@
-"use client";
-
 import CommonBanner from "@/components/about-us/CommonBanner";
-import { useState, useEffect } from "react";
-import { ChevronDown, Globe, Code, LifeBuoy, Zap, MessageCircle, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import BasicProvider from "@/utils/BasicProvider";
+import { MessageCircle, ArrowRight } from "lucide-react";
+import FaqAccordion from "@/components/faq/FaqAccordion";
+import dbConnect from "@/utils/lib/dbConnect";
+import Faq from "@/models/Faq";
+import { Metadata } from "next";
 
-const iconsList = [
-  <Globe size={28} className="text-[#4DB7FF]" key="globe" />,
-  <Code size={28} className="text-[#4DB7FF]" key="code" />,
-  <LifeBuoy size={28} className="text-[#4DB7FF]" key="lifebuoy" />,
-  <Zap size={28} className="text-[#4DB7FF]" key="zap" />,
-  <MessageCircle size={28} className="text-[#4DB7FF]" key="msg" />
-];
+export const metadata: Metadata = {
+  title: "Frequently Asked Questions | Kodetri Technologies",
+  description: "Find clear answers to questions about our custom web development, mobile apps, UI/UX design, cloud solutions, and collaboration process.",
+  alternates: {
+    canonical: "/faqs",
+  },
+  openGraph: {
+    title: "Frequently Asked Questions | Kodetri Technologies",
+    description: "Find clear answers to questions about our custom web development, mobile apps, UI/UX design, cloud solutions, and collaboration process.",
+    url: "https://www.kodetri.com/faqs",
+  },
+};
 
-export default function FAQPage() {
-  const [open, setOpen] = useState<string | null>(null);
-  const [faqs, setFaqs] = useState<any[]>([]);
-  const basicProvider: any = BasicProvider();
-  useEffect(() => {
-    const fetchFaqs = async () => {
-      try {
-        const response = await basicProvider.getMethod("/api/faq?type=faq&count=100");
-        if (response?.data?.data) {
-          setFaqs(response.data.data);
-        }
-      } catch (error) {
-        console.error("Error fetching FAQs:", error);
-      }
-    };
+async function getFaqs() {
+  try {
+    await dbConnect();
+    const faqs = await Faq.find({ deletedAt: null, type: "faq" }).lean();
+    return JSON.parse(JSON.stringify(faqs));
+  } catch (error) {
+    console.error("Error fetching FAQs:", error);
+    return [];
+  }
+}
 
-    fetchFaqs();
-  }, []);
+export default async function FAQPage() {
+  const faqs = await getFaqs();
 
-  const toggle = (key: string) => {
-    setOpen(open === key ? null : key);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.flatMap((sec: any) =>
+      (sec.values || []).map((item: any) => ({
+        "@type": "Question",
+        "name": item.ques,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.ans,
+        },
+      }))
+    ),
   };
 
   return (
     <div className="bg-[#fcfcfc] min-h-screen">
+      {faqSchema.mainEntity.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+
       <CommonBanner
         title="FAQ's"
         imageUrl="/img/banner.webp"
@@ -57,61 +75,7 @@ export default function FAQPage() {
             </h2>
           </div>
 
-          <div className="space-y-12">
-            {faqs.map((section, sIdx) => {
-              const Icon = iconsList[sIdx % iconsList.length];
-              return (
-                <div key={sIdx} className="space-y-6" data-aos="fade-up" data-aos-delay={sIdx * 100}>
-                  <div className="flex items-center gap-4 mb-4 border-l-4 border-[#4DB7FF] pl-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#064268] flex items-center justify-center shadow-lg">
-                      {Icon}
-                    </div>
-                    <h3 className="text-2xl font-bold text-[#064268] tracking-tight">{section.title}</h3>
-                  </div>
-
-                  <div className="grid gap-4">
-                    {section?.values?.map((item: any, qIdx: number) => {
-                      const key = `${sIdx}-${qIdx}`;
-                      const isOpen = open === key;
-
-                      return (
-                        <div
-                          key={key}
-                          className={`group border border-gray-100 rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? "bg-white shadow-xl ring-1 ring-[#4DB7FF]/10" : "bg-white hover:border-[#4DB7FF]/30 shadow-sm"
-                            }`}
-                        >
-                          <button
-                            onClick={() => toggle(key)}
-                            className="w-full text-left px-8 py-6 flex items-center justify-between gap-4 transition-colors"
-                          >
-                            <span className={`text-lg font-bold transition-colors ${isOpen ? "text-[#4DB7FF]" : "text-[#064268] group-hover:text-[#4DB7FF]"}`}>
-                              {item.ques}
-                            </span>
-                            <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${isOpen ? "bg-[#4DB7FF] text-white rotate-180" : "bg-gray-50 text-[#064268] group-hover:bg-[#064268] group-hover:text-white"
-                              }`}>
-                              <ChevronDown size={18} />
-                            </div>
-                          </button>
-
-                          <div
-                            className={`transition-all duration-500 ease-in-out overflow-hidden ${isOpen ? "max-h-[300px] opacity-100" : "max-h-0 opacity-0"
-                              }`}
-                          >
-                            <div className="px-8 pb-8">
-                              <div className="h-px bg-gray-100 mb-6 w-1/4"></div>
-                              <p className="text-gray-500 font-medium leading-relaxed text-base italic">
-                                "{item.ans}"
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <FaqAccordion initialFaqs={faqs} />
 
           {/* Premium CTA */}
           <div

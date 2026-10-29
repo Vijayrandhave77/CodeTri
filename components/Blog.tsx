@@ -1,4 +1,5 @@
-import { serviceProvider } from "@/utils/serviceProvider";
+import dbConnect from "@/utils/lib/dbConnect";
+import BlogModel from "@/models/Blog";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
@@ -7,11 +8,19 @@ import { BiCategory } from "react-icons/bi";
 
 const fetchData = async () => {
   try {
-    const serverProvider = await serviceProvider();
-    const response = await serverProvider.getMethod(
-      `/api/blog?page=1&count=3&type=blog&featured=true`,
-    );
-    return response?.data?.data || [];
+    await dbConnect();
+    const query: any = { deletedAt: null, type: "blog" };
+    let blogs = await BlogModel.find({ ...query, isFeatured: true })
+      .sort({ createdAt: -1 })
+      .limit(3)
+      .lean();
+    if (!blogs || blogs.length === 0) {
+      blogs = await BlogModel.find(query)
+        .sort({ createdAt: -1 })
+        .limit(3)
+        .lean();
+    }
+    return JSON.parse(JSON.stringify(blogs));
   } catch (error) {
     return [];
   }

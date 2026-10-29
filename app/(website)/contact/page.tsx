@@ -1,53 +1,102 @@
 import CommonBanner from "@/components/about-us/CommonBanner";
 import ContactUs from "@/components/contact/contactus";
 import { Metadata } from "next";
-import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "Contact Kodetri Technologies - IT & Web Design in Indore",
   description: "Contact Kodetri Technologies in Indore, India for custom software development, responsive web design, and mobile app solutions. Our expert IT team is ready to help your business grow.",
+  keywords: [
+    "Contact Website Development Company Indore",
+    "IT Company Office Indore",
+    "Web Designers in Indore Contact",
+    "Kodetri Technologies Indore Phone Number"
+  ],
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Kodetri Technologies - Indore, MP",
+    description: "Connect with our Indore web development team for custom websites, mobile applications, and software consultation.",
+    url: "https://www.kodetri.com/contact",
   },
 };
 
 export default function page() {
+  const contactPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://www.kodetri.com/contact",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "url": "https://www.kodetri.com",
+      "telephone": "+918817854361",
+      "email": "kodetritechnologies@gmail.com"
+    }
+  };
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": "https://www.kodetri.com/#localbusiness",
+    "name": "Kodetri Technologies",
+    "alternateName": "Kodetri Technologies Indore",
+    "image": "https://www.kodetri.com/sublogo.webp",
+    "logo": "https://www.kodetri.com/sublogo.webp",
+    "url": "https://www.kodetri.com",
+    "telephone": "+918817854361",
+    "email": "kodetritechnologies@gmail.com",
+    "priceRange": "₹₹",
+    "currenciesAccepted": "INR, USD",
+    "paymentAccepted": "Cash, Credit Card, Bank Transfer, UPI",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Indore, Madhya Pradesh",
+      "addressLocality": "Indore",
+      "addressRegion": "Madhya Pradesh",
+      "postalCode": "452001",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 22.7196,
+      "longitude": 75.8577
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:30",
+        "closes": "18:30"
+      }
+    ],
+    "areaServed": [
+      "Indore",
+      "Vijay Nagar",
+      "Palasia",
+      "Bhawarkua",
+      "Super Corridor",
+      "Pithampur",
+      "Madhya Pradesh",
+      "India"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/company/kodetritechnologies",
+      "https://www.instagram.com/kodetritechnologies",
+      "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/"
+    ]
+  };
+
   return (
     <div className="bg-white">
-      <Script id="contact-schema" type="application/ld+json" strategy="afterInteractive">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          "mainEntity": {
-            "@type": "Organization",
-            "name": "Kodetri Technologies",
-            "url": "https://www.kodetri.com"
-          }
-        })}
-      </Script>
-      <Script id="local-business-schema" type="application/ld+json" strategy="afterInteractive">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          "name": "Kodetri Technologies",
-          "image": "https://www.kodetri.com/logo.png",
-          "@id": "https://www.kodetri.com/#organization",
-          "url": "https://www.kodetri.com",
-          "telephone": "+918817854361",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Indore",
-            "addressRegion": "Madhya Pradesh",
-            "addressCountry": "IN"
-          },
-          "openingHours": "Mo-Fr 09:00-17:00",
-          "logo": "https://www.kodetri.com/logo.png",
-          "sameAs": [
-            "https://www.linkedin.com/company/kodetri-technologies",
-            "https://www.facebook.com/KodetriTechnologies"
-          ]
-        })}
-      </Script>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
       <CommonBanner
         title="Contact Kodetri Technologies"
         imageUrl="/img/banner.webp"

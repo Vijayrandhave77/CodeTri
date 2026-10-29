@@ -1,3 +1,12 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | Kodetri Technologies",
+  description: "Read our privacy policy to understand how Kodetri Technologies collects, uses, and safeguards your personal data.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+};
 import CommonBanner from "@/components/about-us/CommonBanner";
 import React from "react";
 
@@ -13,9 +22,9 @@ const PrivacyPolicy = () => {
       />
       <section className="bg-gray-50 py-16 px-4">
         <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm p-8 md:p-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
             Privacy Policy
-          </h1>
+          </h2>
 
           <p className="text-gray-600 mb-8">
             At <span className="font-bold text-gray-900">Kodetri Technology</span>,
