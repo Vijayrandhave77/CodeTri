@@ -30,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
 
     const staticSitemap = staticRoutes.map((item) => ({
-        url: `${baseUrl}${item.route}`,
+        url: `${baseUrl}${item.route}`.replace(/&/g, '&amp;'),
         lastModified: currentDate,
         changeFrequency: item.changeFrequency,
         priority: item.priority,
@@ -50,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         dynamicBlogs = blogItems
             .filter((item: any) => item.slug)
             .map((item: any) => ({
-                url: `${baseUrl}/${item.type === 'news' ? 'news' : 'blog'}/${item.slug}`,
+                url: `${baseUrl}/${item.type === 'news' ? 'news' : 'blog'}/${item.slug}`.replace(/&/g, '&amp;'),
                 lastModified: item.updatedAt || currentDate,
                 changeFrequency: 'monthly' as const,
                 priority: 0.7,
@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         dynamicCaseStudies = caseStudyItems
             .filter((item: any) => item.slug)
             .map((item: any) => ({
-                url: `${baseUrl}/case-studies/${item.slug}`,
+                url: `${baseUrl}/case-studies/${item.slug}`.replace(/&/g, '&amp;'),
                 lastModified: item.updatedAt || currentDate,
                 changeFrequency: 'monthly' as const,
                 priority: 0.7,
