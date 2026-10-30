@@ -15,9 +15,25 @@ export const metadata: Metadata = {
 };
 
 
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Mobile Application Development",
+    "description": "High-performance iOS and Android mobile app development using React Native and Flutter with cloud backends and seamless user experience.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "url": "https://www.kodetri.com"
+    },
+    "areaServed": ["IN", "US", "AE", "GB"]
+  };
+
 export default function page() {
   return (
+      
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <CommonBanner
         title="Mobile App Development Service "
         imageUrl="/img/banner.webp"

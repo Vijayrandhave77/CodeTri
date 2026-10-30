@@ -24,9 +24,49 @@ export const metadata: Metadata = {
 };
 
 
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Dynamic Web Application Development",
+    "description": "Scalable, full-stack, and interactive dynamic web applications with secure admin panels, modern databases, and fast load times.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "url": "https://www.kodetri.com"
+    },
+    "areaServed": ["IN", "US", "AE", "GB"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Dynamic Website Packages",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "Basic Dynamic Plan" },
+          "price": "4490",
+          "priceCurrency": "INR"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "Business Dynamic Plan" },
+          "price": "9990",
+          "priceCurrency": "INR"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "Professional Dynamic Plan" },
+          "price": "19990",
+          "priceCurrency": "INR"
+        }
+      ]
+    }
+  };
+
 export default function page() {
   return (
+      
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <CommonBanner 
         title="Dynamic Website Services" 
         imageUrl="/img/banner.webp" 

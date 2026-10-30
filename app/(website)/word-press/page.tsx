@@ -17,9 +17,25 @@ export const metadata: Metadata = {
 };
 
 
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "WordPress Website Development",
+    "description": "Professional custom WordPress development, bespoke theme design, WooCommerce integrations, and high-security CMS solutions.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "url": "https://www.kodetri.com"
+    },
+    "areaServed": ["IN", "US", "AE", "GB"]
+  };
+
 export default function page() {
   return (
+      
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <CommonBanner 
         title="WordPress Development" 
         imageUrl="/img/banner.webp" 

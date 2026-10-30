@@ -39,6 +39,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.kodetri.com"),
   other: {
     "p:domain_verify": "69e6fbb75e3fc5bddef8b5ef54f0b368",
+    "geo.region": "IN-MP",
+    "geo.placename": "Indore",
+    "geo.position": "22.7196;75.8577",
+    "ICBM": "22.7196, 75.8577",
   },
   openGraph: {
     title: "Kodetri Technologies | Custom Software & Web Design India",

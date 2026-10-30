@@ -14,9 +14,56 @@ export const metadata: Metadata = {
 };
 
 
+
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Kodetri Technologies IT Services",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Web Development in Indore",
+        "url": "https://www.kodetri.com/website-development-company-in-indore"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Static Website Development",
+        "url": "https://www.kodetri.com/static-website"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Dynamic Web Application Development",
+        "url": "https://www.kodetri.com/dynamic-website"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Mobile App Development",
+        "url": "https://www.kodetri.com/mobile-app"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "WordPress Development",
+        "url": "https://www.kodetri.com/word-press"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "UI/UX & Graphic Design",
+        "url": "https://www.kodetri.com/logo-&-graphic-design"
+      }
+    ]
+  };
+
 export default function page() {
   return (
+      
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <CommonBanner 
         title="Services" 
         imageUrl="/img/banner.webp" 

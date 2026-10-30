@@ -95,6 +95,13 @@ const MobileMenu = () => {
               <div className="flex flex-col gap-4 ml-8 text-base text-gray-600">
                 <Link
                   onClick={() => setOpen(false)}
+                  href="/website-development-company-in-indore"
+                  className="hover:text-[#064268] font-semibold text-[#064268] transition-colors"
+                >
+                  Indore Web Development (Local)
+                </Link>
+                <Link
+                  onClick={() => setOpen(false)}
                   href="/static-website"
                   className="hover:text-[#064268] transition-colors"
                 >

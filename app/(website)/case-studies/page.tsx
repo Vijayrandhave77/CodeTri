@@ -2,7 +2,8 @@ import CommonBanner from "@/components/about-us/CommonBanner";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Pagination from "@/components/Common/Pagination";
-import { serviceProvider } from "@/utils/serviceProvider";
+import dbConnect from "@/utils/lib/dbConnect";
+import CaseStudy from "@/models/CaseStudy";
 import Link from "next/link";
 import { Metadata } from "next";
 
@@ -16,9 +17,16 @@ export const metadata: Metadata = {
 
 const fetchCaseStudies = async (page: number, count: number) => {
   try {
-    const serverProvider = await serviceProvider();
-    const response = await serverProvider.getMethod(`api/case-studies?page=${page}&count=${count}`);
-    return response?.data || {};
+    await dbConnect();
+    const query = { deletedAt: null };
+    const options = {
+      page,
+      limit: count,
+      sort: { createdAt: -1 },
+      lean: true,
+    };
+    const result = await (CaseStudy as any).paginate(query, options);
+    return result || {};
   } catch (error) {
     return null;
   }

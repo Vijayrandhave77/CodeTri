@@ -16,14 +16,22 @@ export const metadata: Metadata = {
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Pagination from "@/components/Common/Pagination";
-import { serviceProvider } from "@/utils/serviceProvider";
+import dbConnect from "@/utils/lib/dbConnect";
+import Portfolio from "@/models/Portfolio";
 import Link from "next/link";
 
 const fetchPortfolios = async (page: number, count: number) => {
   try {
-    const serverProvider = await serviceProvider();
-    const response = await serverProvider.getMethod(`api/portfolio?page=${page}&count=${count}`);
-    return response?.data || {};
+    await dbConnect();
+    const query = { deletedAt: null };
+    const options = {
+      page,
+      limit: count,
+      sort: { createdAt: -1 },
+      lean: true,
+    };
+    const result = await (Portfolio as any).paginate(query, options);
+    return result || {};
   } catch (error) {
     return null;
   }

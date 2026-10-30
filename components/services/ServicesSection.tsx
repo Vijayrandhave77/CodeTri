@@ -36,6 +36,12 @@ const services = [
     href: "/word-press",
   },
   {
+    title: "Web Development in Indore",
+    description: "Top-rated custom website design, e-commerce portals, and modern web apps built specifically for Indore businesses and startups.",
+    icon: Globe,
+    href: "/website-development-company-in-indore",
+  },
+  {
     title: "UI / UX Design",
     description: "User-centric design strategies that combine aesthetics with functionality to create intuitive and engaging digital journeys.",
     icon: Palette,
