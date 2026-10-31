@@ -27,17 +27,6 @@ const Footer = () => {
       ],
     },
     {
-      title: "Core Services",
-      links: [
-        { label: "Web Development Indore", href: "/website-development-company-in-indore" },
-        { label: "Dynamic Web Apps", href: "/dynamic-website" },
-        { label: "Static Websites", href: "/static-website" },
-        { label: "Mobile Applications", href: "/mobile-app" },
-        { label: "WordPress Sites", href: "/word-press" },
-        { label: "UI / UX & Logo Design", href: "/logo-&-graphic-design" },
-      ],
-    },
-    {
       title: "Resources",
       links: [
         { label: "Privacy Policy", href: "/privacy-policy" },
