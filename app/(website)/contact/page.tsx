@@ -3,21 +3,42 @@ import ContactUs from "@/components/contact/contactus";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Kodetri Technologies - IT & Web Design in Indore",
-  description: "Contact Kodetri Technologies in Indore, India for custom software development, responsive web design, and mobile app solutions. Our expert IT team is ready to help your business grow.",
+  title: "Contact Kodetri Technologies | Custom Software & Web Development Agency",
+  description: "Partner with Kodetri Technologies for custom software development, modern web applications, and mobile solutions. Serving clients across India and globally from our development center in Indore.",
   keywords: [
-    "Contact Website Development Company Indore",
-    "IT Company Office Indore",
-    "Web Designers in Indore Contact",
-    "Kodetri Technologies Indore Phone Number"
+    "Custom Software Development Company",
+    "Web Development Agency India",
+    "Mobile App Development Company",
+    "Hire Dedicated Developers India",
+    "Website Development Company Indore",
+    "Offshore Software Development",
+    "Kodetri Technologies Contact"
   ],
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Kodetri Technologies - Indore, MP",
-    description: "Connect with our Indore web development team for custom websites, mobile applications, and software consultation.",
+    title: "Contact Kodetri Technologies | Custom Software & Web Development Agency",
+    description: "Partner with Kodetri Technologies for custom software development, modern web applications, and mobile solutions across India and globally.",
     url: "https://www.kodetri.com/contact",
+    siteName: "Kodetri Technologies",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/sublogo.webp",
+        width: 1200,
+        height: 630,
+        alt: "Contact Kodetri Technologies",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Kodetri Technologies | Custom Software & Web Development Agency",
+    description: "Partner with Kodetri Technologies for custom software development, modern web applications, and mobile solutions across India and globally.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 
@@ -71,18 +92,19 @@ export default function page() {
       }
     ],
     "areaServed": [
+      "Worldwide",
+      "India",
+      "United States",
+      "United Kingdom",
+      "Middle East",
       "Indore",
-      "Vijay Nagar",
-      "Palasia",
-      "Bhawarkua",
-      "Super Corridor",
-      "Pithampur",
-      "Madhya Pradesh",
-      "India"
+      "Madhya Pradesh"
     ],
     "sameAs": [
       "https://www.linkedin.com/company/kodetritechnologies",
       "https://www.instagram.com/kodetritechnologies",
+      "https://x.com/kodetri",
+      "https://pin.it/7lldrFcTb",
       "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/"
     ]
   };
@@ -101,7 +123,7 @@ export default function page() {
         title="Contact Kodetri Technologies"
         imageUrl="/img/banner.webp"
         height="h-[450px]"
-        subtitle="Have a question or a project in mind? Reach out to Kodetri Technologies, Indore's premier IT solutions provider. Whether you need a blazing-fast static website, a custom web application, or a cutting-edge mobile app, our expert team is here to turn your vision into reality. We offer free initial consultations and tailor solutions for startups and enterprises alike. Contact us today via phone, email, or the form below, and let's start building your next digital masterpiece."
+        subtitle="Have a project in mind or looking for a dedicated tech partner? From startups in India to growing businesses worldwide, our engineering team delivers scalable web, mobile, and custom software solutions. Get in touch for a free consultation."
       />
       <ContactUs />
     </div>

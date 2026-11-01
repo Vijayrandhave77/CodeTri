@@ -103,7 +103,7 @@ export default function Industries() {
             </h2>
 
             {/* Decorative Underline Bar */}
-            <div className="mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-[#064268] to-[#64bcd0]" />
+            <div className="mt-4 h-1 w-20 rounded-full bg-[#064268]" />
 
             {/* Subtitle / Description */}
             <p className="text-slate-600 mt-6 text-base sm:text-lg leading-relaxed font-normal max-w-lg">

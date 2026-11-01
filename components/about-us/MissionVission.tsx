@@ -46,14 +46,14 @@ export default function MissionVision() {
               key={index}
               className={`
                 group bg-white rounded-[2.5rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.12)] transition-all duration-500 hover:-translate-y-3 relative flex flex-col
-                ${item.isCore ? "bg-gradient-to-br from-[#064268] to-[#064268]/90 text-white border-transparent" : ""}
+                ${item.isCore ? "bg-[#064268] text-white border-transparent" : ""}
               `}
               data-aos="fade-up"
               data-aos-delay={index * 100}
             >
               {/* Top Accent Bar */}
               {!item.isCore && (
-                <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#064268] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute top-0 left-0 w-full h-1.5 bg-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               )}
 
               {/* Header Image or Icon */}

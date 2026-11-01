@@ -37,14 +37,23 @@ const NewsCardSkeleton = () => (
   </article>
 );
 
-function NewscardContent() {
+interface NewscardProps {
+  initialNews?: any[];
+  initialPagination?: any;
+}
+
+function NewscardContent({ initialNews = [], initialPagination = {} }: NewscardProps) {
   const basicProvider: any = BasicProvider();
   const searchParams = useSearchParams();
-  const [news, setNews] = useState<any>([]);
-  const [pagination, setPagination] = useState({});
-  const [loading, setLoading] = useState(true);
-  const page = searchParams.get("page") || 1;
-  const count = searchParams.get("count") || 6;
+  const pageParam = searchParams.get("page");
+  const countParam = searchParams.get("count");
+  const page = pageParam ? Number(pageParam) : 1;
+  const count = countParam ? Number(countParam) : 6;
+
+  const hasInitial = page === 1 && initialNews.length > 0;
+  const [news, setNews] = useState<any>(hasInitial ? initialNews : []);
+  const [pagination, setPagination] = useState<any>(hasInitial ? initialPagination : {});
+  const [loading, setLoading] = useState(!hasInitial);
 
   const fetchNews = async () => {
     setLoading(true);
@@ -62,29 +71,18 @@ function NewscardContent() {
   };
 
   useEffect(() => {
+    if (page === 1 && initialNews.length > 0 && !pageParam) {
+      setNews(initialNews);
+      setPagination(initialPagination);
+      setLoading(false);
+      return;
+    }
     fetchNews();
-  }, [page]);
+  }, [page, count, pageParam]);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F8FAFC] relative overflow-hidden">
+    <section className="py-12 md:py-16 bg-[#F8FAFC] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-14 sm:mb-16 max-w-3xl mx-auto" data-aos="fade-up">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#64bcd0]/40 shadow-xs text-[#064268] text-xs sm:text-sm font-semibold tracking-wide mb-4">
-            <span className="text-sm text-[#64bcd0]">★</span>
-            <span>Press & Updates</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-[1.2]">
-            Latest <span className="text-[#64bcd0]">News & Announcements</span>
-          </h2>
-
-          <div className="mt-4 mx-auto h-1 w-20 rounded-full bg-gradient-to-r from-[#064268] to-[#64bcd0]" />
-
-          <p className="text-slate-600 mt-4 text-base sm:text-lg font-medium leading-relaxed">
-            Discover company milestones, press releases, and major breakthroughs from Kodetri Technologies.
-          </p>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {loading
             ? Array.from({ length: 6 }).map((_, idx) => (
@@ -97,9 +95,8 @@ function NewscardContent() {
                   data-aos-delay={(index % 3) * 100}
                   className="group bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(6,66,104,0.05)] border border-slate-200/80 hover:shadow-[0_16px_36px_rgba(6,66,104,0.12)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full"
                 >
-                  {/* Featured Image - 100% uncropped with ambient background */}
+                  {/* Featured Image - uncropped with ambient background */}
                   <div className="relative aspect-video w-full overflow-hidden bg-slate-100 flex items-center justify-center">
-                    {/* Ambient blurred backdrop to seamlessly fill any aspect-ratio delta */}
                     <Image
                       src={item?.featured_image || "/img/Image-not-found.webp"}
                       alt=""
@@ -108,7 +105,6 @@ function NewscardContent() {
                       className="object-cover blur-lg scale-125 opacity-40 select-none pointer-events-none"
                     />
 
-                    {/* Full uncropped image */}
                     <Image
                       src={item?.featured_image || "/img/Image-not-found.webp"}
                       alt={item?.title || "News Image"}
@@ -135,9 +131,9 @@ function NewscardContent() {
 
                     {/* Title */}
                     <Link href={`/news/${item?.slug}`} className="block mb-3">
-                      <h3 className="text-xl sm:text-[22px] font-bold text-[#064268] leading-snug line-clamp-2 group-hover:text-[#64bcd0] transition-colors">
+                      <h2 className="text-xl sm:text-[22px] font-bold text-[#064268] leading-snug line-clamp-2 group-hover:text-[#64bcd0] transition-colors">
                         {item?.title}
-                      </h3>
+                      </h2>
                     </Link>
 
                     {/* Clean Excerpt */}
@@ -160,12 +156,12 @@ function NewscardContent() {
                   </div>
 
                   {/* Bottom Gradient Line on Hover */}
-                  <div className="h-1 w-full bg-gradient-to-r from-[#064268] to-[#64bcd0] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                  <div className="h-1 w-full bg-[#064268] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                 </article>
               ))}
         </div>
 
-        {news?.length > 0 && (
+        {news?.length > 0 && pagination?.totalPages > 1 && (
           <div data-aos="fade-up" className="mt-12">
             <Pagination data={pagination} />
           </div>
@@ -175,10 +171,10 @@ function NewscardContent() {
   );
 }
 
-export default function Newscard() {
+export default function Newscard({ initialNews = [], initialPagination = {} }: NewscardProps) {
   return (
     <Suspense fallback={<div className="min-h-[400px] flex items-center justify-center text-[#064268]">Loading...</div>}>
-      <NewscardContent />
+      <NewscardContent initialNews={initialNews} initialPagination={initialPagination} />
     </Suspense>
   );
 }

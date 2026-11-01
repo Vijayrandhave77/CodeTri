@@ -63,7 +63,7 @@ export default function DevelopmentWorkflowSimple() {
         <div className="relative">
 
           {/* Central Vertical Line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#064268] via-[#4DB7FF] to-[#064268] -translate-x-1/2 hidden md:block"></div>
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-[#064268] -translate-x-1/2 hidden md:block"></div>
 
           <div className="space-y-12 relative">
             {workflowPhases.map((phase, index) => (
@@ -78,7 +78,7 @@ export default function DevelopmentWorkflowSimple() {
                   className="w-full md:w-[45%] group bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_20px_40px_rgba(6,66,104,0.08)] transition-all duration-300 relative overflow-hidden"
                 >
                   {/* Hover Accent Bar */}
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#064268] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute top-0 left-0 w-full h-1 bg-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                   <span className="text-[#4DB7FF] font-bold text-xs uppercase tracking-[0.2em] mb-3 block">
                     {phase.label}

@@ -62,7 +62,7 @@ const ServicesSection = () => {
           <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6 text-center">
             What We <span className="text-[#4DB7FF]">Provide</span>
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-[#064268] to-[#4DB7FF] mx-auto rounded-full" />
+          <div className="w-24 h-1.5 bg-[#064268] mx-auto rounded-full" />
         </div>
 
         {/* Grid */}
@@ -75,7 +75,7 @@ const ServicesSection = () => {
               data-aos-delay={index * 100}
             >
               {/* Hover Accent Bar */}
-              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#064268] to-[#4DB7FF] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left rounded-t-3xl"></div>
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-[#064268] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left rounded-t-3xl"></div>
 
               {/* Icon Container */}
               <div className="absolute -top-6 left-10 w-16 h-16 bg-white rounded-2xl shadow-lg shadow-[#4DB7FF]/10 flex items-center justify-center text-[#4DB7FF] group-hover:bg-[#064268] group-hover:text-white transition-all duration-500 overflow-hidden border border-gray-50 z-20">

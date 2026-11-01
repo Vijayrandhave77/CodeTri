@@ -20,7 +20,7 @@ export default function AppDevelopmentPricing() {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
+    <section className="py-24 bg-gray-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
@@ -46,7 +46,7 @@ export default function AppDevelopmentPricing() {
             >
               {/* Hover Accent Bar - Only for non-highlighted cards to avoid clash with badge */}
               {!plan.highlight && (
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#064268] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-3xl"></div>
+                <div className="absolute top-0 left-0 w-full h-1 bg-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-3xl"></div>
               )}
 
               {plan.highlight && (

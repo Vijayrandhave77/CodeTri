@@ -51,7 +51,7 @@ export default async function Blog() {
             <span className="text-[#64bcd0]">Our Latest Blogs</span>
           </h2>
 
-          <div className="mt-4 mx-auto h-1 w-20 rounded-full bg-gradient-to-r from-[#064268] to-[#64bcd0]" />
+          <div className="mt-4 mx-auto h-1 w-20 rounded-full bg-[#064268]" />
 
           <p className="text-slate-600 mt-4 text-base sm:text-lg font-medium leading-relaxed">
             Explore expert insights, development guides, and the latest technology trends from the team at Kodetri Technologies.
@@ -130,7 +130,7 @@ export default async function Blog() {
               </div>
 
               {/* Bottom Gradient Line on Hover (expands from left) */}
-              <div className="h-1 w-full bg-gradient-to-r from-[#064268] to-[#64bcd0] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+              <div className="h-1 w-full bg-[#064268] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
             </article>
           ))}
         </div>

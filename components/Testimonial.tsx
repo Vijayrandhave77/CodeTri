@@ -73,7 +73,7 @@ export default function Testimonial() {
           </h2>
 
           {/* Decorative Underline Bar */}
-          <div className="mt-3.5 mx-auto h-1 w-20 rounded-full bg-gradient-to-r from-white to-[#64bcd0]" />
+          <div className="mt-3.5 mx-auto h-1 w-20 rounded-full bg-white" />
 
           {/* Subtitle */}
           <p className="text-blue-100/80 mt-4 text-base sm:text-lg font-medium leading-relaxed">
@@ -91,10 +91,7 @@ export default function Testimonial() {
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
         >
-          {/* Left & Right edge masks for smooth fade transition */}
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-r from-[#064268] to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-l from-[#064268] to-transparent z-10" />
-
+          
           {/* Marquee Track */}
           <div
             className={`animate-testimonial-marquee flex gap-5 sm:gap-6 px-4 py-4 ${

@@ -12,7 +12,7 @@ const Header = () => {
   if (isAdminPage) return null;
 
   return (
-    <header className="bg-white fixed w-full z-50 shadow-md">
+    <header className="bg-white fixed w-full z-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-20 flex justify-between items-center h-20">
 
         {/* Logo */}
@@ -132,7 +132,7 @@ const Header = () => {
           <div className="h-full flex items-center">
             <Link
               href="/contact"
-              className="group px-7 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-[#064268] to-[#064268] rounded-full shadow-[0_8px_20px_rgba(6,66,104,0.2)] hover:shadow-[0_12px_25px_rgba(6,66,104,0.3)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 border border-white/10"
+              className="group px-7 py-2.5 text-sm font-bold text-white bg-[#064268] rounded-full shadow-[0_8px_20px_rgba(6,66,104,0.2)] hover:shadow-[0_12px_25px_rgba(6,66,104,0.3)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 border border-white/10"
             >
               Contact
               <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>

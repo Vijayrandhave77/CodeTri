@@ -253,10 +253,8 @@ export default function IndoreWebDevelopmentPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-b from-[#064268] via-[#083857] to-[#064268] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#4DB7FF_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#4DB7FF]/20 rounded-full blur-3xl pointer-events-none"></div>
-
+      <section className="relative pt-32 pb-20 lg:pt-36 lg:pb-28 bg-[#064268] text-white overflow-hidden">
+                
         <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[#4DB7FF] text-xs sm:text-sm font-bold tracking-wide uppercase mb-6">
             <MapPin size={16} />
@@ -265,7 +263,7 @@ export default function IndoreWebDevelopmentPage() {
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] max-w-4xl mx-auto">
             #1 Website Development Company in{" "}
-            <span className="bg-gradient-to-r from-[#4DB7FF] to-sky-300 bg-clip-text text-transparent">
+            <span className="text-[#4DB7FF]">
               Indore
             </span>
           </h1>
@@ -399,9 +397,8 @@ export default function IndoreWebDevelopmentPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-[#064268] to-[#0b2538] text-white p-8 md:p-12 rounded-3xl shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-[#4DB7FF]/15 rounded-full blur-2xl"></div>
-            <h3 className="text-2xl font-black mb-4">Areas We Serve Across Indore</h3>
+          <div className="bg-[#064268] text-white p-8 md:p-12 rounded-3xl shadow-2xl relative overflow-hidden">
+                        <h3 className="text-2xl font-black mb-4">Areas We Serve Across Indore</h3>
             <p className="text-slate-300 text-sm mb-6">
               Our website design and custom software services cover all prime commercial and industrial hubs in Indore and surrounding regions:
             </p>

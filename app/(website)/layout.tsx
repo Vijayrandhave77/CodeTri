@@ -23,7 +23,7 @@ export default function WebsiteLayout({
         href="https://wa.me/918817854361"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-8 left-8 z-[9999] flex items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-[#128C7E] animate-whatsapp group"
+        className="fixed bottom-8 left-8 z-[9999] flex items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-[#128C7E] group"
         aria-label="Chat on WhatsApp"
       >
         <svg

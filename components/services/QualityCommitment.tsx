@@ -47,7 +47,7 @@ export default function QualityCommitment() {
               data-aos-delay={index * 50}
             >
               {/* Hover Accent Bar */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#064268] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="absolute top-0 left-0 w-full h-1 bg-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
               <div className="flex items-start gap-5">
                 <div className="mt-1 w-8 h-8 rounded-lg bg-[#f0f9ff] text-[#4DB7FF] flex items-center justify-center flex-shrink-0 group-hover:bg-[#4DB7FF] group-hover:text-white transition-colors duration-300">

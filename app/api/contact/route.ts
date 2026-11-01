@@ -12,13 +12,52 @@ export async function POST(req: Request) {
     await dbConnect();
 
     const body = await req.json();
-    const { name, email, phone, subject, message } = body;
+    const { name, email, phone, subject, message, recaptchaToken } = body;
 
     if (!name || !email || !message) {
       return NextResponse.json(
         { success: false, message: "Required fields missing" },
         { status: 400 },
       );
+    }
+
+    // Google reCAPTCHA v3 verification
+    const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
+    if (recaptchaSecret) {
+      if (!recaptchaToken) {
+        return NextResponse.json(
+          { success: false, message: "Security verification token missing. Please refresh and try again." },
+          { status: 400 },
+        );
+      }
+
+      try {
+        const verifyRes = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams({
+            secret: recaptchaSecret,
+            response: recaptchaToken,
+          }),
+        });
+
+        const verifyData = await verifyRes.json();
+        if (!verifyData.success || (typeof verifyData.score === "number" && verifyData.score < 0.3)) {
+          console.warn("reCAPTCHA v3 verification rejected:", verifyData);
+          return NextResponse.json(
+            { success: false, message: "reCAPTCHA verification failed. Please try again." },
+            { status: 403 },
+          );
+        }
+      } catch (captchaErr) {
+        console.error("Error communicating with reCAPTCHA service:", captchaErr);
+        return NextResponse.json(
+          { success: false, message: "Could not verify security token. Please try again later." },
+          { status: 500 },
+        );
+      }
     }
 
     const inquiry = await Contact.create({
