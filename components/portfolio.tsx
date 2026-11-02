@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import Tilt from "react-parallax-tilt";
 
 const projects = [
   {
@@ -43,8 +42,8 @@ const Portfolio = () => {
         {/* GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {projects.map((project, index) => (
-            <div data-aos="fade-up" data-aos-delay={index * 100} key={index}>
-              <Tilt tiltMaxAngleX={10} tiltMaxAngleY={10} scale={1.02} transitionSpeed={2000} className="portfolio-card group h-full">
+            <div key={index}>
+              <div className="portfolio-card group h-full">
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -66,7 +65,7 @@ const Portfolio = () => {
 
                   <p>{project.desc}</p>
                 </div>
-              </Tilt>
+              </div>
             </div>
           ))}
         </div>

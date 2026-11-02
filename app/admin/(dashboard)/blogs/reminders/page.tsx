@@ -386,7 +386,7 @@ export default function BlogRemindersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#064268] to-[#0c5685] flex items-center justify-center text-white shadow-md shadow-[#064268]/20">
+            <div className="w-10 h-10 rounded-xl bg-[#064268] flex items-center justify-center text-white shadow-md shadow-[#064268]/20">
               <FiClock size={20} />
             </div>
             <div>
@@ -417,7 +417,7 @@ export default function BlogRemindersPage() {
           {/* Create Button */}
           <button
             onClick={handleOpenCreate}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-[#064268] to-[#0c5685] hover:from-[#053654] hover:to-[#09476f] rounded-xl transition-all shadow-sm shadow-[#064268]/25 hover:shadow-md active:scale-95"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#064268] hover:from-[#053654] hover:to-[#09476f] rounded-xl transition-all shadow-sm shadow-[#064268]/25 hover:shadow-md active:scale-95"
           >
             <FiPlus size={16} />
             <span>Create Schedule</span>
@@ -726,7 +726,7 @@ export default function BlogRemindersPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col max-h-[90vh]">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-gradient-to-r from-[#064268] to-[#0c5685] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-[#064268] text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <FiClock size={18} />
                 <h3 className="font-bold text-base">
@@ -930,7 +930,7 @@ export default function BlogRemindersPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#064268] to-[#0c5685] hover:from-[#053654] hover:to-[#09476f] rounded-xl transition-all shadow-md shadow-[#064268]/20 disabled:opacity-60"
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#064268] hover:from-[#053654] hover:to-[#09476f] rounded-xl transition-all shadow-md shadow-[#064268]/20 disabled:opacity-60"
                 >
                   {saving ? "Saving..." : editingReminder ? "Update Schedule" : "Create Schedule"}
                 </button>
@@ -944,7 +944,7 @@ export default function BlogRemindersPage() {
       {isHistoryModalOpen && activeHistoryReminder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-gray-100 overflow-hidden flex flex-col max-h-[80vh]">
-            <div className="px-6 py-4 bg-gradient-to-r from-[#064268] to-[#0c5685] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-[#064268] text-white flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-base">Execution History</h3>
                 <p className="text-xs text-blue-100 truncate max-w-sm">

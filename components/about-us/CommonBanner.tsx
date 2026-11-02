@@ -32,9 +32,7 @@ const CommonBanner = ({
           backgroundImage: `url(${imageUrl})`,
         }}
       />
-      {/* Light gradient overlay on mobile for guaranteed legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/40 to-transparent md:hidden z-[1] pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-transparent md:hidden z-[1] pointer-events-none" />
+      <div className="absolute inset-0 bg-white/70 md:hidden z-[1] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-10 relative z-10">
         <div data-aos="fade-up" className="max-w-xl md:max-w-2xl">

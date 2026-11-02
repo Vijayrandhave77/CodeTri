@@ -158,7 +158,7 @@ const MobileMenu = () => {
           <Link
             onClick={() => setOpen(false)}
             href="/contact"
-            className="mt-4 px-6 py-3 text-center font-bold text-white bg-gradient-to-r from-[#064268] to-[#064268] rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+            className="mt-4 px-6 py-3 text-center font-bold text-white bg-[#064268] rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
           >
             Contact Now
           </Link>

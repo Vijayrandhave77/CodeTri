@@ -37,14 +37,23 @@ const BlogCardSkeleton = () => (
   </article>
 );
 
-const Blogcard = () => {
+interface BlogcardProps {
+  initialBlogs?: any[];
+  initialPagination?: any;
+}
+
+const Blogcard = ({ initialBlogs = [], initialPagination = {} }: BlogcardProps) => {
   const basicProvider: any = BasicProvider();
   const searchParams = useSearchParams();
-  const [blog, setBlog] = useState<any>([]);
-  const [pagination, setPagination] = useState({});
-  const [loading, setLoading] = useState(true);
-  const page = searchParams.get("page") || 1;
-  const count = searchParams.get("count") || 6;
+  const pageParam = searchParams.get("page");
+  const countParam = searchParams.get("count");
+  const page = pageParam ? Number(pageParam) : 1;
+  const count = countParam ? Number(countParam) : 6;
+
+  const hasInitial = page === 1 && initialBlogs.length > 0;
+  const [blog, setBlog] = useState<any>(hasInitial ? initialBlogs : []);
+  const [pagination, setPagination] = useState<any>(hasInitial ? initialPagination : {});
+  const [loading, setLoading] = useState(!hasInitial);
 
   const fetchBlogs = async () => {
     setLoading(true);
@@ -52,8 +61,8 @@ const Blogcard = () => {
       const response = await basicProvider.getMethod(
         `/api/blog?page=${page}&count=${count}&type=blog`,
       );
-      setBlog(response.data.data);
-      setPagination(response.data);
+      setBlog(response.data?.data || []);
+      setPagination(response.data || {});
     } catch (error) {
       console.error("Error fetching blogs:", error);
     } finally {
@@ -62,29 +71,19 @@ const Blogcard = () => {
   };
 
   useEffect(() => {
+    // If we already have initialBlogs loaded on page 1 and URL has no specific ?page, keep initial SSR blogs
+    if (page === 1 && initialBlogs.length > 0 && !pageParam) {
+      setBlog(initialBlogs);
+      setPagination(initialPagination);
+      setLoading(false);
+      return;
+    }
     fetchBlogs();
-  }, [page]);
+  }, [page, count, pageParam]);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F8FAFC] relative overflow-hidden">
+    <section className="py-12 md:py-16 bg-[#F8FAFC] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-14 sm:mb-16 max-w-3xl mx-auto" data-aos="fade-up">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#64bcd0]/40 shadow-xs text-[#064268] text-xs sm:text-sm font-semibold tracking-wide mb-4">
-            <span className="text-sm text-[#64bcd0]">★</span>
-            <span>Insights & Articles</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-[1.2]">
-            Latest From Our <span className="text-[#64bcd0]">Journal</span>
-          </h2>
-
-          <div className="mt-4 mx-auto h-1 w-20 rounded-full bg-gradient-to-r from-[#064268] to-[#64bcd0]" />
-
-          <p className="text-slate-600 mt-4 text-base sm:text-lg font-medium leading-relaxed">
-            Explore expert insights, development guides, and technology trends from the team at Kodetri Technologies.
-          </p>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {loading
             ? Array.from({ length: 6 }).map((_, idx) => (
@@ -97,9 +96,8 @@ const Blogcard = () => {
                   data-aos="fade-up"
                   data-aos-delay={(index % 3) * 100}
                 >
-                  {/* Featured Image - 100% uncropped with ambient background */}
+                  {/* Featured Image - uncropped with ambient backdrop */}
                   <div className="relative aspect-video w-full overflow-hidden bg-slate-100 flex items-center justify-center">
-                    {/* Ambient blurred backdrop to seamlessly fill any aspect-ratio delta */}
                     <Image
                       src={item?.featured_image || "/img/Image-not-found.webp"}
                       alt=""
@@ -108,7 +106,6 @@ const Blogcard = () => {
                       className="object-cover blur-lg scale-125 opacity-40 select-none pointer-events-none"
                     />
 
-                    {/* Full uncropped image */}
                     <Image
                       src={item?.featured_image || "/img/Image-not-found.webp"}
                       alt={item?.title || "Blog Image"}
@@ -135,9 +132,9 @@ const Blogcard = () => {
 
                     {/* Title */}
                     <Link href={`/blog/${item?.slug}`} className="block mb-3">
-                      <h3 className="text-xl sm:text-[22px] font-bold text-[#064268] leading-snug line-clamp-2 group-hover:text-[#64bcd0] transition-colors">
+                      <h2 className="text-xl sm:text-[22px] font-bold text-[#064268] leading-snug line-clamp-2 group-hover:text-[#64bcd0] transition-colors">
                         {item?.title}
-                      </h3>
+                      </h2>
                     </Link>
 
                     {/* Clean Excerpt */}
@@ -160,12 +157,12 @@ const Blogcard = () => {
                   </div>
 
                   {/* Bottom Gradient Line on Hover */}
-                  <div className="h-1 w-full bg-gradient-to-r from-[#064268] to-[#64bcd0] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                  <div className="h-1 w-full bg-[#064268] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                 </article>
               ))}
         </div>
 
-        {blog?.length > 0 && (
+        {blog?.length > 0 && pagination?.totalPages > 1 && (
           <div data-aos="fade-up" className="mt-12">
             <Pagination data={pagination} />
           </div>

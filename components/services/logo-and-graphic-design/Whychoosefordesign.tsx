@@ -68,7 +68,7 @@ const WhyChooseForDesign = () => {
                 hover:shadow-[0_20px_40px_rgba(6,66,104,0.08)] cursor-pointer relative overflow-hidden"
               >
                 {/* Hover Accent Bar */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#064268] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute top-0 left-0 w-full h-1 bg-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                 {/* Icon */}
                 <div className="w-16 h-16 mb-6 flex items-center justify-center rounded-2xl bg-[#f0f9ff] group-hover:bg-[#064268] transition-colors duration-300">

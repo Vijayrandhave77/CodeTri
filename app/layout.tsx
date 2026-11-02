@@ -1,24 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Hammersmith_One } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./main.css";
 import Script from "next/script";
 import { Toaster } from "react-hot-toast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const hammersmithOne = Hammersmith_One({
-  weight: "400",
-  variable: "--font-hammersmith",
-  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -94,7 +85,8 @@ export default function RootLayout({
     "sameAs": [
       "https://www.linkedin.com/company/kodetritechnologies",
       "https://www.instagram.com/kodetritechnologies",
-      "https://twitter.com/kodetri",
+      "https://x.com/kodetri",
+      "https://pin.it/7lldrFcTb",
       "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/"
     ],
     "contactPoint": {
@@ -117,7 +109,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased overflow-x-hidden`}
+        className={`${plusJakartaSans.className} ${plusJakartaSans.variable} antialiased overflow-x-hidden`}
       >
         <Script
           strategy="afterInteractive"

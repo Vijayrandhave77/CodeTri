@@ -53,7 +53,7 @@ const AboutCompany = () => {
         <div data-aos="fade-left" className="relative group">
           {/* Main Image Frame */}
           <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#064268]/20 to-transparent z-10 pointer-events-none"></div>
+            
             <Image
               src="/img/about12.webp"
               alt="Kodetri Technologies software development team in Indore"

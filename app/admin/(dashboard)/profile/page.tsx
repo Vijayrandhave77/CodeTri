@@ -111,7 +111,7 @@ export default function AdminProfile() {
         {/* LEFT PROFILE CARD */}
         <div className="bg-white rounded-xl border border-gray-100 p-8 flex flex-col items-center text-center">
           <div className="relative group">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#064268] to-[#4DB7FF] text-white flex items-center justify-center text-4xl font-bold overflow-hidden">
+            <div className="w-24 h-24 rounded-full bg-[#064268] text-white flex items-center justify-center text-4xl font-bold overflow-hidden">
               {imagePreview ? (
                 <img src={imagePreview} alt="Profile" className="w-full h-full object-cover" />
               ) : (

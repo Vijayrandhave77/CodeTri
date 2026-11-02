@@ -67,7 +67,7 @@ const Wordpressdevelopmentwebsite = () => {
                     className="object-cover transition-transform duration-700 group-hover/item:scale-110"
                   />
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#064268]/90 via-[#064268]/20 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                  <div className="absolute inset-0 bg-[#064268]/90 opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
                     <h3 className="text-white text-2xl font-bold translate-y-4 group-hover/item:translate-y-0 transition-transform duration-500">
                       {project.title}
                     </h3>

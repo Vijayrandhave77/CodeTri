@@ -55,8 +55,7 @@ export default function Faq() {
       {/* Content */}
       <div className="relative max-w-7xl mx-auto px-6 py-24 flex justify-end">
         {/* FAQ CARD */}
-        <div className="w-full max-w-xl rounded-2xl p-10 text-white
-          bg-gradient-to-br from-[#0A3D91] via-[#0F6CBD] to-[#1FB6C9]">
+        <div className="w-full max-w-xl rounded-2xl p-10 text-white bg-[#064268] border border-white/10 shadow-2xl">
 
           <h2 className="text-3xl font-semibold mb-6">
             Frequently Asked Questions

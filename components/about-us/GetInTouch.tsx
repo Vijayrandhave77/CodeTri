@@ -12,7 +12,7 @@ const GetInTouch = () => {
           className="absolute inset-0 bg-cover bg-center bg-fixed opacity-30 mix-blend-overlay"
           style={{ backgroundImage: `url('/img/getintouch2.webp')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#064268]/80 via-transparent to-[#064268]/80" />
+        <div className="absolute inset-0 bg-[#064268]/80" />
       </div>
 
       <div className="relative z-10 text-center px-6 max-w-4xl" data-aos="fade-up">

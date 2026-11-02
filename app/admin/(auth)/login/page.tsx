@@ -112,7 +112,7 @@ export default function AdminLogin() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-gradient-to-r from-[#4DB7FF] to-[#064268] text-white font-bold rounded-full uppercase tracking-wide text-sm hover: hover:-[#4DB7FF]/30 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:hover:translate-y-0"
+                className="w-full py-3.5 bg-[#064268] hover:bg-[#085282] text-white font-bold rounded-full uppercase tracking-wide text-sm hover: hover:-[#4DB7FF]/30 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:hover:translate-y-0"
               >
                 {loading ? "Logging in..." : "Login"}
               </button>

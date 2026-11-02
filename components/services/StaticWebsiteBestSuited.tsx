@@ -40,7 +40,7 @@ const StaticWebsiteBestSuited = () => {
         {/* TIMELINE */}
         <div className="relative pt-20 pb-20 lg:pt-32 lg:pb-32">
           {/* HORIZONTAL LINE */}
-          <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-gradient-to-r from-transparent via-[#4DB7FF]/20 to-transparent transform -translate-y-1/2 hidden lg:block" />
+          <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-[#4DB7FF]/20 transform -translate-y-1/2 hidden lg:block" />
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-y-24 lg:gap-y-0 gap-x-12 relative z-10">
             {suitedFor.map((item, index) => {
@@ -67,8 +67,7 @@ const StaticWebsiteBestSuited = () => {
                       {item.title}
                     </h3>
                     <div className={`
-                      hidden lg:block w-px h-16 bg-gradient-to-b mx-auto
-                      ${isTop ? "from-transparent to-[#4DB7FF]/30 mt-4" : "from-[#4DB7FF]/30 to-transparent mb-4 order-first"}
+                      hidden lg:block w-px h-16 bg-[#4DB7FF]/30 mx-auto ${isTop ? "mt-4" : "mb-4 order-first"}
                     `} />
                   </div>
 

@@ -55,7 +55,7 @@ export function generateBlogReminderHtml(
 
             <!-- Banner Accent -->
             <tr>
-              <td style="background: linear-gradient(135deg, #064268 0%, #0d5c8f 50%, #1579b8 100%); padding: 32px 32px 36px 32px; text-align: center; color: #ffffff;">
+              <td style="background: #064268; padding: 32px 32px 36px 32px; text-align: center; color: #ffffff;">
                 <div style="display: inline-block; background-color: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 30px; padding: 6px 16px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;">
                   Scheduled Upload Reminder
                 </div>
@@ -109,7 +109,7 @@ export function generateBlogReminderHtml(
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 30px 0 25px 0;">
                   <tr>
                     <td align="center">
-                      <a href="${createBlogUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #064268 0%, #0c5685 100%); color: #ffffff; text-decoration: none; padding: 14px 34px; font-size: 15px; font-weight: 700; border-radius: 10px; box-shadow: 0 4px 14px rgba(6, 66, 104, 0.35); text-transform: uppercase; letter-spacing: 0.5px;">
+                      <a href="${createBlogUrl}" target="_blank" style="display: inline-block; background: #064268; color: #ffffff; text-decoration: none; padding: 14px 34px; font-size: 15px; font-weight: 700; border-radius: 10px; box-shadow: 0 4px 14px rgba(6, 66, 104, 0.35); text-transform: uppercase; letter-spacing: 0.5px;">
                         Upload Blog Now &rarr;
                       </a>
                     </td>

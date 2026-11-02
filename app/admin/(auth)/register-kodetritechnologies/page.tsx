@@ -59,7 +59,7 @@ export default function AdminRegister() {
             alt="Admin Register"
             className="w-full h-full object-cover"
           />
-          {/* <div className="absolute inset-0 bg-gradient-to-t from-[#064268]/90 via-[#064268]/40 to-transparent flex items-end p-12">
+          {/* <div className="absolute inset-0 bg-[#064268]/70 flex items-end p-12">
             <div>
               <h2 className="text-white text-4xl font-bold tracking-wide mb-2">
                 Join Us
@@ -133,7 +133,7 @@ export default function AdminRegister() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-gradient-to-r from-[#4DB7FF] to-[#064268] text-white font-bold rounded-full uppercase tracking-wide text-sm hover: hover:-[#4DB7FF]/30 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:hover:translate-y-0"
+                className="w-full py-3.5 bg-[#064268] hover:bg-[#085282] text-white font-bold rounded-full uppercase tracking-wide text-sm hover: hover:-[#4DB7FF]/30 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:hover:translate-y-0"
               >
                 {loading ? "Creating..." : "Register"}
               </button>

@@ -123,7 +123,7 @@ export default function ContactDetailPage({ params }: { params: Promise<{ id: st
 
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold text-lg shrink-0 mt-1">
+              <div className="w-12 h-12 bg-gray-100 border border-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold text-lg shrink-0 mt-1">
                 {initials}
               </div>
               <div className="flex flex-col">
