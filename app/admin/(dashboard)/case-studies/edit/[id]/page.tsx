@@ -1,6 +1,6 @@
 "use client";
 
-import { FiImage } from "react-icons/fi";
+import { FiImage, FiPlus, FiTrash2 } from "react-icons/fi";
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import BasicProvider from "@/utils/BasicProvider";
@@ -18,12 +18,14 @@ export default function EditCaseStudyPage() {
   const params = useParams();
   const id = params?.id as string;
   const basicProvider = BasicProvider();
-  
+
   const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
   const [featuredImage, setFeaturedImage] = useState<File | null>(null);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
-  
+
+  const [results, setResults] = useState<{ stat: string; label: string }[]>([]);
+
   const [formData, setFormData] = useState({
     name: "",
     slug: "",
@@ -33,8 +35,7 @@ export default function EditCaseStudyPage() {
     projectOverview: "",
     challenge: "",
     solution: "",
-    resultsText: "", 
-    techStackText: "", 
+    techStackText: "",
   });
 
   useEffect(() => {
@@ -57,9 +58,20 @@ export default function EditCaseStudyPage() {
           projectOverview: doc.projectOverview || "",
           challenge: doc.challenge || "",
           solution: doc.solution || "",
-          resultsText: doc.results && doc.results.length > 0 ? JSON.stringify(doc.results, null, 2) : "",
           techStackText: doc.technologyStack ? doc.technologyStack.join(", ") : "",
         });
+
+        if (doc.results && Array.isArray(doc.results) && doc.results.length > 0) {
+          setResults(
+            doc.results.map((r: any) => ({
+              stat: r?.stat || "",
+              label: r?.label || "",
+            }))
+          );
+        } else {
+          setResults([]);
+        }
+
         if (doc.featured_image) {
           setPreviewImage(doc.featured_image);
         }
@@ -86,6 +98,20 @@ export default function EditCaseStudyPage() {
     }
   };
 
+  const handleAddResult = () => {
+    setResults([...results, { stat: "", label: "" }]);
+  };
+
+  const handleResultChange = (index: number, field: "stat" | "label", value: string) => {
+    const updated = [...results];
+    updated[index][field] = value;
+    setResults(updated);
+  };
+
+  const handleRemoveResult = (index: number) => {
+    setResults(results.filter((_, i) => i !== index));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -107,18 +133,11 @@ export default function EditCaseStudyPage() {
         .filter((t) => t.length > 0);
       data.append("technologyStack", JSON.stringify(techStackArr));
 
-      try {
-        if (formData.resultsText) {
-          const resultsJson = JSON.parse(formData.resultsText);
-          data.append("results", JSON.stringify(resultsJson));
-        } else {
-            data.append("results", JSON.stringify([]));
-        }
-      } catch (err) {
-        showError("Validation Error", "Results field must be valid JSON array of objects");
-        setLoading(false);
-        return;
-      }
+      // Append clean valid results
+      const validResults = results.filter(
+        (r) => r.stat.trim().length > 0 || r.label.trim().length > 0
+      );
+      data.append("results", JSON.stringify(validResults));
 
       if (featuredImage) {
         data.append("image", featuredImage);
@@ -141,7 +160,7 @@ export default function EditCaseStudyPage() {
   };
 
   if (initialLoading) {
-    return <div className="p-8 text-center">Loading...</div>;
+    return <div className="p-8 text-center text-slate-500">Loading case study...</div>;
   }
 
   return (
@@ -186,32 +205,33 @@ export default function EditCaseStudyPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
                     Industry <span className="text-red-500">*</span>
-                    </label>
-                    <input
+                  </label>
+                  <input
                     type="text"
                     name="industry"
                     required
                     value={formData.industry}
                     onChange={handleChange}
                     className="w-full border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500"
-                    />
-                  </div>
+                  />
+                </div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
                     Live URL
-                    </label>
-                    <input
+                  </label>
+                  <input
                     type="url"
                     name="liveUrl"
                     value={formData.liveUrl}
                     onChange={handleChange}
+                    placeholder="https://example.com"
                     className="w-full border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500 font-mono"
-                    />
-                  </div>
+                  />
+                </div>
               </div>
 
               <div>
@@ -319,8 +339,8 @@ export default function EditCaseStudyPage() {
                   <button
                     type="button"
                     onClick={() => {
-                        setFeaturedImage(null);
-                        setPreviewImage(null);
+                      setFeaturedImage(null);
+                      setPreviewImage(null);
                     }}
                     className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-600"
                   >
@@ -332,35 +352,95 @@ export default function EditCaseStudyPage() {
           </div>
 
           <div className="bg-white rounded border border-gray-100 overflow-hidden">
-             <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
-              Metadata & Stats
+            <div className="bg-[#042b3d] text-white px-4 py-3 font-semibold text-sm">
+              Metadata & Measurable Results
             </div>
             <div className="p-4 space-y-4">
-                <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Tech Stack (Comma separated)
-                    </label>
-                    <input
-                    type="text"
-                    name="techStackText"
-                    value={formData.techStackText}
-                    onChange={handleChange}
-                    className="w-full border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500"
-                    />
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Tech Stack (Comma separated)
+                </label>
+                <input
+                  type="text"
+                  name="techStackText"
+                  value={formData.techStackText}
+                  onChange={handleChange}
+                  placeholder="React, Next.js, Node.js"
+                  className="w-full border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              {/* Measurable Results Builder */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Measurable Results (Metrics)
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleAddResult}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#00c5cc] hover:text-[#009ca2] transition-colors"
+                  >
+                    <FiPlus className="w-3.5 h-3.5" />
+                    <span>Add Metric</span>
+                  </button>
                 </div>
 
-                <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Results Data (JSON Array)
-                    </label>
-                    <textarea
-                    name="resultsText"
-                    value={formData.resultsText}
-                    onChange={handleChange}
-                    className="w-full border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500 h-32 font-mono text-xs"
-                    />
-                    <p className="text-xs text-gray-400 mt-1">Must be valid JSON formatting.</p>
-                </div>
+                {results.length === 0 ? (
+                  <div className="text-xs text-gray-400 p-3 bg-gray-50 rounded border border-dashed border-gray-200 text-center">
+                    No metrics added. Click &quot;Add Metric&quot; to add stats like &quot;300+&quot; or &quot;50%&quot;.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {results.map((result, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3 bg-gray-50 rounded-lg border border-gray-200 space-y-2"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                            Metric #{idx + 1}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveResult(idx)}
+                            className="text-red-500 hover:text-red-700 text-xs flex items-center gap-1"
+                          >
+                            <FiTrash2 className="w-3 h-3" />
+                            <span>Remove</span>
+                          </button>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] text-gray-500 mb-0.5">
+                            Stat / Number (e.g. 300+, 50%, 99.9%)
+                          </label>
+                          <input
+                            type="text"
+                            placeholder="e.g. 300+ or 50%"
+                            value={result.stat}
+                            onChange={(e) => handleResultChange(idx, "stat", e.target.value)}
+                            className="w-full border border-gray-200 rounded px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-cyan-500"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] text-gray-500 mb-0.5">
+                            Label / Description (e.g. Businesses Onboarded)
+                          </label>
+                          <input
+                            type="text"
+                            placeholder="e.g. Businesses Onboarded"
+                            value={result.label}
+                            onChange={(e) => handleResultChange(idx, "label", e.target.value)}
+                            className="w-full border border-gray-200 rounded px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-cyan-500"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
