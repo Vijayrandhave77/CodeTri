@@ -5,28 +5,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import CaseStudyActions from "@/components/case-studies/CaseStudyActions";
-import BeforeAfterComparison from "@/components/case-studies/BeforeAfterComparison";
+import TechBadge from "@/components/case-studies/TechBadge";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   ExternalLink,
-  CheckCircle2,
   TrendingUp,
   Zap,
   Target,
-  Clock,
   Building2,
-  Sparkles,
-  Layers,
-  ShieldCheck,
-  Star,
-  Quote,
-  Compass,
   AlertTriangle,
-  Lightbulb,
-  Rocket,
-  Code2,
+  Award,
+  ShieldCheck,
+  CheckCircle2,
 } from "lucide-react";
 
 const fetchCaseStudy = async (slug: string) => {
@@ -195,8 +187,14 @@ export default async function CaseStudyDetail(props: {
     ],
   };
 
-  const hasResults = Array.isArray(caseStudy.results) && caseStudy.results.length > 0;
-  const techStackList = Array.isArray(caseStudy.technologyStack) ? caseStudy.technologyStack : [];
+  const hasResults =
+    Array.isArray(caseStudy.results) &&
+    caseStudy.results.length > 0 &&
+    caseStudy.results.some((r: any) => r?.stat || r?.label);
+
+  const techStackList: string[] = Array.isArray(caseStudy.technologyStack)
+    ? caseStudy.technologyStack.filter((t: any) => typeof t === "string" && t.trim().length > 0)
+    : [];
 
   return (
     <div className="bg-white text-slate-800 antialiased">
@@ -211,12 +209,12 @@ export default async function CaseStudyDetail(props: {
       />
 
       {/* ========================================================================= */}
-      {/* 1. HEADLINE                                                               */}
+      {/* 1. HEADER (Title, Short Description, Industry)                           */}
       {/* ========================================================================= */}
-      <header className="pt-12 pb-8 md:pt-16 md:pb-12 bg-white border-b border-slate-200">
+      <header className="pt-10 pb-8 md:pt-14 md:pb-10 bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           {/* Breadcrumb Navigation */}
-          <div data-aos="fade-down" className="mb-6">
+          <div data-aos="fade-down" className="mb-5">
             <Link
               href="/case-studies"
               className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#064268] uppercase tracking-wider transition-colors duration-150 group"
@@ -226,58 +224,60 @@ export default async function CaseStudyDetail(props: {
             </Link>
           </div>
 
-          {/* Sub-tag Badge */}
-          <div data-aos="fade-up" className="flex items-center gap-3 mb-4">
-            <span className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-slate-100 text-[#064268] text-xs font-bold tracking-wider uppercase border border-slate-200">
-              <Sparkles className="w-3.5 h-3.5 text-[#064268]" />
-              Verified Case Study
-            </span>
-            <span className="text-xs text-slate-400 font-medium inline-flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              5 min read
-            </span>
-          </div>
+          {/* Industry Badge */}
+          {caseStudy.industry && (
+            <div data-aos="fade-up" className="flex items-center gap-3 mb-4">
+              <span className="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-slate-100 text-[#064268] text-xs font-bold tracking-wider uppercase border border-slate-200">
+                <Building2 className="w-3.5 h-3.5 text-[#064268]" />
+                {caseStudy.industry}
+              </span>
+            </div>
+          )}
 
           {/* Main Headline */}
           <h1
             data-aos="fade-up"
             data-aos-delay="100"
-            className="text-3xl sm:text-5xl md:text-6xl font-black text-[#064268] tracking-tight leading-[1.12] mb-6 max-w-5xl"
+            className="text-3xl sm:text-5xl md:text-5xl lg:text-6xl font-black text-[#064268] tracking-tight leading-[1.14] mb-4 max-w-5xl"
           >
             {caseStudy.name}
           </h1>
 
           {/* Headline Subtitle / Short Description */}
-          <p
-            data-aos="fade-up"
-            data-aos-delay="150"
-            className="text-lg sm:text-xl md:text-2xl text-slate-600 leading-relaxed font-normal max-w-3xl"
-          >
-            {caseStudy.shortDescription}
-          </p>
+          {caseStudy.shortDescription && (
+            <p
+              data-aos="fade-up"
+              data-aos-delay="150"
+              className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed font-normal max-w-3xl"
+            >
+              {caseStudy.shortDescription}
+            </p>
+          )}
         </div>
       </header>
 
       {/* ========================================================================= */}
-      {/* 2. CLIENT + INDUSTRY                                                      */}
+      {/* 2. SPECS STRIP & FEATURED IMAGE                                           */}
       {/* ========================================================================= */}
       <section className="py-8 md:py-12 bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           {/* Metadata Specs Strip */}
           <div
             data-aos="fade-up"
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 sm:p-8 rounded-2xl bg-[#f8fafc] border border-slate-200 shadow-xs mb-10"
+            className={`grid gap-5 sm:gap-6 p-6 sm:p-7 rounded-2xl bg-[#f8fafc] border border-slate-200 shadow-2xs mb-8 md:mb-10 ${
+              caseStudy.liveUrl ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"
+            }`}
           >
             <div>
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
-                Client Partner
+                Client / Project
               </span>
               <p className="text-base sm:text-lg font-bold text-[#064268]">{caseStudy.name}</p>
             </div>
 
             <div>
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
-                Industry Sector
+                Industry
               </span>
               <div className="flex items-center gap-1.5">
                 <Building2 className="w-4 h-4 text-[#064268]" />
@@ -285,547 +285,270 @@ export default async function CaseStudyDetail(props: {
               </div>
             </div>
 
-            <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
-                Project Scope
-              </span>
-              <p className="text-base sm:text-lg font-bold text-[#064268]">Full-Stack Custom Platform</p>
-            </div>
-
-            <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
-                Live Platform
-              </span>
-              {caseStudy.liveUrl ? (
+            {caseStudy.liveUrl && (
+              <div>
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
+                  Live Platform
+                </span>
                 <a
                   href={caseStudy.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold text-[#064268] hover:underline transition-all group"
                 >
-                  <span className="truncate max-w-[130px] sm:max-w-[180px]">
+                  <span className="truncate max-w-[200px] sm:max-w-[240px]">
                     {caseStudy.liveUrl.replace(/^https?:\/\//, "")}
                   </span>
                   <ExternalLink className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
-              ) : (
-                <p className="text-base sm:text-lg font-bold text-slate-400">Enterprise Private</p>
-              )}
-            </div>
-          </div>
-
-          {/* Project Featured Showcase Visual */}
-          <div
-            data-aos="zoom-in"
-            className="relative w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm flex items-center justify-center"
-          >
-            <div className="relative w-full h-[320px] sm:h-[460px] md:h-[580px]">
-              <Image
-                src={caseStudy.featured_image || "/img/static.webp"}
-                alt={`${caseStudy.name} Project Showcase`}
-                fill
-                priority
-                sizes="(max-width: 1200px) 100vw, 1152px"
-                className="object-contain p-2 sm:p-4"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 3. CHALLENGE                                                              */}
-      {/* ========================================================================= */}
-      <section className="py-16 md:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Header */}
-            <div className="lg:col-span-4" data-aos="fade-right">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 uppercase tracking-widest mb-2">
-                <AlertTriangle className="w-3.5 h-3.5" />
-                The Challenge
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#064268] leading-tight mb-4">
-                The Problem & Core Roadblocks
-              </h2>
-              <div className="w-12 h-1 bg-rose-600 rounded-full mb-6" />
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Key friction points, legacy constraints, and business barriers the client faced prior to engineering.
-              </p>
-            </div>
-
-            {/* Right Narrative & Cards */}
-            <div className="lg:col-span-8 space-y-6" data-aos="fade-left">
-              <div className="text-slate-700 text-base sm:text-lg leading-relaxed whitespace-pre-line font-normal">
-                {caseStudy.challenge ||
-                  "The client was experiencing significant hurdles in their digital operations, including sluggish legacy load times, fragmented user onboarding, and an architecture unable to scale under sudden spikes in market demand."}
               </div>
-
-              {/* 3 Pain Points Breakdown */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                <div className="p-5 rounded-xl bg-[#f8fafc] border border-slate-200">
-                  <div className="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs mb-3">
-                    01
-                  </div>
-                  <h4 className="font-bold text-[#064268] text-sm mb-1">Performance Lag</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Outdated monolithic code causing slow page transitions and customer drop-off.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-xl bg-[#f8fafc] border border-slate-200">
-                  <div className="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs mb-3">
-                    02
-                  </div>
-                  <h4 className="font-bold text-[#064268] text-sm mb-1">Conversion Friction</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Unintuitive multi-step workflows resulting in elevated checkout friction.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-xl bg-[#f8fafc] border border-slate-200">
-                  <div className="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs mb-3">
-                    03
-                  </div>
-                  <h4 className="font-bold text-[#064268] text-sm mb-1">Scale Bottlenecks</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Server instability and high infrastructure maintenance overhead.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 4. GOALS                                                                  */}
-      {/* ========================================================================= */}
-      <section className="py-16 md:py-24 bg-[#f8fafc] border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064268] uppercase tracking-widest mb-2">
-              <Target className="w-4 h-4 text-[#064268]" />
-              Target Objectives
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#064268]">
-              Defining Project Success & Strategic Goals
-            </h2>
-            <div className="w-16 h-1 bg-[#064268] mx-auto rounded-full mt-4" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div
-              data-aos="fade-up"
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#064268] transition-colors"
-            >
-              <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#064268] flex items-center justify-center mb-4">
-                <Zap className="w-5 h-5 text-[#064268]" />
-              </div>
-              <h3 className="font-bold text-[#064268] text-base mb-2">
-                Sub-Second Speed
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Achieve sub-second initial paint times and 95+ Core Web Vitals on mobile and desktop.
-              </p>
-            </div>
-
-            <div
-              data-aos="fade-up"
-              data-aos-delay="100"
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#064268] transition-colors"
-            >
-              <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#064268] flex items-center justify-center mb-4">
-                <TrendingUp className="w-5 h-5 text-[#064268]" />
-              </div>
-              <h3 className="font-bold text-[#064268] text-base mb-2">
-                Conversion Lift
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Eliminate navigation friction to drive direct improvements in customer retention.
-              </p>
-            </div>
-
-            <div
-              data-aos="fade-up"
-              data-aos-delay="200"
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#064268] transition-colors"
-            >
-              <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#064268] flex items-center justify-center mb-4">
-                <ShieldCheck className="w-5 h-5 text-[#064268]" />
-              </div>
-              <h3 className="font-bold text-[#064268] text-base mb-2">
-                Enterprise Scalability
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Construct high-concurrency API microservices with 99.9% uptime and zero-downtime deploys.
-              </p>
-            </div>
-
-            <div
-              data-aos="fade-up"
-              data-aos-delay="300"
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#064268] transition-colors"
-            >
-              <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#064268] flex items-center justify-center mb-4">
-                <Sparkles className="w-5 h-5 text-[#064268]" />
-              </div>
-              <h3 className="font-bold text-[#064268] text-base mb-2">
-                Fluid Modern UX
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Design a custom, accessible design system that reflects modern enterprise excellence.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 5. OUR APPROACH                                                           */}
-      {/* ========================================================================= */}
-      <section className="py-16 md:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064268] uppercase tracking-widest mb-2">
-              <Compass className="w-4 h-4 text-[#064268]" />
-              Our Methodology
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#064268]">
-              Strategic Execution: From Ideation to Launch
-            </h2>
-            <div className="w-16 h-1 bg-[#064268] mx-auto rounded-full mt-4" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {/* Step 1 */}
-            <div data-aos="fade-up" className="p-6 rounded-2xl bg-[#f8fafc] border border-slate-200">
-              <span className="text-3xl font-black text-[#064268]/20 block mb-2">01</span>
-              <h3 className="text-base font-bold text-[#064268] mb-2 flex items-center gap-2">
-                <Lightbulb className="w-4 h-4 text-[#064268]" />
-                Discovery & Audit
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Deep-dive into client operations, auditing legacy architecture, database constraints, and user journeys.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div data-aos="fade-up" data-aos-delay="100" className="p-6 rounded-2xl bg-[#f8fafc] border border-slate-200">
-              <span className="text-3xl font-black text-[#064268]/20 block mb-2">02</span>
-              <h3 className="text-base font-bold text-[#064268] mb-2 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#064268]" />
-                UI/UX Prototyping
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Crafting interactive wireframes and conversion-focused design systems in Figma with rapid feedback loops.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div data-aos="fade-up" data-aos-delay="200" className="p-6 rounded-2xl bg-[#f8fafc] border border-slate-200">
-              <span className="text-3xl font-black text-[#064268]/20 block mb-2">03</span>
-              <h3 className="text-base font-bold text-[#064268] mb-2 flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-[#064268]" />
-                Agile Engineering
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Clean full-stack implementation using Next.js, Node.js, indexed database modeling, and strict TypeScript.
-              </p>
-            </div>
-
-            {/* Step 4 */}
-            <div data-aos="fade-up" data-aos-delay="300" className="p-6 rounded-2xl bg-[#f8fafc] border border-slate-200">
-              <span className="text-3xl font-black text-[#064268]/20 block mb-2">04</span>
-              <h3 className="text-base font-bold text-[#064268] mb-2 flex items-center gap-2">
-                <Rocket className="w-4 h-4 text-[#064268]" />
-                QA & CI/CD Launch
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Multi-device testing, security penetration tests, automated CI/CD deployment, and 24/7 cloud monitoring.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 6. SOLUTION (SOLID DEEP NAVY - NO GRADIENTS / NO BLURS)                   */}
-      {/* ========================================================================= */}
-      <section className="py-20 md:py-28 bg-[#064268] text-white border-y border-[#085282]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column */}
-            <div className="lg:col-span-4" data-aos="fade-right">
-              <span className="text-xs font-bold text-white/70 uppercase tracking-widest block mb-2">
-                The Solution
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight mb-4">
-                Engineered Architecture & Strategy
-              </h2>
-              <div className="w-12 h-1 bg-white/40 rounded-full mb-6" />
-              <p className="text-sm text-slate-300 leading-relaxed">
-                How Kodetri Technologies structured, engineered, and delivered the complete digital solution.
-              </p>
-            </div>
-
-            {/* Right Column */}
-            <div className="lg:col-span-8 space-y-8" data-aos="fade-left">
-              <div className="text-slate-200 text-base sm:text-lg leading-relaxed whitespace-pre-line font-normal">
-                {caseStudy.solution ||
-                  "We built an enterprise-grade digital architecture. Leveraging modern Next.js server components, optimized database queries, and modular frontend components, we established a resilient, high-speed platform tailored for future scalability."}
-              </div>
-
-              {/* 4 Deliverables Solid Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-5 rounded-2xl bg-[#084f7c] border border-white/10">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-300 mb-2" />
-                  <h4 className="font-bold text-white text-base mb-1">
-                    Component-Driven Frontend
-                  </h4>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    Custom responsive UI components ensuring instant interactivity and cohesive branding.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-[#084f7c] border border-white/10">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-300 mb-2" />
-                  <h4 className="font-bold text-white text-base mb-1">
-                    Scalable Cloud APIs
-                  </h4>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    Sub-100ms response times with caching layers and resilient microservice integration.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-[#084f7c] border border-white/10">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-300 mb-2" />
-                  <h4 className="font-bold text-white text-base mb-1">
-                    Automated CI/CD Pipelines
-                  </h4>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    Zero-downtime deployments, branch-level testing, and automated asset optimization.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-[#084f7c] border border-white/10">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-300 mb-2" />
-                  <h4 className="font-bold text-white text-base mb-1">
-                    End-to-End Security
-                  </h4>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    Role-based access control, cryptographic authentication, and hardened data encryption.
-                  </p>
-                </div>
-              </div>
-
-              {/* Tech Stack Pills */}
-              <div className="pt-4 border-t border-white/10">
-                <span className="text-xs font-bold text-slate-300 uppercase tracking-widest block mb-3">
-                  Technologies Utilized
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {techStackList.length > 0 ? (
-                    techStackList.map((tech: string, index: number) => (
-                      <span
-                        key={index}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#084f7c] text-white text-xs font-semibold border border-white/15"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        {tech}
-                      </span>
-                    ))
-                  ) : (
-                    ["Next.js", "React", "TypeScript", "Node.js", "MongoDB", "Tailwind CSS"].map(
-                      (tech: string, index: number) => (
-                        <span
-                          key={index}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#084f7c] text-white text-xs font-semibold border border-white/15"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                          {tech}
-                        </span>
-                      )
-                    )
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 7. BEFORE / AFTER VISUALS                                                 */}
-      {/* ========================================================================= */}
-      <section className="py-16 md:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064268] uppercase tracking-widest mb-2">
-              <Layers className="w-4 h-4 text-[#064268]" />
-              Comparative Evolution
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#064268]">
-              Before & After Visuals
-            </h2>
-            <div className="w-16 h-1 bg-[#064268] mx-auto rounded-full mt-4" />
-          </div>
-
-          <div data-aos="fade-up">
-            <BeforeAfterComparison
-              imageSrc={caseStudy.featured_image || "/img/static.webp"}
-              projectName={caseStudy.name}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 8. RESULTS                                                                */}
-      {/* ========================================================================= */}
-      <section className="py-16 md:py-24 bg-[#f8fafc] border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064268] uppercase tracking-widest mb-2">
-              <TrendingUp className="w-4 h-4 text-[#064268]" />
-              Impact & Metrics
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#064268]">
-              Measurable Business Results
-            </h2>
-            <div className="w-16 h-1 bg-[#064268] mx-auto rounded-full mt-4" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {hasResults ? (
-              caseStudy.results.map((result: any, index: number) => (
-                <div
-                  key={index}
-                  data-aos="fade-up"
-                  data-aos-delay={index * 100}
-                  className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-xs text-center hover:border-[#064268] transition-colors"
-                >
-                  <div className="w-12 h-12 mx-auto mb-6 rounded-xl bg-slate-100 text-[#064268] flex items-center justify-center">
-                    {index === 0 && <TrendingUp className="w-6 h-6" />}
-                    {index === 1 && <Zap className="w-6 h-6" />}
-                    {index >= 2 && <Target className="w-6 h-6" />}
-                  </div>
-                  <div className="text-4xl sm:text-5xl font-black text-[#064268] tracking-tight mb-3">
-                    {result.stat}
-                  </div>
-                  <p className="text-base font-semibold text-slate-700 leading-snug">
-                    {result.label}
-                  </p>
-                </div>
-              ))
-            ) : (
-              <>
-                <div
-                  data-aos="fade-up"
-                  className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-xs text-center"
-                >
-                  <div className="w-12 h-12 mx-auto mb-6 rounded-xl bg-slate-100 text-[#064268] flex items-center justify-center">
-                    <TrendingUp className="w-6 h-6" />
-                  </div>
-                  <div className="text-4xl sm:text-5xl font-black text-[#064268] tracking-tight mb-3">
-                    99.9%
-                  </div>
-                  <p className="text-base font-semibold text-slate-700 leading-snug">
-                    Uptime & High-Availability Reliability
-                  </p>
-                </div>
-
-                <div
-                  data-aos="fade-up"
-                  data-aos-delay="100"
-                  className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-xs text-center"
-                >
-                  <div className="w-12 h-12 mx-auto mb-6 rounded-xl bg-slate-100 text-[#064268] flex items-center justify-center">
-                    <Zap className="w-6 h-6" />
-                  </div>
-                  <div className="text-4xl sm:text-5xl font-black text-[#064268] tracking-tight mb-3">
-                    2.8x
-                  </div>
-                  <p className="text-base font-semibold text-slate-700 leading-snug">
-                    Faster Average Load Speed & Interactivity
-                  </p>
-                </div>
-
-                <div
-                  data-aos="fade-up"
-                  data-aos-delay="200"
-                  className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-xs text-center"
-                >
-                  <div className="w-12 h-12 mx-auto mb-6 rounded-xl bg-slate-100 text-[#064268] flex items-center justify-center">
-                    <ShieldCheck className="w-6 h-6" />
-                  </div>
-                  <div className="text-4xl sm:text-5xl font-black text-[#064268] tracking-tight mb-3">
-                    100%
-                  </div>
-                  <p className="text-base font-semibold text-slate-700 leading-snug">
-                    Enterprise Data Security & Compliance Standards
-                  </p>
-                </div>
-              </>
             )}
           </div>
+
+          {/* Project Featured Image */}
+          {caseStudy.featured_image && (
+            <div
+              data-aos="zoom-in"
+              className="relative w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm flex items-center justify-center"
+            >
+              <div className="relative w-full h-[320px] sm:h-[440px] md:h-[540px]">
+                <Image
+                  src={caseStudy.featured_image}
+                  alt={`${caseStudy.name} Project Showcase`}
+                  fill
+                  priority
+                  sizes="(max-width: 1200px) 100vw, 1152px"
+                  className="object-contain p-2 sm:p-4"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 9. CLIENT TESTIMONIAL                                                     */}
+      {/* 3. PROJECT OVERVIEW (Only if stored in DB)                                */}
       {/* ========================================================================= */}
-      <section className="py-20 md:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div
-            data-aos="zoom-in"
-            className="p-8 sm:p-12 rounded-2xl bg-[#f8fafc] border border-slate-200 shadow-xs"
-          >
-            <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#064268] flex items-center justify-center mb-6">
-              <Quote className="w-6 h-6 text-[#064268]" />
-            </div>
-
-            {/* Stars */}
-            <div className="flex items-center gap-1 text-amber-500 mb-6">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-amber-500" />
-              ))}
-            </div>
-
-            {/* Quote */}
-            <blockquote className="text-lg sm:text-xl md:text-2xl text-[#064268] font-bold leading-relaxed mb-8">
-              &ldquo;Working with Kodetri Technologies was transformative for our digital presence. They didn&apos;t just write code; their engineering team grasped our core operational bottlenecks and built a platform that dramatically exceeded our expectations in performance and design.&rdquo;
-            </blockquote>
-
-            {/* Author Profile */}
-            <div className="flex items-center gap-4 pt-6 border-t border-slate-200">
-              <div className="w-12 h-12 rounded-full bg-[#064268] text-white flex items-center justify-center font-bold text-base shadow-xs">
-                {caseStudy.name ? caseStudy.name.charAt(0) : "C"}
+      {caseStudy.projectOverview && (
+        <section className="py-12 md:py-16 bg-white border-b border-slate-200">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+              <div className="lg:col-span-4" data-aos="fade-right">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#064268] leading-tight mb-3">
+                  Project Overview
+                </h2>
+                <div className="w-12 h-1 bg-[#064268] rounded-full" />
               </div>
-              <div>
-                <h4 className="font-extrabold text-[#064268] text-base">
-                  {caseStudy.name} Leadership Team
-                </h4>
-                <p className="text-xs text-slate-500 font-medium">
-                  {caseStudy.industry} Partner &bull; Verified Client Feedback
-                </p>
+
+              <div className="lg:col-span-8" data-aos="fade-left">
+                <div className="text-slate-700 text-base sm:text-lg leading-relaxed whitespace-pre-line font-normal">
+                  {caseStudy.projectOverview}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ========================================================================= */}
-      {/* 10. CTA (CALL TO ACTION) (SOLID COMMANDING NAVY - NO GRADIENTS)          */}
+      {/* 4. THE CHALLENGE & SOLUTION (Unified High-Contrast Architecture)           */}
       {/* ========================================================================= */}
-      <section className="py-10 md:py-14 bg-[#064268] text-white border-t border-[#085282]">
+      {(caseStudy.challenge || caseStudy.solution || techStackList.length > 0) && (
+        <section className="py-14 md:py-20 bg-slate-100/70 border-b border-slate-200">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            {/* Header */}
+            <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12" data-aos="fade-up">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#064268] tracking-tight leading-tight mb-3">
+                The Challenge & Engineered Solution
+              </h2>
+              <div className="w-14 h-1 bg-[#064268] mx-auto rounded-full mb-3.5" />
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                From diagnosing critical bottlenecks to delivering an enterprise-ready digital platform for {caseStudy.name}.
+              </p>
+            </div>
+
+            {/* Side-by-side Comparative Container */}
+            <div className="relative">
+              {/* Desktop Center Transformation Arrow Pill */}
+              {caseStudy.challenge && (caseStudy.solution || techStackList.length > 0) && (
+                <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 items-center justify-center w-12 h-12 rounded-full bg-white border-2 border-slate-200 shadow-xl text-[#064268]">
+                  <ArrowRight className="w-5 h-5 text-[#00c5cc]" />
+                </div>
+              )}
+
+              <div
+                className={`grid gap-8 items-stretch ${
+                  caseStudy.challenge && (caseStudy.solution || techStackList.length > 0)
+                    ? "grid-cols-1 lg:grid-cols-2"
+                    : "grid-cols-1 max-w-3xl mx-auto"
+                }`}
+              >
+                {/* 1. THE CHALLENGE CARD */}
+                {caseStudy.challenge && (
+                  <div
+                    data-aos="fade-right"
+                    className="relative flex flex-col justify-between rounded-3xl bg-white p-8 sm:p-10 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+                  >
+                    {/* Background Watermark Number */}
+                    <span className="text-8xl sm:text-9xl font-black text-slate-100 absolute -top-4 -right-2 select-none pointer-events-none font-mono">
+                      01
+                    </span>
+
+                    <div className="relative z-10">
+                      <div className="flex items-center gap-3 mb-6">
+                        <div className="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center shadow-2xs">
+                          <AlertTriangle className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-black text-[#064268] tracking-tight">
+                          The Challenge
+                        </h3>
+                      </div>
+
+                      <div className="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line font-normal pl-4 border-l-2 border-rose-300">
+                        {caseStudy.challenge}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2. THE SOLUTION CARD */}
+                {(caseStudy.solution || techStackList.length > 0) && (
+                  <div
+                    data-aos="fade-left"
+                    className="relative flex flex-col justify-between rounded-3xl bg-[#064268] text-white p-8 sm:p-10 border border-[#085282] shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden"
+                  >
+                    {/* Ambient Glow */}
+                    <div className="absolute -top-16 -right-16 w-48 h-48 bg-[#00c5cc]/20 rounded-full blur-3xl pointer-events-none" />
+                    <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-[#042b3d] rounded-full blur-3xl pointer-events-none" />
+
+                    {/* Background Watermark Number */}
+                    <span className="text-8xl sm:text-9xl font-black text-white/5 absolute -top-4 -right-2 select-none pointer-events-none font-mono">
+                      02
+                    </span>
+
+                    <div className="relative z-10">
+                      <div className="flex items-center gap-3 mb-6">
+                        <div className="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 text-[#00c5cc] flex items-center justify-center shadow-inner">
+                          <CheckCircle2 className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                          Engineered Solution
+                        </h3>
+                      </div>
+
+                      {caseStudy.solution && (
+                        <div className="text-slate-200 text-sm sm:text-base leading-relaxed whitespace-pre-line font-normal pl-4 border-l-2 border-[#00c5cc]">
+                          {caseStudy.solution}
+                        </div>
+                      )}
+                    </div>
+
+                    {techStackList.length > 0 && (
+                      <div className="mt-8 pt-5 border-t border-white/10 relative z-10">
+                        <span className="text-xs font-bold text-slate-300 uppercase tracking-widest block mb-2.5">
+                          Technologies Utilized
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {techStackList.map((tech: string, index: number) => (
+                            <TechBadge key={index} tech={tech} />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ========================================================================= */}
+      {/* 5. MEASURABLE RESULTS (Only if stored in DB)                              */}
+      {/* ========================================================================= */}
+      {hasResults && (
+        <section className="py-14 md:py-18 relative overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-[#f8fafc] border-b border-slate-200">
+          {/* Subtle ambient light effects */}
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#64bcd0]/10 rounded-full blur-3xl pointer-events-none -z-0" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#064268]/5 rounded-full blur-3xl pointer-events-none -z-0" />
+
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+            {/* Header */}
+            <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12" data-aos="fade-up">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#064268] tracking-tight leading-tight mb-3">
+                Measurable Results
+              </h2>
+              <div className="w-14 h-1 bg-[#064268] mx-auto rounded-full mb-3.5" />
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                Key performance indicators and quantifiable outcomes delivered for {caseStudy.name}.
+              </p>
+            </div>
+
+            {/* Metric Cards Grid */}
+            <div
+              className={`grid gap-6 ${
+                caseStudy.results.length === 1
+                  ? "grid-cols-1 max-w-md mx-auto"
+                  : caseStudy.results.length === 2
+                  ? "grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto"
+                  : caseStudy.results.length === 4
+                  ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto"
+                  : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto"
+              }`}
+            >
+              {caseStudy.results.map((result: any, index: number) => {
+                const resultIcons = [TrendingUp, Zap, Target, Award, ShieldCheck];
+                const IconComponent = resultIcons[index % resultIcons.length];
+
+                return (
+                  <div
+                    key={index}
+                    data-aos="fade-up"
+                    data-aos-delay={index * 100}
+                    className="relative group bg-white rounded-2xl p-7 sm:p-8 border border-slate-200/90 shadow-2xs hover:shadow-lg hover:border-[#00c5cc]/50 transition-all duration-300 hover:-translate-y-1.5 flex flex-col items-center text-center overflow-hidden"
+                  >
+                    {/* Hover ambient accent blob */}
+                    <div className="absolute -top-16 -right-16 w-36 h-36 bg-gradient-to-br from-[#00c5cc]/20 to-[#064268]/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" />
+
+                    {/* Top row: Icon */}
+                    <div className="w-full flex items-center justify-center mb-4 relative z-10">
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#064268]/5 to-[#00c5cc]/15 text-[#064268] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#064268] group-hover:text-white transition-all duration-300 shadow-2xs">
+                        <IconComponent className="w-5 h-5 transition-transform duration-300" />
+                      </div>
+                    </div>
+
+                    {/* Stat Number */}
+                    {result.stat && (
+                      <div className="my-2 relative z-10">
+                        <span className="text-4xl sm:text-5xl font-black tracking-tight text-[#064268] bg-gradient-to-r from-[#064268] via-[#085282] to-[#0097a7] bg-clip-text text-transparent group-hover:scale-105 inline-block transition-transform duration-300">
+                          {result.stat}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Label */}
+                    {result.label && (
+                      <p className="mt-2 text-sm sm:text-base font-semibold text-slate-600 group-hover:text-slate-800 transition-colors leading-relaxed relative z-10">
+                        {result.label}
+                      </p>
+                    )}
+
+                    {/* Bottom accent glow line on hover */}
+                    <div className="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#00c5cc] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ========================================================================= */}
+      {/* 6. CTA (CALL TO ACTION & SHARE)                                           */}
+      {/* ========================================================================= */}
+      <section className="py-12 md:py-16 bg-[#064268] text-white border-t border-[#085282]">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center" data-aos="fade-up">
-          <span className="inline-flex items-center gap-1.5 py-1 px-4 rounded-full bg-white/10 text-white text-xs font-bold tracking-widest uppercase mb-4 border border-white/15">
-            <Sparkles className="w-3.5 h-3.5" />
-            Let&apos;s Build Together
-          </span>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black leading-tight mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black leading-tight mb-3.5">
             Ready to Engineer Your Own <br className="hidden sm:block" />
             Digital Success Story?
           </h2>
@@ -834,7 +557,7 @@ export default async function CaseStudyDetail(props: {
             Partner with Kodetri Technologies, Indore&apos;s premier software engineering firm. We design, build, and scale world-class web and mobile platforms built for measurable ROI.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-7">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-white text-[#064268] font-bold text-sm shadow-md hover:bg-slate-100 transition-colors"
@@ -853,11 +576,8 @@ export default async function CaseStudyDetail(props: {
             </a>
           </div>
 
-          {/* Social Share & Copy Link Strip */}
-          <div className="max-w-md mx-auto pt-5 border-t border-white/10 text-left">
-            <p className="text-xs text-slate-300 font-semibold mb-2.5 text-center uppercase tracking-wider">
-              Share this Case Study
-            </p>
+          {/* Social Share Strip */}
+          <div className="max-w-md mx-auto pt-6 border-t border-white/10 text-left">
             <div className="bg-[#084f7c] rounded-2xl p-3.5 border border-white/15">
               <CaseStudyActions
                 slug={caseStudy.slug}
@@ -869,15 +589,14 @@ export default async function CaseStudyDetail(props: {
         </div>
       </section>
 
-      {/* Explore More Case Studies Carousel / Grid */}
+      {/* ========================================================================= */}
+      {/* 7. EXPLORE MORE CASE STUDIES (From DB)                                     */}
+      {/* ========================================================================= */}
       {relatedCaseStudies.length > 0 && (
-        <section className="py-20 bg-[#f8fafc] border-t border-slate-200">
+        <section className="py-14 md:py-18 bg-[#f8fafc] border-t border-slate-200">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
               <div>
-                <span className="text-xs font-bold text-[#064268] uppercase tracking-widest block mb-1">
-                  More Case Studies
-                </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-[#064268]">
                   Explore Other Client Success Stories
                 </h3>
@@ -891,13 +610,13 @@ export default async function CaseStudyDetail(props: {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {relatedCaseStudies.map((item: any, index: number) => (
                 <div
                   key={item._id || index}
                   data-aos="fade-up"
                   data-aos-delay={index * 100}
-                  className="group bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 border border-slate-200 hover:-translate-y-1 flex flex-col h-full"
+                  className="group bg-white rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all duration-200 border border-slate-200 hover:-translate-y-1 flex flex-col h-full"
                 >
                   <Link
                     href={`/case-studies/${item.slug}`}
@@ -954,7 +673,6 @@ export default async function CaseStudyDetail(props: {
           </div>
         </section>
       )}
-
     </div>
   );
 }
