@@ -203,12 +203,22 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
         subtitle="Explore in-depth technical guides, architecture best practices, and tech innovations."
       />
 
-      <section className="bg-[#f8fafc] py-12 md:py-20">
-        <div className="max-w-[1180px] mx-auto px-4 flex flex-col lg:flex-row gap-10">
+      <section className="bg-[#f8fafc] py-8 sm:py-12 md:py-20 overflow-x-hidden">
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 flex flex-col lg:flex-row gap-8 lg:gap-10">
           {/* Main Article Container */}
-          <div className="w-full lg:w-[760px]">
+          <div className="w-full lg:w-[760px] min-w-0 max-w-full">
             {/* Featured Image */}
-            <div className="mb-6 md:mb-8 relative w-full h-[240px] md:h-[420px] overflow-hidden rounded-[16px] shadow-sm">
+            <div className="mb-6 md:mb-8 relative w-full aspect-video sm:aspect-[16/9] md:h-[420px] md:aspect-auto overflow-hidden rounded-2xl shadow-sm bg-slate-900/5 border border-slate-100 flex items-center justify-center">
+              <Image
+                src={
+                  data?.featured_image ||
+                  "https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1400"
+                }
+                alt=""
+                fill
+                aria-hidden="true"
+                className="object-cover blur-md scale-110 opacity-30 select-none pointer-events-none"
+              />
               <Image
                 src={
                   data?.featured_image ||
@@ -217,8 +227,8 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
                 alt={data?.title || "Blog Image"}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 760px"
-                className="object-cover rounded-[16px]"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 760px"
+                className="object-contain sm:object-cover relative z-10 rounded-2xl"
               />
             </div>
 
@@ -257,18 +267,18 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
             </div>
 
             {/* H1 Heading */}
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#064268] leading-[1.25] tracking-tight mb-6">
+            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#064268] leading-[1.3] tracking-tight mb-5 md:mb-6 break-words">
               {data?.title}
             </h1>
 
             {/* Article Content */}
             <div
-              className="text-[15px] md:text-[16px] leading-[28px] md:leading-[30px] text-gray-700 space-y-6 blog-content bg-white p-6 md:p-10 rounded-2xl shadow-xs border border-gray-100"
+              className="text-[15px] md:text-[16px] leading-[28px] md:leading-[30px] text-gray-700 space-y-6 blog-content bg-white p-4 sm:p-6 md:p-10 rounded-2xl shadow-xs border border-gray-100 min-w-0 max-w-full break-words [overflow-wrap:anywhere]"
               dangerouslySetInnerHTML={{ __html: data?.content || "" }}
             />
 
             {/* Social Share Bar */}
-            <div className="mt-8 p-5 bg-white rounded-xl border border-gray-100 shadow-2xs flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-8 p-4 sm:p-5 bg-white rounded-xl border border-gray-100 shadow-2xs flex flex-wrap items-center justify-between gap-4">
               <span className="flex items-center gap-2 text-sm font-bold text-[#064268]">
                 <Share2 size={16} /> Share This Article:
               </span>
@@ -304,7 +314,7 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
             </div>
 
             {/* Author E-E-A-T Trust Box */}
-            <div className="mt-8 p-6 bg-white rounded-2xl border border-gray-100 shadow-2xs flex flex-col sm:flex-row items-center sm:items-start gap-4">
+            <div className="mt-8 p-5 sm:p-6 bg-white rounded-2xl border border-gray-100 shadow-2xs flex flex-col sm:flex-row items-center sm:items-start gap-4">
               <div className="w-14 h-14 rounded-full bg-[#064268] text-white flex items-center justify-center shrink-0 shadow-md">
                 <UserCheck size={26} />
               </div>
@@ -324,7 +334,7 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
             </div>
 
             {/* Strategic Lead Generation CTA (Indore + Global Link Equity) */}
-            <div className="mt-8 p-8 rounded-2xl bg-gradient-to-br from-[#064268] to-[#04263c] text-white shadow-xl relative overflow-hidden">
+            <div className="mt-8 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-[#064268] to-[#04263c] text-white shadow-xl relative overflow-hidden">
               <div className="relative z-10 max-w-xl">
                 <span className="text-xs font-bold tracking-wider uppercase text-[#64bcd0] bg-white/10 px-3 py-1 rounded-full">
                   Partner With Us
@@ -356,8 +366,8 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
           </div>
 
           {/* Sidebar */}
-          <aside className="w-full lg:w-[360px] space-y-8">
-            <div className="bg-white rounded-[20px] p-6 md:p-8 shadow-2xs border border-gray-100">
+          <aside className="w-full lg:w-[360px] min-w-0 shrink-0 space-y-8">
+            <div className="bg-white rounded-[20px] p-5 sm:p-6 md:p-8 shadow-2xs border border-gray-100">
               <h4 className="text-xl font-bold text-[#064268] mb-6 border-b border-gray-100 pb-3 flex items-center gap-2">
                 <span>Recent Posts</span>
               </h4>
@@ -367,13 +377,20 @@ const BlogDetail = async (props: { params: Promise<{ slug: string }> }) => {
                   recentBlogs.map((recentBlog: any, index: number) => (
                     <div key={index} className="group">
                       <Link href={`/blog/${recentBlog?.slug || ""}`}>
-                        <div className="relative w-full h-[160px] overflow-hidden rounded-[14px] bg-slate-100">
+                        <div className="relative aspect-video sm:h-[160px] sm:aspect-auto w-full overflow-hidden rounded-[14px] bg-slate-100 flex items-center justify-center">
+                          <Image
+                            src={recentBlog?.featured_image || "/img/Image-not-found.webp"}
+                            alt=""
+                            fill
+                            aria-hidden="true"
+                            className="object-cover blur-md scale-125 opacity-30 select-none pointer-events-none"
+                          />
                           <Image
                             src={recentBlog?.featured_image || "/img/Image-not-found.webp"}
                             alt={recentBlog?.title || "Recent post"}
                             fill
                             sizes="(max-width: 1024px) 100vw, 360px"
-                            className="object-cover rounded-[14px] transition-transform duration-500 group-hover:scale-105"
+                            className="object-contain sm:object-cover relative z-10 rounded-[14px] transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
                       </Link>

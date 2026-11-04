@@ -16,7 +16,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Kodetri Technologies | Best Website Development Company in Indore",
-  description: "Kodetri Technologies is a leading website development company in Indore, MP. We build high-speed web design, custom web applications, e-commerce stores, and mobile apps for startups and enterprises.",
+  description: "Leading website development company in Indore. Kodetri Technologies builds high-speed websites, web apps & mobile solutions for growing businesses. Get a quote!",
   keywords: [
     "Website Development Company in Indore",
     "Web Design Company in Indore",
@@ -55,6 +55,7 @@ export default function Home() {
       <Suspense fallback={<BlogSkeleton />}>
         <Blog />
       </Suspense>
+      <Faq />
       <Cta />
     </div>
   );
