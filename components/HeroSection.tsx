@@ -29,7 +29,7 @@ export default function HeroSection() {
           </div>
 
           <h1 className="text-4xl md:text-6xl font-extrabold text-[#064268] leading-[1.1] tracking-tight">
-            Custom Software & Web Development
+            Modern. Scalable.
             <span className="block mt-2 text-[#0D6EFD]">
               Digital Solutions by Kodetri
             </span>
