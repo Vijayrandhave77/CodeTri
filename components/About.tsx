@@ -11,7 +11,7 @@ const About = () => {
           <div className="about-img img-left floating">
             <Image
               src="/img/homeabout.webp"
-              alt="Person"
+              alt="Kodetri software developer programming custom web applications"
               width={400}
               height={400}
               className="object-cover"
@@ -21,7 +21,7 @@ const About = () => {
           <div className="about-img img-top floating delay-1">
             <Image
               src="/img/homeabout2.webp"
-              alt="Meeting"
+              alt="Kodetri Technologies team planning web development project in Indore"
               width={400}
               height={300}
               className="object-cover"
@@ -31,7 +31,7 @@ const About = () => {
           <div className="about-img img-bottom floating delay-2">
             <Image
               src="/img/homeabout3.webp"
-              alt="Handshake"
+              alt="Kodetri Technologies client partnership and IT consulting"
               width={400}
               height={300}
               className="object-cover"
@@ -62,11 +62,7 @@ const About = () => {
 
           </p>
 
-          <Link href="/about">
-            <button className="about-btn mt-6 cursor-pointer">
-              Learn More
-            </button>
-          </Link>
+          <Link href="/about" className="about-btn mt-6 inline-flex items-center justify-center cursor-pointer">Learn More About Kodetri</Link>
         </div>
       </div>
     </section>

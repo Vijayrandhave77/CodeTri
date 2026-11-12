@@ -16,19 +16,19 @@ const services = [
     title: "Web Development",
     desc: "We build responsive, high-performance websites and web applications tailored to your business needs.",
     icon: FaCode,
-    link: "/contact",
+    link: "/website-development-company-in-indore",
   },
   {
     title: "Mobile App Development",
     desc: "We create user-friendly mobile applications that deliver seamless experiences across Android and iOS devices.",
     icon: FaMobileScreenButton,
-    link: "/contact",
+    link: "/mobile-app",
   },
   {
     title: "Custom Software Development",
     desc: "We develop scalable software solutions, admin dashboards, and business systems to streamline your operations.",
     icon: FaCubes,
-    link: "/contact",
+    link: "/dynamic-website",
   },
   {
     title: "AI Development & Integration",
@@ -40,13 +40,13 @@ const services = [
     title: "UI/UX Design",
     desc: "We design intuitive, visually engaging interfaces that improve user experience and drive customer engagement.",
     icon: FaPalette,
-    link: "/contact",
+    link: "/logo-&-graphic-design",
   },
   {
     title: "WordPress & E-commerce",
     desc: "We create easy-to-manage WordPress websites and powerful e-commerce stores that help your business grow online.",
     icon: FaWordpress,
-    link: "/contact",
+    link: "/word-press",
   },
 ];
 

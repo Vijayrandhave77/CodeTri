@@ -75,35 +75,78 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationSchema = {
+    const structuredDataGraph = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://www.kodetri.com/#organization",
-    "name": "Kodetri Technologies",
-    "url": "https://www.kodetri.com",
-    "logo": "https://www.kodetri.com/sublogo.webp",
-    "sameAs": [
-      "https://www.linkedin.com/company/kodetritechnologies",
-      "https://www.instagram.com/kodetritechnologies",
-      "https://x.com/kodetri",
-      "https://pin.it/7lldrFcTb",
-      "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/"
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+918817854361",
-      "contactType": "customer service",
-      "areaServed": ["IN", "US", "AE", "GB"],
-      "availableLanguage": ["English", "Hindi"]
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Indore",
-      "addressLocality": "Indore",
-      "addressRegion": "Madhya Pradesh",
-      "postalCode": "452001",
-      "addressCountry": "IN"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.kodetri.com/#organization",
+        "name": "Kodetri Technologies",
+        "url": "https://www.kodetri.com",
+        "logo": "https://www.kodetri.com/sublogo.webp",
+        "sameAs": [
+          "https://www.linkedin.com/company/kodetritechnologies",
+          "https://www.instagram.com/kodetritechnologies",
+          "https://x.com/kodetri",
+          "https://pin.it/7lldrFcTb",
+          "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+918817854361",
+          "contactType": "customer service",
+          "areaServed": ["IN", "US", "AE", "GB"],
+          "availableLanguage": ["English", "Hindi"]
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Indore",
+          "addressLocality": "Indore",
+          "addressRegion": "Madhya Pradesh",
+          "postalCode": "452001",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.kodetri.com/#website",
+        "url": "https://www.kodetri.com",
+        "name": "Kodetri Technologies",
+        "description": "Leading custom software development and professional web design company in Indore, India.",
+        "publisher": {
+          "@id": "https://www.kodetri.com/#organization"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.kodetri.com/#localbusiness",
+        "name": "Kodetri Technologies - Web Development Company in Indore",
+        "url": "https://www.kodetri.com",
+        "logo": "https://www.kodetri.com/sublogo.webp",
+        "image": "https://www.kodetri.com/sublogo.webp",
+        "telephone": "+918817854361",
+        "priceRange": "₹₹",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Indore",
+          "addressLocality": "Indore",
+          "addressRegion": "Madhya Pradesh",
+          "postalCode": "452001",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 22.7196,
+          "longitude": 75.8577
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:30",
+          "closes": "19:00"
+        }
+      }
+    ]
   };
 
   return (
@@ -126,7 +169,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: JSON.stringify(structuredDataGraph),
           }}
         />
         <Toaster position="top-center" />
