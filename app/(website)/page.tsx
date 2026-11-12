@@ -3,7 +3,7 @@ import Blog from "@/components/Blog";
 import Package from "@/components/Package";
 import Testimonial from "@/components/Testimonial";
 import About from "@/components/About";
-
+import Counter from "@/components/counter";
 import Portfolio from "@/components/portfolio";
 import Industries from "@/components/Industries";
 import Faq from "@/components/faq";
@@ -16,7 +16,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Kodetri Technologies | Best Website Development Company in Indore",
-  description: "Leading website development company in Indore. Kodetri Technologies builds high-speed websites, web apps & mobile solutions for growing businesses. Get a quote!",
+  description: "Kodetri Technologies is a leading website development company in Indore, MP. We build high-speed web design, custom web applications, e-commerce stores, and mobile apps for startups and enterprises.",
   keywords: [
     "Website Development Company in Indore",
     "Web Design Company in Indore",
@@ -51,11 +51,10 @@ export default function Home() {
       <Portfolio />
       <Industries />
       <Testimonial />
-
+      <Counter />
       <Suspense fallback={<BlogSkeleton />}>
         <Blog />
       </Suspense>
-      <Faq />
       <Cta />
     </div>
   );
