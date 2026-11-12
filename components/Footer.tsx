@@ -13,26 +13,25 @@ const Footer = () => {
 
   if (isAdminPage) return null;
 
-  const footerLinks = [
+    const footerLinks = [
     {
-      title: "Company",
+      title: "Services",
       links: [
-        { label: "About Us", href: "/about" },
-        { label: "Our Services", href: "/services" },
-        { label: "Our Portfolio", href: "/portfolio" },
-        { label: "Latest News", href: "/news" },
-        { label: "Hire Us / Partner", href: "/partner" },
+        { label: "Web Development", href: "/web-development" },
+        { label: "Mobile App Development", href: "/mobile-app-development" },
+        { label: "UI/UX Design", href: "/ui-ux-design" },
+        { label: "Digital Marketing", href: "/digital-marketing" },
         { label: "Web Development in Indore", href: "/website-development-company-in-indore" },
       ],
     },
     {
-      title: "Resources",
+      title: "Company",
       links: [
-        { label: "Case Studies", href: "/case-studies" },
+        { label: "About Us", href: "/about" },
+        { label: "Our Portfolio", href: "/portfolio" },
+        { label: "View Pricing", href: "/pricing" },
         { label: "Blog Insights", href: "/blog" },
-        { label: "Help & FAQs", href: "/faqs" },
-        { label: "WordPress Solutions", href: "/word-press" },
-        { label: "Dynamic Websites", href: "/dynamic-website" },
+        { label: "Contact Us", href: "/contact" },
       ],
     },
   ];

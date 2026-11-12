@@ -47,7 +47,7 @@ const packages = [
     priceInr: "12,999",
     priceUsd: "199",
     icon: <FaBoxOpen />,
-    title: "WordPress Website",
+    title: "WordPress Development",
     subtitle: "Full control & scalability",
     features: [
       "Custom Theme Design",
@@ -58,17 +58,17 @@ const packages = [
       "1 Month Free Support",
       "Domain & Hosting (Billed Separately)",
     ],
-    link: "/word-press",
+    link: "/wordpress-development",
   },
 ];
 
 const Package = () => {
   return (
-    <section className="package-wrapper py-20">
+    <section className="package-wrapper py-12 lg:py-16">
       <div className="max-w-7xl mx-auto px-4">
 
         {/* ===== SECTION HEADING (Portfolio Style) ===== */}
-        <div data-aos="fade-up" className="package-heading text-center mb-16">
+        <div data-aos="fade-up" className="package-heading text-center mb-10 lg:mb-12">
           <h2 className="package-title-heading">Our Pricing Packages</h2>
           <p className="package-desc-heading">
             Choose a flexible pricing plan tailored to your business needs.

@@ -23,16 +23,12 @@ const stats = [
 
 const Counter = () => {
   return (
-    <section className="py-20">
+    <section className="py-10 lg:py-14">
       <div className="max-w-7xl mx-auto px-4">
         <div className="counter-wrapper flex flex-col lg:flex-row gap-12">
 
           {/* LEFT SECTION (SMALL WIDTH) */}
           <div data-aos="fade-right" className="lg:w-2/5">
-            <span className="inline-block bg-[var(--secondary-color)] text-[var(--primary-color)] text-sm font-semibold px-6 py-2 rounded-full mb-4">
-              INSIGHTS
-            </span>
-
             <h2 className="text-white text-4xl font-bold mb-6 leading-tight">
               Company <br /> Insights
             </h2>

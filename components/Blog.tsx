@@ -37,15 +37,10 @@ export default async function Blog() {
   const blogs = (await fetchData()) || [];
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F8FAFC]">
+    <section className="py-12 lg:py-16 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div data-aos="fade-up" className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#64bcd0]/40 shadow-xs text-[#064268] text-xs sm:text-sm font-semibold tracking-wide mb-4">
-            <span className="text-sm text-[#64bcd0]">★</span>
-            <span>Our Latest Insights</span>
-          </div>
-
+        <div data-aos="fade-up" className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-[1.2]">
             Stay Updated With{" "}
             <span className="text-[#64bcd0]">Our Latest Blogs</span>
@@ -69,15 +64,6 @@ export default async function Blog() {
             >
               {/* Featured Image - 100% uncropped with ambient background */}
               <div className="relative aspect-video w-full overflow-hidden bg-slate-100 flex items-center justify-center">
-                {/* Ambient blurred backdrop to seamlessly fill any aspect-ratio delta */}
-                <Image
-                  src={blog?.featured_image || "/img/Image-not-found.webp"}
-                  alt=""
-                  fill
-                  aria-hidden="true"
-                  className="object-cover blur-lg scale-125 opacity-40 select-none pointer-events-none"
-                />
-
                 {/* Full uncropped image */}
                 <Image
                   src={blog?.featured_image || "/img/Image-not-found.webp"}

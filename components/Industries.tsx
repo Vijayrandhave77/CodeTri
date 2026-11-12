@@ -81,11 +81,7 @@ const industries = [
 
 export default function Industries() {
   return (
-    <section className="relative py-20 lg:py-28 bg-white overflow-hidden">
-      {/* Subtle background ambient glow */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-[#64bcd0]/15 blur-3xl pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#064268]/5 blur-3xl pointer-events-none rounded-full" />
-
+    <section className="relative py-12 lg:py-16 bg-white overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* LEFT COLUMN: Headings & Intro */}

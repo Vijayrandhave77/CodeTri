@@ -17,10 +17,10 @@ const Technology2 = () => {
   ];
 
   return (
-    <div className="tech-container flex flex-col items-center py-10 lg:py-20 font-sans px-6">
+    <div className="tech-container flex flex-col items-center py-12 lg:py-16 font-sans px-6">
 
       {/* Brand Header */}
-      <div data-aos="fade-up" className="text-center mb-12 lg:mb-24">
+      <div data-aos="fade-up" className="text-center mb-8 lg:mb-12">
         <h2 className="text-white text-2xl lg:text-3xl font-bold tracking-[0.25em] uppercase">
           Kodetri <span className="font-extralight text-[var(--secondary-color)]">Technology Hub</span>
         </h2>
@@ -48,7 +48,7 @@ const Technology2 = () => {
 
         {/* Central Hub - Becomes a divider on mobile */}
         <div data-aos="zoom-in" data-aos-delay="200" className="relative flex items-center justify-center z-20 order-1 lg:order-2">
-          <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-white flex items-center justify-center p-4 lg:p-6 border-4 border-[var(--secondary-color)] shadow-[0_0_50px_rgba(176,224,233,0.4)] relative overflow-hidden">
+          <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-white flex items-center justify-center p-4 lg:p-6 border-4 border-white/20 shadow-2xl relative overflow-hidden">
             <Image
               src="/img/sublogo.webp"
               alt="Kodetri"

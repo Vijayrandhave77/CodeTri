@@ -61,9 +61,9 @@ const Header = () => {
                         href="/website-development-company-in-indore"
                         className="flex flex-col px-6 py-3 hover:bg-sky-50 transition-colors duration-200 border-b border-gray-100"
                       >
-                        <span className="text-[15px] font-semibold text-[#064268] flex items-center gap-1.5">
+                        <span className="text-[15px] font-semibold text-[#064268]">
                           Web Development in Indore
-                          <span className="px-1.5 py-0.5 text-[10px] bg-[#4DB7FF]/15 text-[#064268] font-bold rounded">Local</span>
+
                         </span>
                         <span className="text-xs text-gray-500 mt-0.5">Top-rated IT & web agency in MP</span>
                       </Link>
@@ -97,7 +97,7 @@ const Header = () => {
                     </li>
                     <li>
                       <Link
-                        href="/word-press"
+                        href="/wordpress-development"
                         className="flex flex-col px-6 py-3 hover:bg-sky-50 transition-colors duration-200"
                       >
                         <span className="text-[15px] font-semibold text-gray-800 hover:text-[#064268]">WordPress Development</span>

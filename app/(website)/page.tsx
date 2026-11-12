@@ -3,7 +3,7 @@ import Blog from "@/components/Blog";
 import Package from "@/components/Package";
 import Testimonial from "@/components/Testimonial";
 import About from "@/components/About";
-import Counter from "@/components/counter";
+
 import Portfolio from "@/components/portfolio";
 import Industries from "@/components/Industries";
 import Faq from "@/components/faq";
@@ -51,7 +51,7 @@ export default function Home() {
       <Portfolio />
       <Industries />
       <Testimonial />
-      <Counter />
+
       <Suspense fallback={<BlogSkeleton />}>
         <Blog />
       </Suspense>

@@ -98,7 +98,7 @@ const MobileMenu = () => {
                   href="/website-development-company-in-indore"
                   className="hover:text-[#064268] font-semibold text-[#064268] transition-colors"
                 >
-                  Indore Web Development (Local)
+                  Web Development in Indore
                 </Link>
                 <Link
                   onClick={() => setOpen(false)}
@@ -123,7 +123,7 @@ const MobileMenu = () => {
                 </Link>
                 <Link
                   onClick={() => setOpen(false)}
-                  href="/word-press"
+                  href="/wordpress-development"
                   className="hover:text-[#064268] transition-colors"
                 >
                   WordPress Development

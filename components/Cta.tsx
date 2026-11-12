@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const Cta = () => {
   return (
-    <section className="py-16">
+    <section className="py-10 lg:py-14">
       <div className="max-w-7xl mx-auto px-4">
         <div data-aos="zoom-in-up" className="relative overflow-hidden rounded-3xl bg-[#EAF4FF] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 

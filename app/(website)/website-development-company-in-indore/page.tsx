@@ -288,25 +288,6 @@ export default function IndoreWebDevelopmentPage() {
               <span>+91 88178-54361</span>
             </a>
           </div>
-
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto border-t border-white/10 pt-8 text-left">
-            <div>
-              <p className="text-2xl font-black text-[#4DB7FF]">150+</p>
-              <p className="text-xs text-slate-300 uppercase tracking-wider font-semibold">Websites Delivered</p>
-            </div>
-            <div>
-              <p className="text-2xl font-black text-[#4DB7FF]">&lt; 1.5s</p>
-              <p className="text-xs text-slate-300 uppercase tracking-wider font-semibold">Average Page Load</p>
-            </div>
-            <div>
-              <p className="text-2xl font-black text-[#4DB7FF]">100%</p>
-              <p className="text-xs text-slate-300 uppercase tracking-wider font-semibold">SEO & Mobile Ready</p>
-            </div>
-            <div>
-              <p className="text-2xl font-black text-[#4DB7FF]">Indore</p>
-              <p className="text-xs text-slate-300 uppercase tracking-wider font-semibold">Local Headquartered</p>
-            </div>
-          </div>
         </div>
       </section>
 

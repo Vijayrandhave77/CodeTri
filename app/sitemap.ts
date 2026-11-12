@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { route: '/dynamic-website', priority: 0.8, changeFrequency: 'monthly' as const },
         { route: '/static-website', priority: 0.8, changeFrequency: 'monthly' as const },
         { route: '/mobile-app', priority: 0.8, changeFrequency: 'monthly' as const },
-        { route: '/word-press', priority: 0.8, changeFrequency: 'monthly' as const },
+        { route: '/wordpress-development', priority: 0.8, changeFrequency: 'monthly' as const },
         { route: '/logo-&-graphic-design', priority: 0.8, changeFrequency: 'monthly' as const },
         { route: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' as const },
         { route: '/terms-&-condition', priority: 0.3, changeFrequency: 'yearly' as const },

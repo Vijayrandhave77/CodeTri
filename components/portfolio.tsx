@@ -28,7 +28,7 @@ const Portfolio = () => {
     <section className="portfolio-section">
       <div className="max-w-7xl mx-auto px-6">
         {/* HEADING */}
-        <div data-aos="fade-up" className="text-center mb-16">
+        <div data-aos="fade-up" className="text-center mb-10 lg:mb-12">
           <h2 className="portfolio-title">Our Portfolio</h2>
           <p className="portfolio-desc">
             Explore some of the digital solutions delivered by Kodetri

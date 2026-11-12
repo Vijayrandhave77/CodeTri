@@ -48,7 +48,7 @@ export const metadata: Metadata = {
         "@type": "ListItem",
         "position": 5,
         "name": "WordPress Development",
-        "url": "https://www.kodetri.com/word-press"
+        "url": "https://www.kodetri.com/wordpress-development"
       },
       {
         "@type": "ListItem",

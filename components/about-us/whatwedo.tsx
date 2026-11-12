@@ -33,7 +33,7 @@ const services = [
     title: "WordPress Development",
     description: "Custom WordPress themes and plugins designed to give you full control over your content with ease of management.",
     icon: Monitor,
-    href: "/word-press",
+    href: "/wordpress-development",
   },
   {
     title: "UI / UX Design",

@@ -43,25 +43,20 @@ const services = [
     link: "/logo-&-graphic-design",
   },
   {
-    title: "WordPress & E-commerce",
+    title: "WordPress Development",
     desc: "We create easy-to-manage WordPress websites and powerful e-commerce stores that help your business grow online.",
     icon: FaWordpress,
-    link: "/word-press",
+    link: "/wordpress-development",
   },
 ];
 
 export default function ServicesUI() {
   return (
-    <section className="relative py-20 lg:py-28 bg-white overflow-hidden">
+    <section className="relative py-12 lg:py-16 bg-white overflow-hidden">
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div data-aos="fade-up" className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#64bcd0]/40 shadow-xs text-[#064268] text-xs sm:text-sm font-semibold tracking-wide mb-4">
-            <span className="text-sm text-[#64bcd0]">★</span>
-            <span>What We Offer</span>
-          </div>
-
+        <div data-aos="fade-up" className="text-center max-w-3xl mx-auto mb-10 lg:mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-[1.2]">
             Transforming Ideas Into{" "}
             <span className="text-[#64bcd0]">Scalable Solutions</span>

@@ -48,7 +48,7 @@
   width: 70px;
   height: 4px;
   border-radius: 4px;
-  background-image: var(--gradient-primary);
+  background: var(--primary-color);
 }
 
 /* Grid */
@@ -188,7 +188,7 @@
 
 .portfolio-section {
   background: #f4f8fb;
-  padding: 90px 0;
+  padding: 50px 0;
 }
 
 /* ================= HEADING ================= */
@@ -430,7 +430,7 @@
 
 /* SECTION BG */
 .about-section {
-  padding: 5rem 0;
+  padding: 3rem 0;
 }
 
 .about-container {
@@ -528,7 +528,7 @@
 
 /* BUTTON */
 .about-btn {
-  background: var(--gradient-primary);
+  background: var(--primary-color);
   color: #fff;
   padding: 0.75rem 2.5rem;
   border-radius: 8px;
@@ -558,7 +558,6 @@
 
 /* Section */
 .faq-section {
-  min-height: 100vh;
   position: relative;
 }
 
@@ -593,7 +592,7 @@
 /* FAQ Card */
 .faq-card {
   background: var(--gradient-primary);
-  backdrop-filter: blur(12px);
+  
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
 }
 
@@ -621,7 +620,6 @@
 
 .tech-container {
   background: var(--gradient-primary);
-  min-height: 100vh;
   width: 100%;
   overflow: hidden !important;
 }

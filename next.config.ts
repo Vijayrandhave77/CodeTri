@@ -12,6 +12,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/word-press',
+        destination: '/wordpress-development',
+        permanent: true,
+      },
+      {
+        source: '/word-press-development',
+        destination: '/wordpress-development',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     if (process.env.NODE_ENV !== 'production') {
       return [];
