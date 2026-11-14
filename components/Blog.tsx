@@ -37,20 +37,26 @@ export default async function Blog() {
   const blogs = (await fetchData()) || [];
 
   return (
-    <section className="py-12 lg:py-16 bg-[#F8FAFC]">
+    <section className="py-10 lg:py-12 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div data-aos="fade-up" className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-[1.2]">
-            Stay Updated With{" "}
-            <span className="text-[#64bcd0]">Our Latest Blogs</span>
-          </h2>
+        <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div className="text-left">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#064268] tracking-tight">
+              Our Latest Blogs
+            </h2>
+            <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed max-w-xl">
+              Read our latest articles, development guides, and tech insights.
+            </p>
+          </div>
 
-          <div className="mt-4 mx-auto h-1 w-20 rounded-full bg-[#064268]" />
-
-          <p className="text-slate-600 mt-4 text-base sm:text-lg font-medium leading-relaxed">
-            Explore expert insights, development guides, and the latest technology trends from the team at Kodetri Technologies.
-          </p>
+          <Link
+            href="/blog"
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-[#064268] bg-white border border-slate-200 hover:border-[#0D6EFD] hover:text-[#0D6EFD] transition-all shadow-xs shrink-0 group"
+          >
+            <span>View All Blogs</span>
+            <ArrowRight size={16} className="transform group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
 
         {/* Blog Cards Grid */}

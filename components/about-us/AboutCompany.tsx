@@ -44,7 +44,7 @@ const AboutCompany = () => {
             </p>
 
             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-5">
-              We are a dedicated team of software engineers, UI/UX designers, and cloud architects. Whether you require a <Link href="/website-development-company-in-indore" className="text-[#064268] font-semibold underline decoration-[#4DB7FF] underline-offset-2 hover:text-[#4DB7FF] transition-colors">high-converting website in Indore</Link>, scalable <Link href="/services" className="text-[#064268] font-semibold underline decoration-[#4DB7FF] underline-offset-2 hover:text-[#4DB7FF] transition-colors">custom software solutions</Link>, or a cross-platform <Link href="/mobile-app" className="text-[#064268] font-semibold underline decoration-[#4DB7FF] underline-offset-2 hover:text-[#4DB7FF] transition-colors">mobile application</Link>, we manage the full development lifecycle from architecture to launch.
+              We are a dedicated team of software engineers, UI/UX designers, and cloud architects. Whether you require a <Link href="/website-development-company-in-indore" className="text-[#064268] font-semibold hover:text-[#4DB7FF] transition-colors">high-converting website in Indore</Link>, scalable <Link href="/services" className="text-[#064268] font-semibold hover:text-[#4DB7FF] transition-colors">custom software solutions</Link>, or a cross-platform <Link href="/mobile-app" className="text-[#064268] font-semibold hover:text-[#4DB7FF] transition-colors">mobile application</Link>, we manage the full development lifecycle from architecture to launch.
             </p>
 
             {/* Inline Stats with subtle hover lift */}

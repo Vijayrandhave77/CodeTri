@@ -64,22 +64,21 @@ const packages = [
 
 const Package = () => {
   return (
-    <section className="package-wrapper py-12 lg:py-16">
+    <section className="package-wrapper py-10 lg:py-14">
       <div className="max-w-7xl mx-auto px-4">
 
-        {/* ===== SECTION HEADING (Portfolio Style) ===== */}
-        <div data-aos="fade-up" className="package-heading text-center mb-10 lg:mb-12">
-          <h2 className="package-title-heading">Our Pricing Packages</h2>
-          <p className="package-desc-heading">
-            Choose a flexible pricing plan tailored to your business needs.
-            Our packages are designed to deliver value, scalability, and
-            professional digital solutions.
+        {/* ===== SECTION HEADING (Clean & Simple) ===== */}
+        <div data-aos="fade-up" className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-tight">
+            Our Pricing Packages
+          </h2>
+          <div className="mt-3.5 mx-auto h-1 w-20 rounded-full bg-[#064268]" />
+          <p className="text-slate-600 mt-4 text-sm sm:text-base leading-relaxed">
+            Choose a flexible plan tailored to your business needs with transparent pricing and clean deliverables.
           </p>
-          <span className="package-heading-line"></span>
-
         </div>
 
-        {/* ===== PACKAGE CARDS ===== */}
+        {/* ===== ORIGINAL PACKAGE CARDS (100% UNCHANGED) ===== */}
         <div className="package-grid">
           {packages.map((item, index) => (
             <div

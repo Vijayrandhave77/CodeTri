@@ -54,8 +54,8 @@ export default function Testimonial() {
   }
 
   return (
-    <section className="relative py-12 lg:py-16 bg-[#064268] overflow-hidden selection:bg-[#64bcd0]/30 selection:text-white">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
+    <section className="relative py-10 lg:py-12 bg-[#064268] overflow-hidden selection:bg-[#64bcd0]/30 selection:text-white">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8">
         {/* Section Header */}
         <div data-aos="fade-up" className="text-center max-w-3xl mx-auto">
           {/* Heading: Real Results, Real People */}

@@ -1,17 +1,18 @@
 import HeroSection from "@/components/HeroSection";
-import Blog from "@/components/Blog";
-import Package from "@/components/Package";
-import Testimonial from "@/components/Testimonial";
+import ServicesUI from "@/components/Service";
 import About from "@/components/About";
-import Counter from "@/components/counter";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import DevelopmentProcess from "@/components/DevelopmentProcess";
 import Portfolio from "@/components/portfolio";
 import Industries from "@/components/Industries";
+import Package from "@/components/Package";
+import Testimonial from "@/components/Testimonial";
 import Faq from "@/components/faq";
-import Technology2 from "@/components/Technology2";
-import ServicesUI from "@/components/Service";
+import Blog from "@/components/Blog";
 import Cta from "@/components/Cta";
 import { Suspense } from "react";
 import BlogSkeleton from "@/components/BlogSkeleton";
+import PortfolioSkeleton from "@/components/PortfolioSkeleton";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -43,18 +44,44 @@ export const revalidate = 1800; // ISR cache for 30 minutes
 export default function Home() {
   return (
     <div className="overflow-x-hidden w-full">
+      {/* 1. Hero Section */}
       <HeroSection />
+
+      {/* 2. Core IT Services & Solutions */}
       <ServicesUI />
+
+      {/* 3. About Us & Company Overview */}
       <About />
-      <Package />
-      <Technology2 />
-      <Portfolio />
+
+      {/* 4. Why Partner with Kodetri (USPs & Guarantees) */}
+      <WhyChooseUs />
+
+      {/* 5. Agile Development Process (How We Work) */}
+      <DevelopmentProcess />
+
+      {/* 6. Case Studies & Featured Work Portfolio */}
+      <Suspense fallback={<PortfolioSkeleton />}>
+        <Portfolio />
+      </Suspense>
+
+      {/* 7. Industry Domains We Serve */}
       <Industries />
+
+      {/* 8. Engagement & Pricing Packages */}
+      <Package />
+
+      {/* 9. Client Reviews & Testimonials */}
       <Testimonial />
-      <Counter />
+
+      {/* 10. Frequently Asked Questions */}
+      <Faq />
+
+      {/* 11. Latest Tech Insights & Blog */}
       <Suspense fallback={<BlogSkeleton />}>
         <Blog />
       </Suspense>
+
+      {/* 12. Final Closing Call-To-Action Banner */}
       <Cta />
     </div>
   );
