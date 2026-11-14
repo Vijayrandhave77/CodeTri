@@ -1,87 +1,83 @@
 "use client";
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import React from "react";
 import Link from "next/link";
+import { ArrowRight, Mail, Phone, MessageSquare, Clock } from "lucide-react";
 
-const Cta = () => {
+export default function Cta() {
   return (
-    <section className="py-10 lg:py-14">
-      <div className="max-w-7xl mx-auto px-4">
-        <div data-aos="zoom-in-up" className="relative overflow-hidden rounded-3xl bg-[#EAF4FF] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
+    <section className="py-12 md:py-16 bg-white px-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="group relative rounded-3xl bg-gradient-to-br from-[#064268] via-[#053554] to-[#042840] text-white p-6 md:p-10 lg:p-12 overflow-hidden shadow-xl hover:shadow-2xl hover:shadow-[#064268]/20 border border-[#4DB7FF]/20 hover:border-[#4DB7FF]/40 transition-all duration-500">
           
-          {/* Image Section */}
-          <div className="relative z-10">
-            <div className="relative w-full h-[320px] rounded-[36px] overflow-hidden ">
-              <Image
-                src="/img/external/cta-bg.webp"
-                alt="Indian IT professionals"
-                width={600}
-                height={400}
-                className="w-full h-full object-cover"
-              />
-            </div>
+          {/* Subtle glow effect with hover pulse */}
+          <div className="absolute top-0 right-0 w-72 h-72 bg-[#4DB7FF]/15 group-hover:bg-[#4DB7FF]/25 rounded-full blur-3xl transition-all duration-700 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#4DB7FF]/10 rounded-full blur-3xl pointer-events-none" />
 
-            {/* Logo Badge */}
-            <div className="absolute -bottom-6 -left-6 bg-white shadow-xl rounded-2xl px-5 py-4 flex items-center gap-3 border border-[#EAF4FF]">
-              <div className="w-12 h-12 rounded-xl  flex items-center justify-center">
-                <Image
-                  src="/img/sublogo.webp"
-                  alt="Kodetri Logo"
-                  width={100}
-                  height={100}
-                  className="object-contain"
-                />
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            {/* Left Column: Heading & Content */}
+            <div className="lg:col-span-7">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-3">
+                Have a project in mind? <br className="hidden sm:block" />
+                <span className="text-[#4DB7FF]">Let’s talk.</span>
+              </h2>
+
+              <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-5 max-w-xl">
+                Share your requirements with us. We will review your project and get back to you within 24 hours with an honest assessment and clear roadmap.
+              </p>
+
+              {/* Quick Trust Points with hover glow */}
+              <div className="flex flex-wrap items-center gap-4 text-xs text-gray-300 pt-2 border-t border-white/10">
+                <div className="flex items-center gap-1.5 hover:text-white transition-colors duration-200">
+                  <Clock size={15} className="text-[#4DB7FF]" />
+                  <span>24h Response Worldwide</span>
+                </div>
+                <div className="flex items-center gap-1.5 hover:text-white transition-colors duration-200">
+                  <MessageSquare size={15} className="text-[#4DB7FF]" />
+                  <span>Free Technical Consultation</span>
+                </div>
               </div>
-
             </div>
-          </div>
 
-          {/* Content Section */}
-          <div className="relative z-10">
-            <p className="text-[#1BA9B5] font-semibold uppercase tracking-wide">
-              Let’s Build Your Digital Product
-            </p>
+            {/* Right Column: Clean Actions & Direct Contacts */}
+            <div className="lg:col-span-5 flex flex-col gap-3 bg-white/5 p-5 md:p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+              <Link
+                href="/contact"
+                className="group/btn w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#4DB7FF] hover:bg-white text-[#064268] font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-white/20 hover:-translate-y-0.5 active:translate-y-0 text-center text-sm"
+              >
+                <span>Send a Message</span>
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover/btn:translate-x-1.5" />
+              </Link>
 
-            <h2 className="mt-3 text-3xl md:text-4xl font-bold text-[#0A2540] leading-snug">
-              Hire Expert Web Developers & Designers in India
-            </h2>
+              <Link
+                href="/portfolio"
+                className="w-full inline-flex items-center justify-center px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/15 hover:border-white/30 hover:-translate-y-0.5 transition-all duration-300 text-center text-sm"
+              >
+                View Our Recent Work
+              </Link>
 
-            <p className="mt-5 text-[#334155] leading-relaxed max-w-xl">
-              Looking for a reliable web development company in India? Kodetri
-              Technologies provides expert web developers and designers who
-              build secure, scalable, and high-performance websites and software
-              solutions tailored to your business goals.
-            </p>
+              {/* Direct Reach with hover slide */}
+              <div className="pt-3 border-t border-white/10 flex flex-col gap-1.5 text-xs text-gray-300">
+                <a
+                  href="mailto:kodetritechnologies@gmail.com"
+                  className="flex items-center gap-2 hover:text-[#4DB7FF] hover:translate-x-1 transition-all duration-200"
+                >
+                  <Mail size={14} className="text-[#4DB7FF]" />
+                  <span>kodetritechnologies@gmail.com</span>
+                </a>
+                <a
+                  href="tel:+918817854361"
+                  className="flex items-center gap-2 hover:text-[#4DB7FF] hover:translate-x-1 transition-all duration-200"
+                >
+                  <Phone size={14} className="text-[#4DB7FF]" />
+                  <span>+91 88178 54361 (Indore, MP)</span>
+                </a>
+              </div>
+            </div>
 
-            <Link
-              href="/contact"
-              className="mt-7 inline-flex items-center gap-3 bg-[#064268] text-white px-7 py-3 rounded-xl font-medium hover:bg-[#4DB7FF] transition shadow-lg"
-            >
-              Contact Us
-              <ArrowRight size={18} />
-            </Link>
           </div>
         </div>
       </div>
-
-      {/* Custom Clip Shape */}
-      <style jsx>{`
-        .clip-kodetri {
-          clip-path: polygon(
-            0% 12%,
-            12% 0%,
-            88% 0%,
-            100% 12%,
-            100% 88%,
-            88% 100%,
-            12% 100%,
-            0% 88%
-          );
-        }
-      `}</style>
     </section>
   );
-};
-
-export default Cta;
+}

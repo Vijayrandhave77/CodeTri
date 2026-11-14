@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const About = () => {
   return (
-    <section className="about-section">
+    <section className="about-section !py-10 lg:!py-14">
       <div className="about-container">
         {/* IMAGE SECTION */}
         <div data-aos="fade-right" className="about-images">

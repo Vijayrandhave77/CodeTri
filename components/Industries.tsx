@@ -81,17 +81,11 @@ const industries = [
 
 export default function Industries() {
   return (
-    <section className="relative py-12 lg:py-16 bg-white overflow-hidden">
+    <section className="relative py-10 lg:py-12 bg-white overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* LEFT COLUMN: Headings & Intro */}
           <div data-aos="fade-right" className="lg:col-span-5 text-left">
-            {/* Badge: Industries We Work For */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#64bcd0]/40 shadow-xs text-[#064268] text-xs sm:text-sm font-semibold tracking-wide mb-4">
-              <span className="text-sm text-[#64bcd0]">★</span>
-              <span>Industries We Work For</span>
-            </div>
-
             {/* Heading: 2 Colors (#064268 & #64bcd0) */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-[1.2]">
               Helping Businesses in
