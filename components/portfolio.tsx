@@ -123,27 +123,34 @@ export default async function Portfolio() {
   const projects = await fetchPortfolios();
 
   return (
-    <section className="py-10 lg:py-14 bg-[#F8FAFC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 lg:py-20 bg-[#FAFCFE]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div
           data-aos="fade-up"
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12"
         >
           <div className="text-left">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#064268] tracking-tight">
-              Our Portfolio
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-5 h-[2px] bg-[#00A8CC] inline-block" />
+              <span className="text-[#00A8CC] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
+                FEATURED WORK
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B2545] tracking-tight leading-tight">
+              Crafted with Precision,{" "}
+              <span className="text-[#00A8CC]">Built for Scale.</span>
             </h2>
-            <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed max-w-xl">
-              Explore digital solutions and software projects delivered by Kodetri Technologies.
+            <p className="text-[#5A6E85] mt-2.5 text-sm sm:text-base leading-relaxed max-w-xl">
+              Explore digital solutions, scalable web apps, and custom platforms engineered for growth by Kodetri.
             </p>
           </div>
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-[#064268] hover:text-white hover:border-[#064268] transition-all duration-300 self-start sm:self-auto shrink-0 group"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0B2545] hover:bg-[#071D37] text-white font-semibold text-sm transition-all duration-200 self-start sm:self-auto shrink-0 shadow-sm hover:shadow group"
           >
             <span>View All Projects</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
 
@@ -160,7 +167,7 @@ export default async function Portfolio() {
                 key={project._id || index}
                 data-aos="fade-up"
                 data-aos-delay={(index % 3) * 100}
-                className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-[0_4px_20px_rgba(6,66,104,0.06)] hover:shadow-[0_18px_45px_rgba(6,66,104,0.13)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col"
+                className="group bg-white rounded-2xl overflow-hidden border border-[#E5E9F0] shadow-[0_4px_20px_rgba(11,37,69,0.03)] hover:shadow-[0_16px_36px_rgba(11,37,69,0.09)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col"
               >
                 {/* Browser Mockup Top Bar */}
                 <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-100">
@@ -192,18 +199,18 @@ export default async function Portfolio() {
                   />
 
                   {/* Hover Overlay Pill */}
-                  <div className="absolute inset-0 bg-[#064268]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
-                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-white text-[#064268] text-xs font-bold rounded-full shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="absolute inset-0 bg-[#0B2545]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                    <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#0B2545] text-xs font-bold rounded-full shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                       View Case Study
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#00A8CC]" />
                     </span>
                   </div>
                 </Link>
 
                 {/* Content Body */}
                 <div className="p-5 sm:p-6 flex flex-col flex-grow bg-white">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[#E6F7FA] text-[#048998]">
+                  <div className="flex items-center justify-between mb-2.5">
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#E5F5FB] text-[#00A8CC]">
                       {category}
                     </span>
                     {project.projectUrl && (
@@ -211,7 +218,7 @@ export default async function Portfolio() {
                         href={project.projectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-[#048998] transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-[#00A8CC] transition-colors"
                         title="Open Live Website"
                       >
                         <span>Live Demo</span>
@@ -221,12 +228,12 @@ export default async function Portfolio() {
                   </div>
 
                   <Link href={projectTarget}>
-                    <h3 className="text-lg sm:text-xl font-bold text-[#064268] group-hover:text-[#048998] transition-colors duration-300 mb-2 leading-snug line-clamp-1">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#0B2545] group-hover:text-[#00A8CC] transition-colors duration-200 mb-2 leading-snug line-clamp-1">
                       {project.name}
                     </h3>
                   </Link>
 
-                  <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-[#5A6E85] text-xs sm:text-[13.5px] leading-relaxed mb-4 line-clamp-2">
                     {project.shortDescription ||
                       "High-performance digital engineering solution delivered by Kodetri Technologies."}
                   </p>
@@ -246,7 +253,7 @@ export default async function Portfolio() {
 
                     <Link
                       href={projectTarget}
-                      className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 group-hover:bg-[#064268] group-hover:text-white text-slate-600 transition-colors duration-300 shrink-0 ml-2"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 group-hover:bg-[#00A8CC] group-hover:text-white text-[#0B2545] transition-colors duration-200 shrink-0 ml-2"
                       aria-label={`View details for ${project.name}`}
                     >
                       <ArrowUpRight className="w-4 h-4" />

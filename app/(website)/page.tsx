@@ -1,7 +1,6 @@
 import HeroSection from "@/components/HeroSection";
 import ServicesUI from "@/components/Service";
 import About from "@/components/About";
-import WhyChooseUs from "@/components/WhyChooseUs";
 import DevelopmentProcess from "@/components/DevelopmentProcess";
 import Portfolio from "@/components/portfolio";
 import Industries from "@/components/Industries";
@@ -52,9 +51,6 @@ export default function Home() {
 
       {/* 3. About Us & Company Overview */}
       <About />
-
-      {/* 4. Why Partner with Kodetri (USPs & Guarantees) */}
-      <WhyChooseUs />
 
       {/* 5. Agile Development Process (How We Work) */}
       <DevelopmentProcess />

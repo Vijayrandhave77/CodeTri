@@ -1,123 +1,116 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import {
-  FaCode,
-  FaMobileScreenButton,
-  FaCubes,
-  FaRobot,
-  FaPalette,
-  FaWordpress,
-} from "react-icons/fa6";
+import { Command, AppWindow, Component, Asterisk, Move } from "lucide-react";
+import { FiArrowUpRight } from "react-icons/fi";
 
 const services = [
   {
     title: "Web Development",
-    desc: "We build responsive, high-performance websites and web applications tailored to your business needs.",
-    icon: FaCode,
+    desc: "Fast, responsive and conversion-focused websites built to make your brand stand out.",
+    icon: Command,
     link: "/website-development-company-in-indore",
   },
   {
     title: "Mobile App Development",
-    desc: "We create user-friendly mobile applications that deliver seamless experiences across Android and iOS devices.",
-    icon: FaMobileScreenButton,
+    desc: "Intuitive mobile experiences that keep your customers connected wherever they go.",
+    icon: AppWindow,
     link: "/mobile-app",
   },
   {
-    title: "Custom Software Development",
-    desc: "We develop scalable software solutions, admin dashboards, and business systems to streamline your operations.",
-    icon: FaCubes,
+    title: "Custom Software",
+    desc: "Purpose-built digital systems designed around your workflows, teams and goals.",
+    icon: Component,
     link: "/dynamic-website",
   },
   {
-    title: "AI Development & Integration",
-    desc: "We integrate AI-powered chatbots, intelligent tools, and automation to make your business smarter and more efficient.",
-    icon: FaRobot,
+    title: "AI & Automation",
+    desc: "Smart automation and AI solutions that eliminate manual work and accelerate business growth.",
+    icon: Asterisk,
     link: "/contact",
   },
   {
     title: "UI/UX Design",
-    desc: "We design intuitive, visually engaging interfaces that improve user experience and drive customer engagement.",
-    icon: FaPalette,
+    desc: "Human-centered design that turns complex digital interactions into simple, engaging journeys.",
+    icon: Move,
     link: "/logo-&-graphic-design",
   },
   {
     title: "WordPress & E-commerce",
-    desc: "We create easy-to-manage WordPress websites and powerful e-commerce stores that help your business grow online.",
-    icon: FaWordpress,
-    link: "/word-press",
+    desc: "Custom WordPress builds and scalable e-commerce stores engineered for seamless online selling.",
+    isWIcon: true,
+    link: "/wordpress-development",
   },
 ];
 
 export default function ServicesUI() {
   return (
-    <section className="relative py-10 lg:py-14 bg-white overflow-hidden">
-      
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div data-aos="fade-up" className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064268] tracking-tight leading-[1.2]">
+    <section className="relative py-10 sm:py-12 lg:py-14 bg-[#FAFCFE] overflow-hidden">
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Compact, Clean Section Header */}
+        <div data-aos="fade-up" className="mb-8 sm:mb-10">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="w-4 h-[2px] bg-[#00A8CC] inline-block" />
+            <span className="text-[#00A8CC] text-xs font-bold tracking-[0.18em] uppercase">
+              WHAT WE DELIVER
+            </span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-[#0B2545] tracking-tight leading-[1.18]">
             Transforming Ideas Into{" "}
-            <span className="text-[#64bcd0]">Scalable Solutions</span>
+            <span className="text-[#00A8CC]">Scalable Solutions.</span>
           </h2>
-
-          <div className="mt-4 mx-auto h-1 w-20 rounded-full bg-[#064268]" />
-
-          <p className="text-slate-600 mt-4 text-base sm:text-lg font-medium leading-relaxed">
-            Empowering startups, SMEs, and enterprises with end-to-end digital engineering and future-ready technology services.
-          </p>
         </div>
 
         {/* 6 Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {services.map((item, index) => {
             const Icon = item.icon;
 
             return (
-              <div
+              <Link
                 key={item.title}
+                href={item.link}
                 data-aos="fade-up"
-                data-aos-delay={index * 100}
-                className="group relative rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_24px_rgba(6,66,104,0.04)] hover:shadow-[0_20px_40px_rgba(6,66,104,0.12)] p-7 sm:p-8 flex flex-col justify-between overflow-hidden transition-all duration-500 hover:-translate-y-2 cursor-pointer"
+                data-aos-delay={index * 60}
+                className="group relative rounded-2xl bg-white border border-[#E5E9F0] p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-[0_4px_20px_rgba(11,37,69,0.03)] hover:shadow-[0_16px_36px_rgba(11,37,69,0.08)] transition-all duration-300 hover:-translate-y-1.5 cursor-pointer"
               >
-                {/* Top Border Animated from Left on Hover */}
-                <span className="absolute top-0 left-0 h-[3px] w-full bg-[#064268] transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out pointer-events-none" />
+                {/* Top-Right Soft Cyan Decorative Corner Arc */}
+                <div
+                  className="absolute -top-10 -right-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#E5F5FB] pointer-events-none transition-transform duration-500 group-hover:scale-125"
+                  aria-hidden="true"
+                />
 
-                {/* Bottom Border Animated from Left on Hover */}
-                <span className="absolute bottom-0 left-0 h-[3px] w-full bg-[#064268] transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out delay-75 pointer-events-none" />
-
-                
-                <div>
-                  {/* Icon Box (Icon turns white on hover) */}
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#064268]/5 border border-[#064268]/10 group-hover:bg-[#064268] group-hover:border-[#064268] flex items-center justify-center text-[#064268] group-hover:text-white shadow-xs mb-6 transition-all duration-500">
-                    <Icon className="w-7 h-7 sm:w-8 sm:h-8 group-hover:scale-110 transition-transform duration-500" />
+                <div className="relative z-10">
+                  {/* Icon Box */}
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#E5F5FB] flex items-center justify-center text-[#00A8CC] mb-5 transition-all duration-300 group-hover:bg-[#00A8CC] group-hover:text-white shadow-2xs">
+                    {item.isWIcon ? (
+                      <span className="font-bold text-xl leading-none font-sans">
+                        W
+                      </span>
+                    ) : Icon ? (
+                      <Icon size={21} strokeWidth={2.2} />
+                    ) : null}
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl sm:text-[22px] font-bold text-[#064268] mb-3 leading-snug transition-colors">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#0B2545] mb-2.5 leading-snug group-hover:text-[#00A8CC] transition-colors">
                     {item.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-slate-600 text-sm sm:text-[14.5px] leading-relaxed font-normal">
+                  <p className="text-[#64748B] text-xs sm:text-[13.5px] leading-relaxed font-normal">
                     {item.desc}
                   </p>
                 </div>
 
-                {/* Bottom Link Action */}
-                <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
-                  <Link
-                    href={item.link}
-                    className="inline-flex items-center gap-2 text-[#064268] font-bold text-sm group-hover:text-[#64bcd0] transition-colors"
-                  >
-                    <span>Explore Service</span>
-                    <span className="w-7 h-7 rounded-full bg-[#064268]/5 flex items-center justify-center text-[#064268] group-hover:bg-[#064268] group-hover:text-white transition-all duration-300 group-hover:translate-x-1">
-                      <ArrowRight size={14} />
-                    </span>
-                  </Link>
+                {/* Bottom Action Link */}
+                <div className="relative z-10 mt-5 pt-1">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00A8CC] group-hover:text-[#0B2545] transition-colors">
+                    <span>Explore service</span>
+                    <FiArrowUpRight className="text-xs transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

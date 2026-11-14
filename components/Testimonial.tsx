@@ -54,24 +54,30 @@ export default function Testimonial() {
   }
 
   return (
-    <section className="relative py-10 lg:py-12 bg-[#064268] overflow-hidden selection:bg-[#64bcd0]/30 selection:text-white">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8">
+    <section className="relative py-14 lg:py-20 bg-[#0B2545] overflow-hidden selection:bg-[#00A8CC]/30 selection:text-white">
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 mb-8 sm:mb-10">
         {/* Section Header */}
         <div data-aos="fade-up" className="text-center max-w-3xl mx-auto">
-          {/* Heading: Real Results, Real People */}
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.2]">
+          {/* Eyebrow */}
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <span className="w-5 h-[2px] bg-[#00A8CC] inline-block" />
+            <span className="text-[#00A8CC] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
+              CLIENT TESTIMONIALS
+            </span>
+            <span className="w-5 h-[2px] bg-[#00A8CC] inline-block" />
+          </div>
+
+          {/* Heading */}
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.2]">
             Real Results,{" "}
-            <span className="text-[#64bcd0]">
-              Real People
+            <span className="text-[#00A8CC]">
+              Real People.
             </span>
           </h2>
 
-          {/* Decorative Underline Bar */}
-          <div className="mt-3.5 mx-auto h-1 w-20 rounded-full bg-white" />
-
           {/* Subtitle */}
-          <p className="text-blue-100/80 mt-4 text-base sm:text-lg font-medium leading-relaxed">
-            Transformations That Speak for Themselves
+          <p className="text-slate-300/80 mt-3.5 text-sm sm:text-base leading-relaxed">
+            See how founders, product managers, and enterprise leaders scale faster with Kodetri.
           </p>
         </div>
       </div>
@@ -85,7 +91,6 @@ export default function Testimonial() {
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
         >
-          
           {/* Marquee Track */}
           <div
             className={`animate-testimonial-marquee flex gap-5 sm:gap-6 px-4 py-4 ${
@@ -97,17 +102,20 @@ export default function Testimonial() {
           >
             {marqueeItems.map((item, index) => {
               const avatarSrc = item.featured_image || item.image;
-              const ratingCount = typeof item.rating === "number" && item.rating > 0 ? Math.min(5, Math.floor(item.rating)) : 5;
+              const ratingCount =
+                typeof item.rating === "number" && item.rating > 0
+                  ? Math.min(5, Math.floor(item.rating))
+                  : 5;
 
               return (
                 <div
                   key={`${item._id || item.slug || item.name}-${index}`}
-                  className="testimonial-card w-[280px] sm:w-[305px] lg:w-[325px] xl:w-[340px] min-h-[350px] sm:min-h-[380px] lg:min-h-[400px] flex-shrink-0 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.35)] hover:border-[#64bcd0] hover:bg-white/[0.15] transition-all duration-300 relative group/card cursor-pointer"
+                  className="testimonial-card w-[290px] sm:w-[320px] lg:w-[350px] min-h-[340px] sm:min-h-[360px] flex-shrink-0 bg-[#0F2F56]/80 backdrop-blur-md rounded-2xl border border-white/10 p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_32px_rgba(0,0,0,0.25)] hover:shadow-[0_16px_40px_rgba(0,168,204,0.15)] hover:border-[#00A8CC]/60 hover:bg-[#133A6B]/80 transition-all duration-300 relative group/card cursor-pointer"
                 >
                   <div className="flex-1 flex flex-col">
                     {/* Top Quote Icon & Stars */}
                     <div className="flex items-center justify-between mb-4">
-                      <div className="text-[#64bcd0] select-none">
+                      <div className="text-[#00A8CC] select-none">
                         <svg
                           className="w-8 h-8 fill-current opacity-95 transition-transform duration-300 group-hover/card:scale-110"
                           viewBox="0 0 24 24"
@@ -130,15 +138,15 @@ export default function Testimonial() {
                       </div>
                     </div>
 
-                    {/* Testimonial Description - Full content visible without cut-off */}
-                    <p className="text-white/90 text-sm sm:text-[14.5px] leading-relaxed font-normal flex-1">
+                    {/* Testimonial Description */}
+                    <p className="text-white/90 text-xs sm:text-[14px] leading-relaxed font-normal flex-1">
                       {item.description}
                     </p>
                   </div>
 
                   {/* Bottom Author Section with Divider */}
-                  <div className="mt-6 pt-5 border-t border-white/15 flex items-center gap-3.5">
-                    <div className="relative w-11 h-11 rounded-full overflow-hidden flex-shrink-0 bg-white/10 ring-2 ring-white/20 group-hover/card:ring-[#64bcd0] transition-all">
+                  <div className="mt-6 pt-5 border-t border-white/10 flex items-center gap-3.5">
+                    <div className="relative w-11 h-11 rounded-full overflow-hidden flex-shrink-0 bg-white/10 ring-2 ring-white/20 group-hover/card:ring-[#00A8CC] transition-all">
                       {avatarSrc ? (
                         <Image
                           src={avatarSrc}
@@ -154,10 +162,10 @@ export default function Testimonial() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-bold text-white text-sm sm:text-[15px] truncate group-hover/card:text-[#64bcd0] transition-colors">
+                      <h4 className="font-bold text-white text-sm sm:text-[15px] truncate group-hover/card:text-[#00A8CC] transition-colors">
                         {item.name}
                       </h4>
-                      <p className="text-xs text-blue-200/80 font-medium truncate mt-0.5">
+                      <p className="text-xs text-blue-200/70 font-medium truncate mt-0.5">
                         {item.designation || "Client"}
                       </p>
                     </div>

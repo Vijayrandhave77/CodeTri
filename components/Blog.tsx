@@ -37,25 +37,32 @@ export default async function Blog() {
   const blogs = (await fetchData()) || [];
 
   return (
-    <section className="py-10 lg:py-12 bg-[#F8FAFC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 lg:py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="text-left">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#064268] tracking-tight">
-              Our Latest Blogs
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="w-5 h-[2px] bg-[#00A8CC] inline-block" />
+              <span className="text-[#00A8CC] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
+                TECH INSIGHTS
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B2545] tracking-tight leading-tight">
+              Latest Stories &amp;{" "}
+              <span className="text-[#00A8CC]">Engineering Guides.</span>
             </h2>
-            <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed max-w-xl">
-              Read our latest articles, development guides, and tech insights.
+            <p className="text-[#5A6E85] mt-2.5 text-sm sm:text-base leading-relaxed max-w-xl">
+              Stay ahead with our latest articles, development architectures, and tech trends.
             </p>
           </div>
 
           <Link
             href="/blog"
-            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-[#064268] bg-white border border-slate-200 hover:border-[#0D6EFD] hover:text-[#0D6EFD] transition-all shadow-xs shrink-0 group"
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-sm text-white bg-[#0B2545] hover:bg-[#071D37] transition-all duration-200 shadow-sm hover:shadow shrink-0 group"
           >
             <span>View All Blogs</span>
-            <ArrowRight size={16} className="transform group-hover:translate-x-1 transition-transform" />
+            <ArrowRight size={16} className="transform group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
         </div>
 
@@ -64,13 +71,12 @@ export default async function Blog() {
           {blogs.map((blog: any, index: any) => (
             <article
               key={blog?._id || index}
-              className="group bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(6,66,104,0.05)] border border-slate-200/80 hover:shadow-[0_16px_36px_rgba(6,66,104,0.12)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full"
+              className="group bg-[#FAFCFE] rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(11,37,69,0.03)] border border-[#E5E9F0] hover:border-[#00A8CC]/40 hover:shadow-[0_16px_36px_rgba(11,37,69,0.09)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full"
               data-aos="fade-up"
               data-aos-delay={index * 150}
             >
               {/* Featured Image - 100% uncropped with ambient background */}
               <div className="relative aspect-video w-full overflow-hidden bg-slate-100 flex items-center justify-center">
-                {/* Full uncropped image */}
                 <Image
                   src={blog?.featured_image || "/img/Image-not-found.webp"}
                   alt={blog?.title || "Blog Image"}
@@ -81,29 +87,29 @@ export default async function Blog() {
               </div>
 
               {/* Card Body */}
-              <div className="p-6 sm:p-7 flex flex-col flex-grow">
+              <div className="p-6 sm:p-7 flex flex-col flex-grow bg-white">
                 {/* Category & Date Row */}
                 <div className="flex items-center justify-between gap-3 mb-3.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#064268]/5 text-[#064268] font-bold text-xs border border-[#064268]/10">
-                    <BiCategory size={12} className="text-[#64bcd0]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5F5FB] text-[#00A8CC] font-bold text-xs">
+                    <BiCategory size={12} className="text-[#00A8CC]" />
                     {blog?.category || "Technology"}
                   </span>
 
-                  <div className="flex items-center gap-1.5 text-slate-400 font-medium text-xs">
-                    <Calendar size={13} className="text-[#64bcd0]" />
+                  <div className="flex items-center gap-1.5 text-[#64748B] font-medium text-xs">
+                    <Calendar size={13} className="text-[#00A8CC]" />
                     <span>{formatDate(blog?.createdAt)}</span>
                   </div>
                 </div>
 
                 {/* Title */}
-                <Link href={`/blog/${blog?.slug}`} className="block mb-3">
-                  <h3 className="text-xl sm:text-[22px] font-bold text-[#064268] leading-snug line-clamp-2 group-hover:text-[#64bcd0] transition-colors">
+                <Link href={`/blog/${blog?.slug}`} className="block mb-2.5">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#0B2545] leading-snug line-clamp-2 group-hover:text-[#00A8CC] transition-colors">
                     {blog?.title}
                   </h3>
                 </Link>
 
-                {/* Clean Excerpt (No raw HTML tags) */}
-                <p className="text-slate-600 text-sm leading-relaxed line-clamp-3 mb-6 font-normal">
+                {/* Clean Excerpt */}
+                <p className="text-[#5A6E85] text-xs sm:text-[13.5px] leading-relaxed line-clamp-3 mb-6 font-normal">
                   {blog?.meta_description || cleanText(blog?.content)}
                 </p>
 
@@ -111,18 +117,15 @@ export default async function Blog() {
                 <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
                   <Link
                     href={`/blog/${blog?.slug}`}
-                    className="inline-flex items-center gap-2 text-[#064268] font-bold text-sm tracking-wide group/link hover:text-[#64bcd0] transition-colors"
+                    className="inline-flex items-center gap-2 text-[#0B2545] font-bold text-xs sm:text-sm tracking-wide group/link hover:text-[#00A8CC] transition-colors"
                   >
-                    <span>Read More</span>
-                    <span className="w-7 h-7 rounded-full bg-[#064268]/5 flex items-center justify-center text-[#064268] group-hover/link:bg-[#064268] group-hover/link:text-white transition-all duration-300 group-hover/link:translate-x-1">
+                    <span>Read Article</span>
+                    <span className="w-7 h-7 rounded-full bg-[#E5F5FB] flex items-center justify-center text-[#00A8CC] group-hover/link:bg-[#00A8CC] group-hover/link:text-white transition-all duration-300 group-hover/link:translate-x-1">
                       <ArrowRight size={14} />
                     </span>
                   </Link>
                 </div>
               </div>
-
-              {/* Bottom Gradient Line on Hover (expands from left) */}
-              <div className="h-1 w-full bg-[#064268] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
             </article>
           ))}
         </div>
