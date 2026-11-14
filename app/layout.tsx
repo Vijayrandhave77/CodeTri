@@ -126,6 +126,15 @@ export default function RootLayout({
         "image": "https://www.kodetri.com/sublogo.webp",
         "telephone": "+918817854361",
         "priceRange": "₹₹",
+        "description": "Top-rated website development, custom software, and mobile application development company based in Indore, Madhya Pradesh.",
+        "areaServed": [
+          "Indore",
+          "Madhya Pradesh",
+          "India",
+          "United States",
+          "United Arab Emirates",
+          "United Kingdom"
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Indore",

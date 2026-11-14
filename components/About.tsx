@@ -82,15 +82,14 @@ const About = () => {
             {/* Paragraphs */}
             <div className="space-y-4 mb-7 text-[#5A6E85] text-sm sm:text-base leading-relaxed">
               <p>
-                Kodetri Technologies is a digital solutions company focused on
-                building innovative and reliable products. We combine creative
-                thinking with practical engineering to help businesses move
-                forward with confidence.
+                Headquartered in Indore, Kodetri Technologies is a premier IT and website
+                development company focused on engineering scalable, high-performance digital products.
+                We combine creative design with robust full-stack engineering to empower businesses in Indore,
+                across India, and globally.
               </p>
               <p>
-                From the first sketch to the final launch, we work as an
-                extension of your team — keeping every decision connected to the
-                bigger picture.
+                From the first discovery sprint to final cloud deployment, our dedicated team works as an
+                extension of your business — delivering modern web architectures, zero-bloat code, and measurable growth.
               </p>
             </div>
 

@@ -34,18 +34,17 @@ export default function HeroSection() {
 
             {/* Stable High-Impact Headline (Zero Layout Shift on Reload) */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#064268] tracking-tight leading-[1.14]">
-              We Build High-Speed <br />
+              Website Development <br />
               <span className="bg-gradient-to-r from-[#0D6EFD] via-[#0099FF] to-[#00D2D3] bg-clip-text text-transparent">
-                Web &amp; Mobile Applications
+                Company in Indore
               </span>{" "}
               <br />
-              That Drive Real Growth.
+              That Drives Real Growth.
             </h1>
 
             {/* Subheading */}
             <p className="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed font-normal">
-              We engineer scalable digital platforms, modern cloud architectures, and user-centric
-              interfaces with clean code, dedicated sprints, and guaranteed post-launch stability.
+              Kodetri Technologies builds high-speed websites, custom web applications, and mobile apps in Indore. We engineer scalable digital platforms with clean code, dedicated agile sprints, and guaranteed post-launch stability.
             </p>
 
             {/* Interactive Buttons */}
