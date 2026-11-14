@@ -2,10 +2,10 @@ import React from "react";
 
 const BlogSkeleton = () => {
   return (
-    <section className="p-5 pb-10">
+    <section className="p-5 pb-10" aria-hidden="true">
       <div className="package-heading text-center mb-16 px-4">
-        <h2 className="package-title-heading shimmer h-10 w-2/3 mx-auto rounded-lg mb-4"></h2>
-        <p className="package-desc-heading shimmer h-16 w-full max-w-2xl mx-auto rounded-lg"></p>
+        <div className="package-title-heading shimmer h-10 w-2/3 mx-auto rounded-lg mb-4"></div>
+        <div className="package-desc-heading shimmer h-16 w-full max-w-2xl mx-auto rounded-lg"></div>
         <span className="package-heading-line mx-auto"></span>
       </div>
 

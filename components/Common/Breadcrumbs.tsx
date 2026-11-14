@@ -6,9 +6,17 @@ import { ChevronRight, Home } from "lucide-react";
 
 const Breadcrumbs = () => {
   const pathname = usePathname();
-  const pathParts = pathname.split("/").filter((part) => part !== "");
+  const cleanPath = (pathname || "").replace(/\/index$/, "");
+  const pathParts = cleanPath.split("/").filter((part) => part !== "" && part !== "index");
 
-  if (pathParts.length === 0 || pathname.startsWith("/admin")) return null;
+  if (
+    pathParts.length === 0 ||
+    pathname === "/" ||
+    pathname === "/index" ||
+    pathname.startsWith("/admin")
+  ) {
+    return null;
+  }
 
   const breadcrumbListSchema = {
     "@context": "https://schema.org",
