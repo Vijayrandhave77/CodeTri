@@ -134,6 +134,7 @@ export default function AboutPage() {
 
       {/* 1. Header Banner */}
       <CommonBanner
+        tag="ABOUT KODETRI"
         title="Engineering Reliable Software for Indore & Global Businesses"
         imageUrl="/img/banner.webp"
         height="min-h-[220px] md:min-h-[260px]"

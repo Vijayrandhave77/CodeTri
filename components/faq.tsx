@@ -62,13 +62,7 @@ export default function Faq() {
   }, []);
 
   return (
-    <section className="relative bg-white py-16 sm:py-20 lg:py-24 overflow-hidden">
-      {/* Soft light-cyan decorative circle on the left background */}
-      <div
-        className="absolute -left-32 sm:-left-24 lg:-left-20 top-1/2 -translate-y-1/2 w-[420px] sm:w-[560px] lg:w-[650px] h-[420px] sm:h-[560px] lg:h-[650px] rounded-full bg-[#E5F5FB] pointer-events-none -z-0"
-        aria-hidden="true"
-      />
-
+    <section className="relative bg-white py-16 sm:py-20 lg:pb-24 overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-20 items-start">
           {/* Left Column: Heading, Subtitle & CTA */}
@@ -129,20 +123,18 @@ export default function Faq() {
                       <span className="shrink-0 text-[#00A8CC]">
                         <FiPlus
                           size={20}
-                          className={`transition-transform duration-300 ${
-                            isOpen ? "rotate-45" : "rotate-0"
-                          }`}
+                          className={`transition-transform duration-300 ${isOpen ? "rotate-45" : "rotate-0"
+                            }`}
                           style={{ strokeWidth: 2.3 }}
                         />
                       </span>
                     </button>
 
                     <div
-                      className={`grid transition-all duration-300 ease-in-out ${
-                        isOpen
-                          ? "grid-rows-[1fr] opacity-100 mt-3 sm:mt-4"
-                          : "grid-rows-[0fr] opacity-0 mt-0"
-                      }`}
+                      className={`grid transition-all duration-300 ease-in-out ${isOpen
+                        ? "grid-rows-[1fr] opacity-100 mt-3 sm:mt-4"
+                        : "grid-rows-[0fr] opacity-0 mt-0"
+                        }`}
                     >
                       <div className="overflow-hidden">
                         <p className="text-sm sm:text-[15px] text-[#64748B] leading-relaxed pr-6">

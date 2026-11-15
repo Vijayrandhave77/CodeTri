@@ -14,11 +14,11 @@ const About = () => {
             className="lg:col-span-6 w-full flex justify-center lg:justify-start"
           >
             <div className="relative w-full max-w-[490px] sm:max-w-[530px] pb-4 sm:pb-6 select-none">
-              {/* Top-Left Image: Custom Photorealistic Software Engineering Team */}
-              <div className="w-[80%] sm:w-[78%] aspect-[16/11] rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_20px_45px_rgba(11,37,69,0.14)] relative z-0">
+              {/* Top-Left Image: Kodetri Collaborative Sprint & Innovation */}
+              <div className="w-[82%] sm:w-[80%] aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_20px_45px_rgba(11,37,69,0.14)] relative z-0">
                 <Image
-                  src="/img/about_team_custom.jpg"
-                  alt="Kodetri Technologies software engineering and product team"
+                  src="/img/about_tech_sprint.jpg"
+                  alt="Kodetri Technologies collaborative agile sprint and innovative digital development team"
                   fill
                   sizes="(max-width: 768px) 80vw, 420px"
                   className="object-cover transition-transform duration-500 hover:scale-105"
@@ -27,7 +27,7 @@ const About = () => {
               </div>
 
               {/* Floating Badge 1 (Top-Right): Built together */}
-              <div className="absolute right-0 sm:right-1 top-8 sm:top-10 z-20 bg-white rounded-2xl px-5 py-3.5 sm:px-6 sm:py-4 shadow-[0_16px_35px_rgba(11,37,69,0.12)] border border-slate-100/90 transition-transform duration-300 hover:-translate-y-1">
+              <div className="absolute right-0 sm:right-1 top-6 sm:top-8 z-20 bg-white rounded-2xl px-5 py-3.5 sm:px-6 sm:py-4 shadow-[0_16px_35px_rgba(11,37,69,0.12)] border border-slate-100/90 transition-transform duration-300 hover:-translate-y-1">
                 <h4 className="text-[#0284c7] font-bold text-base sm:text-lg leading-tight tracking-tight">
                   Built together
                 </h4>
@@ -36,11 +36,11 @@ const About = () => {
                 </p>
               </div>
 
-              {/* Bottom-Right Image: Custom Photorealistic Agile Sprint Workshop with Crisp White Border */}
-              <div className="w-[74%] sm:w-[72%] aspect-[16/11] rounded-2xl sm:rounded-3xl overflow-hidden border-[5px] sm:border-[7px] border-white shadow-[0_25px_50px_rgba(11,37,69,0.2)] -mt-16 sm:-mt-20 ml-auto relative z-10">
+              {/* Bottom-Right Image: Kodetri Full-Stack Engineering Team & Digital Solutions */}
+              <div className="w-[76%] sm:w-[74%] aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden border-[5px] sm:border-[7px] border-white shadow-[0_25px_50px_rgba(11,37,69,0.2)] -mt-14 sm:-mt-16 ml-auto relative z-10">
                 <Image
-                  src="/img/about_sprint_custom.jpg"
-                  alt="Kodetri Technologies digital sprint planning workshop"
+                  src="/img/about_solutions_team.jpg"
+                  alt="Kodetri Technologies software engineering team innovating digital solutions together"
                   fill
                   sizes="(max-width: 768px) 75vw, 380px"
                   className="object-cover transition-transform duration-500 hover:scale-105"

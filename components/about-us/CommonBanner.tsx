@@ -2,6 +2,7 @@ import React from 'react';
 
 interface CommonBannerProps {
   title: string;
+  tag?: string;
   imageUrl?: string;
   lineColor?: string;
   subtitle?: string;
@@ -11,13 +12,13 @@ interface CommonBannerProps {
 
 const CommonBanner = ({
   title,
+  tag,
   imageUrl = "/img/banner.webp",
-  lineColor = "border-[#064268]",
+  lineColor = "border-[#00A8CC]",
   subtitle = "",
   height,
   headingLevel = "h1",
 }: CommonBannerProps) => {
-  // If height is not provided or uses the legacy excessive 400px/450px values, use a modern compact height
   const resolvedHeight = (!height || height === "h-[400px]" || height === "h-[450px]")
     ? "min-h-[220px] md:min-h-[260px]"
     : height;
@@ -36,12 +37,20 @@ const CommonBanner = ({
 
       <div className="container mx-auto px-6 md:px-10 relative z-10">
         <div data-aos="fade-up" className="max-w-xl md:max-w-2xl">
-          <HeadingTag className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 mb-3">
+          {tag && (
+            <div className="flex items-center gap-2 mb-2.5">
+              <span className="w-5 h-[2px] bg-[#00A8CC] inline-block" />
+              <span className="text-[#00A8CC] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
+                {tag}
+              </span>
+            </div>
+          )}
+          <HeadingTag className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#033a69] mb-3 tracking-tight">
             {title}
           </HeadingTag>
-          <div className={`banner-border w-20 md:w-24 border-t-4 ${lineColor}`} />
+          {!tag && <div className={`banner-border w-20 md:w-24 border-t-4 ${lineColor}`} />}
           {subtitle && (
-            <p className="mt-3 md:mt-4 text-gray-600 text-sm md:text-base leading-relaxed">
+            <p className="mt-3 text-[#5A6E85] text-sm md:text-base leading-relaxed">
               {subtitle}
             </p>
           )}

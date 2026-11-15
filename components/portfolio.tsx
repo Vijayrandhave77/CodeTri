@@ -123,7 +123,7 @@ export default async function Portfolio() {
   const projects = await fetchPortfolios();
 
   return (
-    <section className="py-14 lg:py-20 bg-[#FAFCFE]">
+    <section className="py-14 lg:pb-20 bg-[#FAFCFE]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div
