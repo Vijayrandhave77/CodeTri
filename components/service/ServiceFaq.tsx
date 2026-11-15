@@ -69,10 +69,10 @@ export default function ServiceFaq() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A8CC] hover:text-[#033a69] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#033a69] hover:bg-[#071D37] text-white text-xs sm:text-sm font-semibold rounded-full transition-all duration-200 shadow-2xs group"
               >
-                <span>Ask our team directly</span>
-                <FiArrowUpRight size={14} />
+                <span>Ask Our Team Directly</span>
+                <FiArrowUpRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>
