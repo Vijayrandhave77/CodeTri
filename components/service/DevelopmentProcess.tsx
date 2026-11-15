@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Search, PenTool, Code, Rocket, ArrowRight } from "lucide-react";
+import { FiArrowUpRight } from "react-icons/fi";
 
 const processSteps = [
   {
@@ -163,6 +165,17 @@ export default function DevelopmentProcess() {
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             <span>Zero-Downtime Deployments</span>
           </div>
+        </div>
+
+        {/* Section Action Button */}
+        <div data-aos="fade-up" className="mt-10 text-center">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#033a69] hover:bg-[#071D37] text-white text-xs sm:text-sm font-semibold rounded-full transition-all duration-200 shadow-sm hover:shadow group"
+          >
+            <span>Plan Your Project Sprints</span>
+            <FiArrowUpRight className="text-base transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
       </div>
     </section>

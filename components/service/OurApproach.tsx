@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Compass, Calendar, Terminal, Users, CheckCircle } from "lucide-react";
 
 const approachStages = [
@@ -206,6 +207,20 @@ export default function OurApproach() {
                 <span className="text-[#00A8CC] font-bold">
                   {approachStages[activeStage].deliverable}
                 </span>
+              </div>
+
+              {/* Action Button */}
+              <div className="mt-7 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <span className="text-xs text-slate-300">
+                  Ready to align your project requirements with our engineering team?
+                </span>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#00A8CC] hover:bg-[#0297b8] text-white text-xs sm:text-sm font-bold rounded-full transition-all duration-200 shadow-md hover:shadow-lg shrink-0 group"
+                >
+                  <span>Start Discovery Phase</span>
+                  <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
               </div>
             </div>
           </div>

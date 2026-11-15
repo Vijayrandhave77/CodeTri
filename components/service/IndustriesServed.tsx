@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   HeartPulse,
   ShoppingBag,
@@ -14,6 +15,7 @@ import {
 const industries = [
   {
     name: "Healthcare",
+    href: "/contact",
     icon: HeartPulse,
     pills: ["Telemedicine", "Patient Portals", "HIPAA Ready"],
     // Unique hover styles
@@ -26,6 +28,7 @@ const industries = [
   },
   {
     name: "E-commerce & Retail",
+    href: "/wordpress-development",
     icon: ShoppingBag,
     pills: ["D2C Storefronts", "WooCommerce", "Payment Gateways"],
     hoverClasses:
@@ -37,6 +40,7 @@ const industries = [
   },
   {
     name: "Education",
+    href: "/dynamic-website",
     icon: GraduationCap,
     pills: ["Custom LMS", "Student Portals", "Virtual Classrooms"],
     hoverClasses:
@@ -48,6 +52,7 @@ const industries = [
   },
   {
     name: "Real Estate",
+    href: "/website-development-company-in-indore",
     icon: Building2,
     pills: ["Property Portals", "Broker CRM", "Lead Routing"],
     hoverClasses:
@@ -59,6 +64,7 @@ const industries = [
   },
   {
     name: "Food & Hospitality",
+    href: "/mobile-app",
     icon: UtensilsCrossed,
     pills: ["Online Ordering", "Table Booking", "POS Integration"],
     hoverClasses:
@@ -70,6 +76,7 @@ const industries = [
   },
   {
     name: "Finance & Professional",
+    href: "/contact",
     icon: Landmark,
     pills: ["Client Dashboards", "Data Encryption", "Billing Systems"],
     hoverClasses:
@@ -110,11 +117,12 @@ export default function IndustriesServed() {
             const Icon = ind.icon;
 
             return (
-              <div
+              <Link
                 key={ind.name}
+                href={ind.href}
                 data-aos="fade-up"
                 data-aos-delay={idx * 60}
-                className={`group relative bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 transition-all duration-300 shadow-[0_4px_18px_rgba(3,58,105,0.03)] cursor-pointer overflow-hidden ${ind.hoverClasses}`}
+                className={`group relative bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 transition-all duration-300 shadow-[0_4px_18px_rgba(3,58,105,0.03)] cursor-pointer overflow-hidden block ${ind.hoverClasses}`}
               >
                 {/* Subtle Background Accent Gradient on Hover */}
                 <div
@@ -153,9 +161,20 @@ export default function IndustriesServed() {
                     ))}
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
+        </div>
+
+        {/* Custom Industry Requirement CTA Button */}
+        <div data-aos="fade-up" className="mt-12 text-center">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#033a69] hover:bg-[#071D37] text-white text-xs sm:text-sm font-semibold rounded-full transition-all duration-200 shadow-sm hover:shadow group"
+          >
+            <span>Request Custom Industry Solution</span>
+            <ArrowUpRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
       </div>
     </section>

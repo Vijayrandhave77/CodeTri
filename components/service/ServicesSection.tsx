@@ -19,7 +19,6 @@ interface ServiceItem {
   subServices: string[];
   icon: React.ComponentType<{ size?: number; className?: string; strokeWidth?: number }>;
   href: string;
-  badge?: string;
   glowColor: string;
 }
 
@@ -31,7 +30,6 @@ const coreServices: ServiceItem[] = [
     subServices: ["Business Websites", "Web Applications", "Responsive Sites"],
     icon: Globe,
     href: "/website-development-company-in-indore",
-    badge: "Core",
     glowColor: "group-hover:shadow-[0_20px_45px_rgba(0,168,204,0.15)]",
   },
   {
@@ -59,7 +57,6 @@ const coreServices: ServiceItem[] = [
     subServices: ["WordPress Themes", "WooCommerce", "Online Stores"],
     icon: ShoppingBag,
     href: "/wordpress-development",
-    badge: "Popular",
     glowColor: "group-hover:shadow-[0_20px_45px_rgba(11,37,69,0.15)]",
   },
   {
@@ -78,7 +75,6 @@ const coreServices: ServiceItem[] = [
     subServices: ["AI Features", "Smart Chatbots", "Automation"],
     icon: Sparkles,
     href: "/contact",
-    badge: "Next-Gen",
     glowColor: "group-hover:shadow-[0_20px_45px_rgba(0,168,204,0.18)]",
   },
 ];
@@ -126,16 +122,9 @@ export default function ServicesSection() {
                       <Icon size={24} strokeWidth={2.2} />
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      {service.badge && (
-                        <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#b0e0e9]/40 text-[#033a69] border border-[#033a69]/10 group-hover:bg-[#00A8CC]/15 group-hover:border-[#00A8CC]/30 transition-colors">
-                          {service.badge}
-                        </span>
-                      )}
-                      <span className="text-xl font-black text-slate-300 group-hover:text-[#00A8CC] transition-all duration-300 font-mono group-hover:scale-110 inline-block">
-                        {service.number}
-                      </span>
-                    </div>
+                    <span className="text-xl font-black text-slate-300 group-hover:text-[#00A8CC] transition-all duration-300 font-mono group-hover:scale-110 inline-block">
+                      {service.number}
+                    </span>
                   </div>
 
                   {/* Title */}

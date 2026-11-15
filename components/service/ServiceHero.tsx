@@ -42,10 +42,7 @@ export default function ServiceHero() {
             {/* Main Heading */}
             <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-[#033a69] tracking-tight leading-[1.12] mb-6">
               Digital Solutions That Move Your Business{" "}
-              <span className="text-[#00A8CC] relative inline-block">
-                Forward
-                <span className="absolute bottom-1 left-0 w-full h-[3px] bg-[#b0e0e9] rounded-full -z-10" />
-              </span>
+              <span className="text-[#00A8CC]">Forward</span>
             </h1>
 
             {/* Description */}
