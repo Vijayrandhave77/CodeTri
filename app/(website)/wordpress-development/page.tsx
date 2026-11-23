@@ -1,52 +1,54 @@
-import CommonBanner from "@/components/about-us/CommonBanner";
-import WordpressFaq from "@/components/services/wordpress/WordpressFaq";
-import Wordpressdevelopment from "@/components/services/wordpress/Wordpressdevelopment";
-import Wordpressdevelopmentservice from "@/components/services/wordpress/Wordpressdevelopmentservice";
-import Wordpressdevelopmentwebsite from "@/components/services/wordpress/Wordpressdevelopmentwebsite";
-import Wordpresspricing from "@/components/services/wordpress/Wordpresspricing";
 import { Metadata } from "next";
+import WordpressHero from "@/components/services/wordpress/WordpressHero";
+import WordpressSpeedBattle from "@/components/services/wordpress/WordpressSpeedBattle";
+import WordpressFeatureRows from "@/components/services/wordpress/WordpressFeatureRows";
+import WordpressWhyChoose from "@/components/services/wordpress/WordpressWhyChoose";
+import WordpressPackages from "@/components/services/wordpress/WordpressPackages";
+import WordpressFaqCta from "@/components/services/wordpress/WordpressFaqCta";
 
 export const metadata: Metadata = {
-  title: "WordPress Development Services | Kodetri Technologies",
-  description: "Scalable, secure, and SEO-friendly WordPress development solutions. From custom themes to complex e-commerce integrations.",
+  title: "Custom WordPress Development & WooCommerce Engineering | Kodetri Technologies",
+  description:
+    "Bespoke zero-bloat WordPress theme development, custom Gutenberg blocks, headless architectures, and scalable WooCommerce e-commerce stores optimized for sub-second page speed.",
   alternates: {
     canonical: "/wordpress-development",
+  },
+  openGraph: {
+    title: "Custom WordPress & WooCommerce Development | Kodetri Technologies",
+    description:
+      "Enterprise WordPress development without the bloat. Custom themes, Gutenberg blocks, and high-conversion WooCommerce stores.",
+    url: "https://www.kodetri.com/wordpress-development",
   },
 };
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "WordPress Website Development",
-  "description": "Professional custom WordPress development, bespoke theme design, WooCommerce integrations, and high-security CMS solutions.",
-  "provider": {
+  serviceType: "WordPress Website Development",
+  provider: {
     "@type": "Organization",
-    "name": "Kodetri Technologies",
-    "url": "https://www.kodetri.com"
+    name: "Kodetri Technologies",
+    url: "https://www.kodetri.com",
+    logo: "https://www.kodetri.com/sublogo.webp",
   },
-  "areaServed": ["IN", "US", "AE", "GB"]
+  areaServed: ["IN", "US", "AE", "GB"],
+  description:
+    "Professional custom WordPress development, bespoke theme design, custom Gutenberg blocks, WooCommerce integrations, and high-security CMS solutions.",
 };
 
-export default function page() {
+export default function WordpressDevelopmentPage() {
   return (
-    <div>
+    <main className="min-h-screen bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <CommonBanner 
-        title="WordPress Development" 
-        imageUrl="/img/banner.webp" 
-        lineColor="border-green-500"
-        height="h-[400px]"
-        subtitle="We are dedicated to providing the best WordPress development services with our professional team."
-      />
-      <Wordpressdevelopment />
-      <Wordpressdevelopmentservice />
-      <Wordpressdevelopmentwebsite />
-      <Wordpresspricing />
-      <WordpressFaq />
-    </div>
+      <WordpressHero />
+      <WordpressSpeedBattle />
+      <WordpressFeatureRows />
+      <WordpressWhyChoose />
+      <WordpressPackages />
+      <WordpressFaqCta />
+    </main>
   );
 }
-

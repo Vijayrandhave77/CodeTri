@@ -1,48 +1,54 @@
-import CommonBanner from "@/components/about-us/CommonBanner";
-import Faq from "@/components/services/faq";
-import Logodesigncompany from "@/components/services/logo-and-graphic-design/Logodesigncompany";
-import LogoGetInTouch from "@/components/services/logo-and-graphic-design/Logodesigngetintouch";
-import LogoDesignPortfolio from "@/components/services/logo-and-graphic-design/logodesignportfolio";
-import Logodesignpricing from "@/components/services/logo-and-graphic-design/Logodesignpricing";
-import Logodesignservice from "@/components/services/logo-and-graphic-design/Logodesignservice";
-import WhyChooseForDesign from "@/components/services/logo-and-graphic-design/Whychoosefordesign";
-import Whychooseforlogodesign from "@/components/services/logo-and-graphic-design/Whychooseforlogodesign";
 import { Metadata } from "next";
+import UiUxHero from "@/components/services/ui-ux/UiUxHero";
+import UiUxDoubleDiamond from "@/components/services/ui-ux/UiUxDoubleDiamond";
+import UiUxDesignSystemShowcase from "@/components/services/ui-ux/UiUxDesignSystemShowcase";
+import UiUxSolutions from "@/components/services/ui-ux/UiUxSolutions";
+import UiUxPricing from "@/components/services/ui-ux/UiUxPricing";
+import UiUxFaqCta from "@/components/services/ui-ux/UiUxFaqCta";
 
 export const metadata: Metadata = {
-  title: "Logo & UI/UX Graphic Design Services | Kodetri Technologies",
-  description: "Elevate your brand with custom logo design, comprehensive brand identity, and intuitive UI/UX design crafted by Kodetri Technologies.",
+  title: "UI/UX Design Studio & Product Interface Architecture | Kodetri Technologies",
+  description:
+    "Human-centered UI/UX design, interactive Figma prototypes, componentized design systems with tokens, and high-conversion web & mobile product interfaces.",
   alternates: {
     canonical: "/logo-&-graphic-design",
   },
   openGraph: {
-    title: "Logo & Graphic Design Services | Kodetri Technologies",
-    description: "Elevate your brand with custom logo design, comprehensive brand identity, and intuitive UI/UX design crafted by Kodetri Technologies.",
+    title: "UI/UX Design & Digital Product Design | Kodetri Technologies",
+    description:
+      "Transform complex user journeys into high-converting web and mobile experiences with Kodetri's senior UI/UX design team.",
     url: "https://www.kodetri.com/logo-&-graphic-design",
   },
 };
 
-export default function page() {
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "UI/UX Design & Product Architecture",
+  provider: {
+    "@type": "Organization",
+    name: "Kodetri Technologies",
+    url: "https://www.kodetri.com",
+    logo: "https://www.kodetri.com/sublogo.webp",
+  },
+  areaServed: ["IN", "US", "AE", "GB"],
+  description:
+    "End-to-end UI/UX product design, mobile app interfaces, SaaS web application dashboards, design systems with tokens, and corporate branding.",
+};
+
+export default function UiUxDesignPage() {
   return (
-    <div>
-      <CommonBanner
-        title="Logo And Graphic Design"
-        imageUrl="/img/banner.webp"
-        lineColor="border-green-500"
-        height="h-[400px]"
-        subtitle=" We are dedicated to providing the best service with our professional team."
+    <main className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-
-      <Logodesigncompany />
-      <WhyChooseForDesign />
-
-      <Logodesignpricing />
-      <LogoDesignPortfolio />
-      <Whychooseforlogodesign />
-      <Logodesignservice />
-      <Faq />
-      <LogoGetInTouch />
-
-    </div>
+      <UiUxHero />
+      <UiUxDoubleDiamond />
+      <UiUxDesignSystemShowcase />
+      <UiUxSolutions />
+      <UiUxPricing />
+      <UiUxFaqCta />
+    </main>
   );
 }
