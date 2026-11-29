@@ -148,7 +148,7 @@ const RefundPolicy = () => {
               </p>
               <ul className="list-disc pl-5 space-y-2 text-gray-600">
                 <li>Once project milestones, wireframes, or source code deliverables have been reviewed and approved by the client.</li>
-                <li>Payments made for technical discovery, consultation hours, domain registrations, third-party server hosting, or API licenses already purchased.</li>
+                <li>Payments made for technical discovery, consultation hours, domain registrations, third-party cloud infrastructure, or API licenses already purchased.</li>
                 <li>Project delays resulting from lack of feedback, delayed asset delivery, or inactivity from the client side.</li>
                 <li>Change of mind, business redirection, or internal decisions made after work has commenced.</li>
               </ul>

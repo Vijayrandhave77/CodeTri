@@ -8,7 +8,6 @@ const Wordpresspricing = () => {
     const featureRows = [
       ["Number of Pages", "5", "7–10", "Blog + Pages", "Products", "As Required"],
       ["Domain (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
-      ["Hosting (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
       ["Responsive Design", "✔", "✔", "✔", "✔", "✔"],
       ["Theme Type", "Basic", "Premium", "Premium", "WooCommerce", "Custom"],
       ["Contact Form", "✔", "✔", "✔", "✔", "✔"],
@@ -80,7 +79,6 @@ const Wordpresspricing = () => {
                 {[
                   ["Number of Pages", "5", "7–10", "Blog + Pages", "Products", "As Required"],
                   ["Domain (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
-                  ["Hosting (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
                   ["Responsive Design", "✔", "✔", "✔", "✔", "✔"],
                   ["Theme Type", "Basic", "Premium", "Premium", "WooCommerce", "Custom"],
                   ["Contact Form", "✔", "✔", "✔", "✔", "✔"],

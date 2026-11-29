@@ -3,10 +3,10 @@ import React from "react";
 
 export default function AppDevelopmentPricing() {
   const plans = [
-    { title: "Static", costInr: "5,999", costUsd: "79", perks: ["1-2 Screens", "Basic UI/UX", "No Backend", "WhatsApp Integration", "Domain & Hosting (Billed Separately)"] },
-    { title: "Standard", costInr: "34,999", costUsd: "429", perks: ["Up to 10 Screens", "User Login", "Admin Dashboard", "Push Notifications", "Domain & Hosting (Billed Separately)"], highlight: true },
-    { title: "Ecommerce", costInr: "79,999", costUsd: "949", perks: ["Unlimited Products", "Payment Gateway", "Order Management", "Inventory Sync", "Domain & Hosting (Billed Separately)"] },
-    { title: "Custom", costInr: "Ask Us", costUsd: "", perks: ["AI/ML Features", "Bespoke Architecture", "Multi-Platform", "Dedicated Support", "Domain & Hosting (Billed Separately)"] }
+    { title: "Static", costInr: "5,999", costUsd: "79", perks: ["1-2 Screens", "Basic UI/UX", "No Backend", "WhatsApp Integration"] },
+    { title: "Standard", costInr: "34,999", costUsd: "429", perks: ["Up to 10 Screens", "User Login", "Admin Dashboard", "Push Notifications"], highlight: true },
+    { title: "Ecommerce", costInr: "79,999", costUsd: "949", perks: ["Unlimited Products", "Payment Gateway", "Order Management", "Inventory Sync"] },
+    { title: "Custom", costInr: "Ask Us", costUsd: "", perks: ["AI/ML Features", "Bespoke Architecture", "Multi-Platform", "Dedicated Support"] }
   ];
 
   const handleGetQuote = (plan: any) => {

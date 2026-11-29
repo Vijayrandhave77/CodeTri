@@ -145,7 +145,7 @@ const technologies: TechItem[] = [
     description: "Scalable cloud infrastructure (S3, EC2, Lambda) configured for 99.9% uptime.",
     icon: SiAmazonwebservices,
     iconColor: "#FF9900",
-    badge: "Cloud Hosting",
+    badge: "Cloud Infrastructure",
   },
   {
     name: "Docker",

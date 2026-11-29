@@ -210,8 +210,8 @@ const TermsAndConditions = () => {
               <p>
                 Payment milestones, terms, and invoice schedules are explicitly communicated and
                 agreed upon prior to project commencement. Failure to fulfill payments as per the
-                agreed schedule may result in the temporary suspension of active development,
-                hosting, or support services.
+                agreed schedule may result in the temporary suspension of active development or
+                support services.
               </p>
             </div>
 

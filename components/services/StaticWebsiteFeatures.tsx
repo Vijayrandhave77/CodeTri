@@ -37,7 +37,7 @@ const features = [
   },
   {
     title: "Cost-Effective",
-    desc: "Affordable development and low hosting costs make it a budget-friendly solution.",
+    desc: "Affordable development and minimal maintenance costs make it a budget-friendly solution.",
     icon: Wallet
   }
 ];
