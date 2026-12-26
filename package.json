@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node init && next dev --webpack",
     "dev:turbo": "node init && next dev --turbopack",
-    "build": "node init && next build",
+    "build": "node init && next build --webpack",
     "start": "node init && next start",
     "lint": "next lint"
   },
