@@ -23,6 +23,8 @@ import re
 from pathlib import Path
 from datetime import datetime
 
+import utils.transport
+import utils.session
 # Fix Windows console encoding
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
