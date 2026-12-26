@@ -44,12 +44,24 @@ const Breadcrumbs = () => {
     ],
   };
 
+  const hasInlineBreadcrumbSchema =
+    pathname.startsWith("/about") ||
+    pathname.startsWith("/blog") ||
+    pathname.startsWith("/news") ||
+    pathname.startsWith("/case-studies") ||
+    pathname.startsWith("/portfolio") ||
+    pathname.startsWith("/privacy-policy") ||
+    pathname.startsWith("/terms-&-condition") ||
+    pathname.startsWith("/refund-&-return-policy");
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbListSchema) }}
-      />
+      {!hasInlineBreadcrumbSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbListSchema) }}
+        />
+      )}
       <nav aria-label="Breadcrumb" className="bg-[#f8faf9] py-3 px-6 border-b border-gray-100">
         <ol className="flex items-center space-x-2 text-sm text-gray-500 max-w-7xl mx-auto">
           <li className="flex items-center">

@@ -8,9 +8,9 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Client Case Studies & Success Stories | Kodetri Technologies Indore, India",
+  title: "Client Case Studies & Success Stories",
   description:
-    "Explore our in-depth client case studies and digital transformation stories. See how Kodetri Technologies builds high-ROI custom software, enterprise web platforms, and mobile apps.",
+    "Explore real client case studies showing how Kodetri Technologies builds high-ROI custom software, enterprise web platforms, and mobile apps.",
   keywords: [
     "Kodetri Case Studies",
     "Software Development Case Studies",

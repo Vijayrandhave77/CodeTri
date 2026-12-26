@@ -5,7 +5,7 @@ import dbConnect from "@/utils/lib/dbConnect";
 import Blog from "@/models/Blog";
 
 export const metadata: Metadata = {
-  title: "Latest News & Company Announcements | Kodetri Technologies Indore, India",
+  title: "Latest News & Announcements",
   description:
     "Stay updated with official news, technology announcements, company milestones, and strategic developments from Kodetri Technologies.",
   keywords: [

@@ -7,7 +7,7 @@ import Faq from "@/models/Faq";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Kodetri Technologies",
+  title: "Frequently Asked Questions",
   description: "Find clear answers to questions about our custom web development, mobile apps, UI/UX design, cloud solutions, and collaboration process.",
   alternates: {
     canonical: "/faqs",
@@ -16,6 +16,16 @@ export const metadata: Metadata = {
     title: "Frequently Asked Questions | Kodetri Technologies",
     description: "Find clear answers to questions about our custom web development, mobile apps, UI/UX design, cloud solutions, and collaboration process.",
     url: "https://www.kodetri.com/faqs",
+    siteName: "Kodetri Technologies",
+    type: "website",
+    images: ["/sublogo.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Frequently Asked Questions | Kodetri Technologies",
+    description: "Answers about our web development, mobile apps, UI/UX design, and delivery process.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 

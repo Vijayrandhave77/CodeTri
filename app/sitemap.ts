@@ -3,6 +3,8 @@ import dbConnect from '@/utils/lib/dbConnect';
 import Blog from '@/models/Blog';
 import CaseStudy from '@/models/CaseStudy';
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://www.kodetri.com';
     const currentDate = new Date();
@@ -30,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
 
     const staticSitemap = staticRoutes.map((item) => ({
-        url: `${baseUrl}${item.route}`.replace(/&/g, '&amp;'),
+        url: `${baseUrl}${item.route}`,
         lastModified: currentDate,
         changeFrequency: item.changeFrequency,
         priority: item.priority,
@@ -43,14 +45,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         await dbConnect();
 
         const [blogItems, caseStudyItems] = await Promise.all([
-            Blog.find({ deletedAt: null }).select('slug type updatedAt').lean(),
+            Blog.find({ deletedAt: null, status: { $ne: 'draft' } }).select('slug type updatedAt').lean(),
             CaseStudy.find({ deletedAt: null }).select('slug updatedAt').lean(),
         ]);
 
         dynamicBlogs = blogItems
             .filter((item: any) => item.slug)
             .map((item: any) => ({
-                url: `${baseUrl}/${item.type === 'news' ? 'news' : 'blog'}/${item.slug}`.replace(/&/g, '&amp;'),
+                url: `${baseUrl}/${item.type === 'news' ? 'news' : 'blog'}/${item.slug}`,
                 lastModified: item.updatedAt || currentDate,
                 changeFrequency: 'monthly' as const,
                 priority: 0.7,
@@ -59,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         dynamicCaseStudies = caseStudyItems
             .filter((item: any) => item.slug)
             .map((item: any) => ({
-                url: `${baseUrl}/case-studies/${item.slug}`.replace(/&/g, '&amp;'),
+                url: `${baseUrl}/case-studies/${item.slug}`,
                 lastModified: item.updatedAt || currentDate,
                 changeFrequency: 'monthly' as const,
                 priority: 0.7,

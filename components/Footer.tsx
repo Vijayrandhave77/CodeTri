@@ -273,16 +273,17 @@ const Footer = () => {
             >
               Refund Policy
             </Link>
-            <a
-              href="#"
-              className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#00A8CC] hover:bg-[#00A8CC] hover:text-white transition-all duration-300 group"
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#00A8CC] hover:bg-[#00A8CC] hover:text-white transition-all duration-300 group cursor-pointer"
               aria-label="Back to top"
             >
               <FiArrowUpRight
                 size={16}
                 className="group-hover:rotate-45 transition-transform"
               />
-            </a>
+            </button>
           </div>
         </div>
       </div>

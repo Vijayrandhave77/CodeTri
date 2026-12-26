@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 
 interface CommonBannerProps {
   title: string;
@@ -27,11 +28,14 @@ const CommonBanner = ({
 
   return (
     <div className={`relative w-full ${resolvedHeight} overflow-hidden flex items-center pt-20 pb-6 md:pt-24 md:pb-8`}>
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-[position:right_top] md:bg-[position:right_center] bg-no-repeat"
-        style={{
-          backgroundImage: `url(${imageUrl})`,
-        }}
+      <Image
+        src={imageUrl}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="object-cover object-[right_top] md:object-right z-0 pointer-events-none select-none"
       />
       <div className="absolute inset-0 bg-white/70 md:hidden z-[1] pointer-events-none" />
 

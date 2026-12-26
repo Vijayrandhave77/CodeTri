@@ -5,9 +5,9 @@ import React from "react";
 import { FiMail, FiPhone, FiClock, FiMapPin, FiGlobe } from "react-icons/fi";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Kodetri Technologies Indore, India",
+  title: "Privacy Policy",
   description:
-    "Read the official privacy policy of Kodetri Technologies, an IT and web development company based in Indore, India. Learn how we collect, protect, and safeguard your data.",
+    "Read the privacy policy of Kodetri Technologies, an IT and web development company in Indore, to learn how we collect and safeguard your data.",
   keywords: [
     "Kodetri Technologies Privacy Policy",
     "Data Protection Policy IT Company",
@@ -112,9 +112,9 @@ const PrivacyPolicy = () => {
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           {/* Header with date badge */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-5 mb-8">
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#064268]">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#064268]">
               Privacy Policy
-            </h1>
+            </h2>
             <span className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
               <FiClock size={13} className="text-[#064268]" />
               Last Updated: November 1, 2026

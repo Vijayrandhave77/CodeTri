@@ -29,7 +29,7 @@ const calculateReadingTime = (content: string) => {
 const fetchData = async (slug: string) => {
   try {
     await dbConnect();
-    const newsItem = await Blog.findOne({ slug, deletedAt: null, type: "news" }).lean();
+    const newsItem = await Blog.findOne({ slug, deletedAt: null, type: "news", status: { $ne: "draft" } }).lean();
     return newsItem ? JSON.parse(JSON.stringify(newsItem)) : null;
   } catch (error) {
     return null;
@@ -39,7 +39,7 @@ const fetchData = async (slug: string) => {
 const fetchRecentNews = async (slug: string) => {
   try {
     await dbConnect();
-    const recent = await Blog.find({ slug: { $ne: slug }, deletedAt: null, type: "news" })
+    const recent = await Blog.find({ slug: { $ne: slug }, deletedAt: null, type: "news", status: { $ne: "draft" } })
       .sort({ createdAt: -1 })
       .limit(4)
       .lean();
@@ -59,7 +59,7 @@ export async function generateMetadata(
 
   if (!data) {
     return {
-      title: "News Not Found | Kodetri Technologies",
+      title: "News Not Found",
       description: "The requested news announcement was not found.",
     };
   }
@@ -72,7 +72,7 @@ export async function generateMetadata(
   const image = data?.featured_image ? [data.featured_image] : ["/sublogo.webp"];
 
   return {
-    title: `${title} | Kodetri Technologies Indore, India`,
+    title,
     description,
     keywords: data?.tags || [
       "Company News",

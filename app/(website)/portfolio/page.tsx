@@ -8,9 +8,9 @@ import Portfolio from "@/models/Portfolio";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Our Portfolio | Web & Custom Software Projects | Kodetri Technologies Indore",
+  title: "Our Portfolio | Web & Software Projects",
   description:
-    "Explore our featured portfolio of high-performance web development, custom software engineering, and mobile application projects delivered for startups and global enterprises by Kodetri Technologies.",
+    "Explore our portfolio of fast web apps, custom software, and mobile applications built by Kodetri Technologies for startups and global businesses.",
   keywords: [
     "Kodetri Portfolio",
     "Web Development Portfolio Indore",

@@ -19,8 +19,10 @@ import {
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Top Website Development Company in Indore | Web Design - Kodetri",
-  description: "Looking for the best website development company in Indore? Kodetri Technologies builds high-converting, SEO-optimized, and responsive websites for startups and enterprises across Indore, MP. Get a free quote today!",
+  title: {
+    absolute: "Website Development Company in Indore | Kodetri",
+  },
+  description: "Top website development company in Indore building fast, SEO-friendly websites, e-commerce stores & web apps for MP businesses. Request a free quote!",
   keywords: [
     "Website Development Company in Indore",
     "Web Design Company in Indore",
@@ -35,18 +37,26 @@ export const metadata: Metadata = {
     canonical: "/website-development-company-in-indore",
   },
   openGraph: {
-    title: "Best Website Development Company in Indore | Kodetri Technologies",
+    title: "Website Development Company in Indore | Kodetri Technologies",
     description: "Empowering Indore businesses with cutting-edge web design, custom web applications, and e-commerce solutions. Partner with Indore's leading IT team.",
     url: "https://www.kodetri.com/website-development-company-in-indore",
+    siteName: "Kodetri Technologies",
     type: "website",
     images: ["/sublogo.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Development Company in Indore | Kodetri",
+    description: "Fast, SEO-optimized websites, e-commerce stores, and web apps built in Indore, MP.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 
 const indoreLocalBusinessSchema = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ProfessionalService"],
-  "@id": "https://www.kodetri.com/website-development-company-in-indore/#localbusiness",
+  "@id": "https://www.kodetri.com/#localbusiness",
   "name": "Kodetri Technologies - Website Development Company in Indore",
   "alternateName": "Kodetri Technologies Indore",
   "url": "https://www.kodetri.com/website-development-company-in-indore",

@@ -5,9 +5,7 @@ import GetInTouch from "@/components/about-us/GetInTouch";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: "About Us | Web & Mobile App Development in Indore | Kodetri Technologies",
-  },
+  title: "About Us | Web & Mobile App Studio",
   description: "Discover Kodetri Technologies: an IT services & digital product studio in Indore serving clients globally. We build custom software, web, and mobile apps.",
   keywords: [
     "About Kodetri Technologies",

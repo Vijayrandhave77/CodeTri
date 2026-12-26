@@ -12,10 +12,25 @@ import StaticWebsiteBestSuited from "@/components/services/StaticWebsiteBestSuit
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Static Website Design | Fast & Secure | Kodetri Technologies",
+  title: "Static Website Design | Fast & Secure",
   description: "Get a lightning-fast, secure, and cost-effective static website. Perfect for small businesses and landing pages.",
   alternates: {
     canonical: "/static-website",
+  },
+  openGraph: {
+    title: "Static Website Design | Fast & Secure | Kodetri Technologies",
+    description: "Lightning-fast, secure, and cost-effective static websites for small businesses and landing pages.",
+    url: "https://www.kodetri.com/static-website",
+    siteName: "Kodetri Technologies",
+    type: "website",
+    images: ["/sublogo.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Static Website Design | Kodetri Technologies",
+    description: "Lightning-fast, secure, and cost-effective static websites for small businesses and landing pages.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 

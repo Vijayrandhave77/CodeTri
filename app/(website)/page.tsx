@@ -16,35 +16,42 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Best Website Development Company in Indore | Kodetri",
+    absolute: "Custom Software, Web & Mobile App Agency | Kodetri",
   },
   description:
-    "Kodetri Technologies is Indore's top website development & software company. We craft fast, scalable websites, web apps & mobile apps. Get a free quote today!",
+    "Kodetri Technologies engineers custom software, fast web platforms, and mobile apps for startups and enterprises in India and globally. Get a free quote!",
   keywords: [
-    "Website Development Company in Indore",
-    "Web Design Company in Indore",
-    "Software Development Company Indore",
-    "Best Website Developers in Indore",
-    "IT Company Indore",
-    "Web Developers Vijay Nagar Indore",
-    "Custom Web Application Indore",
+    "Custom Software Development Company",
+    "Web Development Agency India",
+    "Mobile App Development Company",
+    "Full Stack Development",
+    "IT Consulting Indore",
     "Kodetri Technologies"
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Best Website Development Company in Indore | Kodetri Technologies",
+    title: "Custom Software, Web & Mobile App Agency | Kodetri",
     description:
-      "Top-rated website development and custom software agency in Indore, MP. Build faster, rank higher, and scale seamlessly.",
+      "Kodetri Technologies engineers custom software, fast web platforms, and mobile apps for startups and enterprises worldwide.",
     url: "https://www.kodetri.com",
+    siteName: "Kodetri Technologies",
     type: "website",
     images: [
       {
         url: "/sublogo.webp",
-        alt: "Kodetri Technologies - Website Development Company in Indore",
+        alt: "Kodetri Technologies - Custom Software & Web Agency",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Software, Web & Mobile App Agency | Kodetri",
+    description:
+      "Build faster, scale seamlessly with Kodetri Technologies—custom software, web apps, and mobile solutions.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 

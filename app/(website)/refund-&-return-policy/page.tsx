@@ -4,7 +4,7 @@ import React from "react";
 import { FiMail, FiPhone, FiClock } from "react-icons/fi";
 
 export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy | Kodetri Technologies",
+  title: "Refund & Cancellation Policy",
   description: "Learn about Kodetri Technologies refund, return, and cancellation policies for custom software, web design, and mobile app development services.",
   keywords: [
     "Kodetri Technologies Refund Policy",
@@ -99,9 +99,9 @@ const RefundPolicy = () => {
           
           {/* Header with date */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-5 mb-8">
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#064268]">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#064268]">
               Refund & Cancellation Policy
-            </h1>
+            </h2>
             <span className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
               <FiClock size={13} className="text-[#064268]" />
               Last Updated: November 1, 2026

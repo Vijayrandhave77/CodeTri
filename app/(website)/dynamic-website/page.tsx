@@ -16,10 +16,25 @@ import DynamicContact from "@/components/services/dynamic-website/DynamicContact
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dynamic Website Development | Kodetri Technologies",
+  title: "Dynamic Website Development",
   description: "Build powerful, scalable, and interactive dynamic websites with Kodetri Technologies. Custom solutions using the latest web technologies.",
   alternates: {
     canonical: "/dynamic-website",
+  },
+  openGraph: {
+    title: "Dynamic Website Development | Kodetri Technologies",
+    description: "Build powerful, scalable, and interactive dynamic websites with Kodetri Technologies.",
+    url: "https://www.kodetri.com/dynamic-website",
+    siteName: "Kodetri Technologies",
+    type: "website",
+    images: ["/sublogo.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dynamic Website Development | Kodetri Technologies",
+    description: "Build powerful, scalable, and interactive dynamic websites with Kodetri Technologies.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 

@@ -11,11 +11,26 @@ import ServiceFaq from "@/components/service/ServiceFaq";
 import ServiceCTA from "@/components/service/ServiceCTA";
 
 export const metadata: Metadata = {
-  title: "IT Services & Digital Engineering Solutions | Kodetri Technologies",
+  title: "IT Services & Software Engineering",
   description:
-    "Explore Kodetri Technologies' comprehensive IT services: custom web development, mobile apps, software architecture, WordPress e-commerce, UI/UX design, and AI automation.",
+    "Explore Kodetri's IT services: custom web development, mobile apps, software architecture, WordPress e-commerce, UI/UX design, and AI automation.",
   alternates: {
     canonical: "/services",
+  },
+  openGraph: {
+    title: "IT Services & Software Engineering | Kodetri Technologies",
+    description: "Custom web development, mobile apps, WordPress e-commerce, UI/UX design, and AI automation.",
+    url: "https://www.kodetri.com/services",
+    siteName: "Kodetri Technologies",
+    type: "website",
+    images: ["/sublogo.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "IT Services & Software Engineering | Kodetri Technologies",
+    description: "Custom web development, mobile apps, WordPress e-commerce, UI/UX design, and AI automation.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 

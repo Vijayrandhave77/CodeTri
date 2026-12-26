@@ -53,7 +53,7 @@ export async function generateMetadata(
     const caseStudy = await fetchCaseStudy(params.slug);
 
     if (!caseStudy) {
-      return { title: "Case Study Not Found | Kodetri Technologies" };
+      return { title: "Case Study Not Found" };
     }
 
     const image = caseStudy.featured_image
@@ -61,7 +61,7 @@ export async function generateMetadata(
       : ["/sublogo.webp"];
 
     return {
-      title: `${caseStudy.name} Case Study | Kodetri Technologies Indore, India`,
+      title: `${caseStudy.name} Case Study`,
       description: caseStudy.shortDescription,
       keywords:
         caseStudy.technologyStack && caseStudy.technologyStack.length > 0
@@ -100,7 +100,7 @@ export async function generateMetadata(
       },
     };
   } catch (error) {
-    return { title: "Case Study | Kodetri Technologies" };
+    return { title: "Case Study" };
   }
 }
 

@@ -10,7 +10,7 @@ import Whychooseforlogodesign from "@/components/services/logo-and-graphic-desig
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Logo & UI/UX Graphic Design Services | Kodetri Technologies",
+  title: "Logo & UI/UX Graphic Design",
   description: "Elevate your brand with custom logo design, comprehensive brand identity, and intuitive UI/UX design crafted by Kodetri Technologies.",
   alternates: {
     canonical: "/logo-&-graphic-design",
@@ -19,12 +19,39 @@ export const metadata: Metadata = {
     title: "Logo & Graphic Design Services | Kodetri Technologies",
     description: "Elevate your brand with custom logo design, comprehensive brand identity, and intuitive UI/UX design crafted by Kodetri Technologies.",
     url: "https://www.kodetri.com/logo-&-graphic-design",
+    siteName: "Kodetri Technologies",
+    type: "website",
+    images: ["/sublogo.webp"],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Logo & UI/UX Graphic Design | Kodetri Technologies",
+    description: "Custom logo design, brand identity, and intuitive UI/UX design by Kodetri Technologies.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
+  },
+};
+
+const designServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Logo & UI/UX Graphic Design",
+  description: "Custom logo design, brand identity, and intuitive UI/UX graphic design services.",
+  provider: {
+    "@type": "Organization",
+    name: "Kodetri Technologies",
+    url: "https://www.kodetri.com",
+  },
+  areaServed: ["IN", "US", "AE", "GB"],
 };
 
 export default function page() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(designServiceSchema) }}
+      />
       <CommonBanner
         title="Logo And Graphic Design"
         imageUrl="/img/banner.webp"

@@ -7,10 +7,25 @@ import AndroidAppSection from "@/components/services/mobileapp/AndroidAppSection
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mobile App Development | Android & iOS | Kodetri Technologies",
+  title: "Mobile App Development | Android & iOS",
   description: "Transform your ideas into high-performance mobile applications. Expert Flutter and React Native development for Android and iOS platforms.",
   alternates: {
     canonical: "/mobile-app",
+  },
+  openGraph: {
+    title: "Mobile App Development | Android & iOS | Kodetri Technologies",
+    description: "Expert Flutter and React Native mobile app development for Android and iOS platforms.",
+    url: "https://www.kodetri.com/mobile-app",
+    siteName: "Kodetri Technologies",
+    type: "website",
+    images: ["/sublogo.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mobile App Development | Kodetri Technologies",
+    description: "Expert Flutter and React Native mobile app development for Android and iOS platforms.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 

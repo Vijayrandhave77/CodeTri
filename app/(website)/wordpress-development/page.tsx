@@ -7,10 +7,25 @@ import Wordpresspricing from "@/components/services/wordpress/Wordpresspricing";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "WordPress Development Services | Kodetri Technologies",
+  title: "WordPress Development Services",
   description: "Scalable, secure, and SEO-friendly WordPress development solutions. From custom themes to complex e-commerce integrations.",
   alternates: {
     canonical: "/wordpress-development",
+  },
+  openGraph: {
+    title: "WordPress Development Services | Kodetri Technologies",
+    description: "Scalable, secure, and SEO-friendly WordPress development, custom themes, and WooCommerce stores.",
+    url: "https://www.kodetri.com/wordpress-development",
+    siteName: "Kodetri Technologies",
+    type: "website",
+    images: ["/sublogo.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WordPress Development Services | Kodetri Technologies",
+    description: "Scalable, secure, and SEO-friendly WordPress development, custom themes, and WooCommerce stores.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 

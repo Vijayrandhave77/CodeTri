@@ -6,7 +6,7 @@ export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Allow access to login and register without token
-  if (pathname === "/admin/login" || pathname === "/admin/register") {
+  if (pathname === "/admin/login" || pathname === "/admin/register-kodetritechnologies") {
     return NextResponse.next();
   }
 

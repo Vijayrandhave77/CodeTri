@@ -34,9 +34,9 @@ export default function HeroSection() {
 
             {/* Stable High-Impact Headline (Zero Layout Shift on Reload) */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#064268] tracking-tight leading-[1.14]">
-              Website Development <br />
+              Custom Software &amp; <br />
               <span className="bg-gradient-to-r from-[#0D6EFD] via-[#0099FF] to-[#00D2D3] bg-clip-text text-transparent">
-                Company in Indore
+                Web Engineering
               </span>{" "}
               <br />
               That Drives Real Growth.

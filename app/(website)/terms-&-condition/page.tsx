@@ -5,7 +5,7 @@ import React from "react";
 import { FiMail, FiPhone, FiClock, FiMapPin, FiGlobe } from "react-icons/fi";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Kodetri Technologies Indore, India",
+  title: "Terms & Conditions",
   description:
     "Review the terms and conditions governing the use of Kodetri Technologies website, IT services, web development, and software solutions in Indore, India.",
   keywords: [
@@ -112,9 +112,9 @@ const TermsAndConditions = () => {
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           {/* Header with date */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-5 mb-8">
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#064268]">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#064268]">
               Terms & Conditions
-            </h1>
+            </h2>
             <span className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
               <FiClock size={13} className="text-[#064268]" />
               Last Updated: November 1, 2026

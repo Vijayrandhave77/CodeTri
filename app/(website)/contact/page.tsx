@@ -3,8 +3,8 @@ import ContactUs from "@/components/contact/contactus";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Kodetri Technologies | Custom Software & Web Development Agency",
-  description: "Partner with Kodetri Technologies for custom software development, modern web applications, and mobile solutions. Serving clients across India and globally from our development center in Indore.",
+  title: "Contact Us | Software & Web Agency",
+  description: "Contact Kodetri Technologies for custom software, web applications, and mobile app development. Serving India and global clients from Indore.",
   keywords: [
     "Custom Software Development Company",
     "Web Development Agency India",
