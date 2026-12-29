@@ -168,7 +168,7 @@ export default function AIChatPage() {
         <div className="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 admin-scrollbar">
           {messages.map((msg, i) => (
             <div key={i} className={`flex gap-4 max-w-[95%] lg:max-w-[85%] ${msg.role === 'user' ? 'ml-auto flex-row-reverse' : ''}`}>
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-[#064268] text-white' : 'bg-gradient-to-br from-[#4DB7FF] to-blue-500 text-white'}`}>
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-[#064268] text-white' : 'bg-[#064268] text-white'}`}>
                 {msg.role === 'user' ? <User size={18} /> : <Bot size={18} />}
               </div>
               <div className={`p-5 rounded-2xl text-[15px] leading-relaxed font-medium ${msg.role === 'user' ? 'bg-[#064268] text-white rounded-tr-sm' : 'bg-white border border-gray-100/80 rounded-tl-sm text-gray-700'}`}>
@@ -178,7 +178,7 @@ export default function AIChatPage() {
           ))}
           {loading && (
             <div className="flex gap-4 max-w-[85%]">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4DB7FF] to-blue-500 text-white flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#064268] text-white flex items-center justify-center shrink-0">
                 <Bot size={18} />
               </div>
               <div className="p-5 rounded-2xl bg-white border border-gray-100/80 rounded-tl-sm flex items-center gap-3 text-gray-500 font-bold text-sm">

@@ -9,23 +9,31 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isClient, setIsClient] = useState(false);
 
-  // Set initial state based on window size on mount
+  // By default sidebar is always open unless explicitly closed by the user
   useEffect(() => {
     setIsClient(true);
-    if (window.innerWidth >= 1024) {
+    const saved = localStorage.getItem("admin_sidebar_open");
+    if (saved !== null) {
+      setIsSidebarOpen(saved === "true");
+    } else {
       setIsSidebarOpen(true);
     }
   }, []);
 
   const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
+    setIsSidebarOpen((prev) => {
+      const next = !prev;
+      localStorage.setItem("admin_sidebar_open", String(next));
+      return next;
+    });
   };
 
   const closeSidebar = () => {
     setIsSidebarOpen(false);
+    localStorage.setItem("admin_sidebar_open", "false");
   };
 
   return (

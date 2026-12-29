@@ -2,15 +2,51 @@ import React from "react";
 import ProjectSubmissionForm from "@/components/partner/ProjectSubmissionForm";
 import Testimonial from "@/components/Testimonial";
 import Faq from "@/components/faq";
+import { Metadata } from "next";
 
-export const metadata = {
-  title: "Partner With Us | Outsource Projects to Kodetri",
+export const metadata: Metadata = {
+  title: "Partner With Us | Outsource Projects",
   description: "Looking to outsource your next big project? Partner with Kodetri Technologies for top-tier Web, Mobile, and UI/UX development solutions.",
+  alternates: {
+    canonical: "/partner",
+  },
+  openGraph: {
+    title: "Partner With Us | Kodetri Technologies",
+    description: "Looking to outsource your next big project? Partner with Kodetri Technologies for top-tier Web, Mobile, and UI/UX development solutions.",
+    url: "https://www.kodetri.com/partner",
+    siteName: "Kodetri Technologies",
+    type: "website",
+    images: ["/sublogo.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Partner With Us | Kodetri Technologies",
+    description: "Outsource Web, Mobile, and UI/UX development projects to Kodetri Technologies.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
+  },
+};
+
+const partnerPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Partner With Us | Kodetri Technologies",
+  url: "https://www.kodetri.com/partner",
+  description: "White-label and dedicated team outsourcing partnerships for Web, Mobile, and UI/UX development.",
+  provider: {
+    "@type": "Organization",
+    name: "Kodetri Technologies",
+    url: "https://www.kodetri.com",
+  },
 };
 
 export default function PartnerPage() {
   return (
     <div className="overflow-x-hidden w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(partnerPageSchema) }}
+      />
       {/* Custom Hero for Partner Page */}
       <section className="relative bg-[#0B1C3D] py-24 lg:py-32 flex items-center justify-center overflow-hidden">
         {/* Background elements */}

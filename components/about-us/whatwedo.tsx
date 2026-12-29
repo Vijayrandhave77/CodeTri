@@ -33,7 +33,7 @@ const services = [
     title: "WordPress Development",
     description: "Custom WordPress themes and plugins designed to give you full control over your content with ease of management.",
     icon: Monitor,
-    href: "/word-press",
+    href: "/wordpress-development",
   },
   {
     title: "UI / UX Design",
@@ -69,7 +69,7 @@ const Whatwedo = () => {
               data-aos-delay={index * 100}
             >
               {/* Hover Accent Bar */}
-              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#064268] to-[#4DB7FF] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left rounded-t-3xl"></div>
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-[#064268] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left rounded-t-3xl"></div>
 
               {/* Icon Container */}
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-white rounded-3xl shadow-xl flex items-center justify-center text-[#4DB7FF] group-hover:bg-[#064268] group-hover:text-white transition-all duration-500 overflow-hidden transform group-hover:-rotate-6 border border-gray-50 z-20">

@@ -21,7 +21,7 @@ const Logodesignpricing = () => {
         <div className="bg-white rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-gray-100" data-aos="fade-up" data-aos-delay="100">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-center border-collapse">
-              <thead className="bg-gradient-to-r from-[#064268] to-[#0A5688] text-white">
+              <thead className="bg-[#064268] text-white">
                 <tr>
                   <th className="px-6 py-5 text-left font-semibold tracking-wide uppercase text-xs">Work</th>
                   <th className="px-6 py-5 font-semibold tracking-wide uppercase text-xs">Number of Pages</th>

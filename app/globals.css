@@ -1,11 +1,9 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: 'Inter';
-  src: url('/CodeTri/public/assets/fonts/MontserratAlternates-Black.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
+@theme {
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
 }
+
 
 * {
   box-sizing: border-box;
@@ -13,14 +11,13 @@
 
 body {
   background-color: white;
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-weight: 500;
   font-style: normal;
 }
 
 span a {
-  font-family: 'Inter', sans-serif !important;
-  font-weight: 600 !important;
+    font-weight: 600 !important;
 }
 
 :root {
@@ -123,77 +120,28 @@ span a {
   }
 }
 
-/* hero section css */
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+/* Disabled Animations site-wide */
+[data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
 }
 
-.animate-float-slow {
-  animation: float 9s ease-in-out infinite;
+[data-aos][data-aos-delay] {
+  transition-delay: 0s !important;
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-20px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-@keyframes float-3d {
-  0% {
-    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0);
-  }
-
-  25% {
-    transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateY(-15px);
-  }
-
-  50% {
-    transform: perspective(1000px) rotateX(0deg) rotateY(10deg) translateY(0);
-  }
-
-  75% {
-    transform: perspective(1000px) rotateX(-5deg) rotateY(5deg) translateY(15px);
-  }
-
-  100% {
-    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0);
-  }
-}
-
-.animate-3d-float {
-  animation: float-3d 8s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-
-.animate-3d-float-reverse {
-  animation: float-3d 10s ease-in-out infinite reverse;
-  transform-style: preserve-3d;
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient {
-  animation: gradient 6s ease infinite;
+.animate-float,
+.animate-float-slow,
+.animate-3d-float,
+.animate-3d-float-reverse,
+.animate-gradient,
+.animate-whatsapp,
+.animate-pulse,
+.animate-ping,
+.animate-bounce {
+  animation: none !important;
 }
 
 /* Container Background */
@@ -327,7 +275,7 @@ span a {
 
 /* ===== Section Background ===== */
 .svc-section-bg {
-  background: radial-gradient(900px circle at 50% 100%, rgba(13, 110, 253, 0.25), transparent 60%), var(--svc-bg-dark);
+  background: var(--svc-bg-dark);
 }
 
 /* ===== Glass Card ===== */
@@ -363,7 +311,7 @@ span a {
   position: absolute;
   inset: auto 0 0 0;
   height: 35%;
-  background: radial-gradient(circle at bottom, rgba(13, 110, 253, 0.35), rgba(6, 66, 104, 0.25), transparent 70%);
+  background: transparent;
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -386,7 +334,7 @@ span a {
   width: 84px;
   height: 84px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(13, 110, 253, 0.25), rgba(6, 66, 104, 0.25));
+  background: rgba(6, 66, 104, 0.15);
   border: 1px solid var(--svc-border-glass);
   backdrop-filter: blur(10px);
   display: flex;
@@ -397,7 +345,7 @@ span a {
 
 /* ===== Button ===== */
 .svc-glass-btn {
-  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  background: var(--primary-color);
   color: #ffffff;
   border-radius: 999px;
   padding: 10px 22px;
@@ -418,7 +366,7 @@ span a {
 }
 
 .svc-btn-primary {
-  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  background: var(--primary-color);
   color: white;
   border: none;
 }
@@ -435,7 +383,7 @@ span a {
   width: 84px;
   height: 84px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(13, 110, 253, 0.25), rgba(6, 66, 104, 0.25));
+  background: rgba(6, 66, 104, 0.15);
   border: 1px solid var(--svc-border-glass);
   backdrop-filter: blur(10px);
   display: flex;
@@ -519,7 +467,7 @@ span a {
 
 /* ===== Section Background ===== */
 .svc-section-bg {
-  background: radial-gradient(900px circle at 50% 100%, rgba(13, 110, 253, 0.25), transparent 60%), var(--svc-bg-dark);
+  background: var(--svc-bg-dark);
 }
 
 /* ===== Glass Card ===== */
@@ -555,7 +503,7 @@ span a {
   position: absolute;
   inset: auto 0 0 0;
   height: 35%;
-  background: radial-gradient(circle at bottom, rgba(13, 110, 253, 0.35), rgba(6, 66, 104, 0.25), transparent 70%);
+  background: transparent;
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -578,7 +526,7 @@ span a {
   width: 84px;
   height: 84px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(13, 110, 253, 0.25), rgba(6, 66, 104, 0.25));
+  background: rgba(6, 66, 104, 0.15);
   border: 1px solid var(--svc-border-glass);
   backdrop-filter: blur(10px);
   display: flex;
@@ -589,7 +537,7 @@ span a {
 
 /* ===== Button ===== */
 .svc-glass-btn {
-  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  background: var(--primary-color);
   color: #ffffff;
   border-radius: 999px;
   padding: 10px 22px;
@@ -610,7 +558,7 @@ span a {
 }
 
 .svc-btn-primary {
-  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  background: var(--primary-color);
   color: white;
   border: none;
 }
@@ -627,7 +575,7 @@ span a {
   width: 84px;
   height: 84px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(13, 110, 253, 0.25), rgba(6, 66, 104, 0.25));
+  background: rgba(6, 66, 104, 0.15);
   border: 1px solid var(--svc-border-glass);
   backdrop-filter: blur(10px);
   display: flex;
@@ -680,23 +628,8 @@ span a {
   animation: shimmer 1.5s infinite linear;
 }
 
-/* WhatsApp Pulse Animation */
-@keyframes whatsapp-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
-  }
-
-  70% {
-    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-  }
-}
-
 .animate-whatsapp {
-  animation: whatsapp-pulse 2s infinite;
+  animation: none !important;
 }
 
 /* Testimonial Infinite Marquee Slider */

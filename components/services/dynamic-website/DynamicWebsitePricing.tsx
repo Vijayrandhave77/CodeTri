@@ -10,7 +10,6 @@ const DynamicWebsitePricing = () => {
     { label: "Number of Pages", values: ["5", "8", "12", "15", "Unlimited"] },
     { label: "Navigation System", values: ["✔", "✔", "✔", "✔", "Editable"] },
     { label: "Domain (Billed Separately)", values: ["—", ".in", ".com/.net/.in", ".com/.net/.in", ".com/.net/.in"] },
-    { label: "Web Space (Billed Separately)", values: ["300 MB", "500 MB", "700 MB", "1 GB", "2 GB"] },
     { label: "Email IDs (1 Year)", values: ["1", "2", "3", "5", "7"] },
     { label: "Inquiry Page", values: ["✔", "✔", "✔", "✔", "✔"] },
     { label: "Secure Admin Panel", values: ["✔", "✔", "✔", "✔", "✔"] },

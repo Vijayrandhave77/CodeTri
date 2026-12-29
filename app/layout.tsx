@@ -1,24 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Hammersmith_One } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./main.css";
 import Script from "next/script";
 import { Toaster } from "react-hot-toast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const hammersmithOne = Hammersmith_One({
-  weight: "400",
-  variable: "--font-hammersmith",
-  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -37,8 +28,12 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL("https://www.kodetri.com"),
-  alternates: {
-    canonical: "/",
+  other: {
+    "p:domain_verify": "69e6fbb75e3fc5bddef8b5ef54f0b368",
+    "geo.region": "IN-MP",
+    "geo.placename": "Indore",
+    "geo.position": "22.7196;75.8577",
+    "ICBM": "22.7196, 75.8577",
   },
   openGraph: {
     title: "Kodetri Technologies | Custom Software & Web Design India",
@@ -80,10 +75,94 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+    const structuredDataGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.kodetri.com/#organization",
+        "name": "Kodetri Technologies",
+        "url": "https://www.kodetri.com",
+        "logo": "https://www.kodetri.com/sublogo.webp",
+        "sameAs": [
+          "https://www.linkedin.com/company/kodetritechnologies",
+          "https://www.instagram.com/kodetritechnologies",
+          "https://x.com/kodetri",
+          "https://pin.it/7lldrFcTb",
+          "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+918817854361",
+          "contactType": "customer service",
+          "areaServed": ["IN", "US", "AE", "GB"],
+          "availableLanguage": ["English", "Hindi"]
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Indore",
+          "addressLocality": "Indore",
+          "addressRegion": "Madhya Pradesh",
+          "postalCode": "452001",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.kodetri.com/#website",
+        "url": "https://www.kodetri.com",
+        "name": "Kodetri Technologies",
+        "description": "Leading custom software development and professional web design company in Indore, India.",
+        "publisher": {
+          "@id": "https://www.kodetri.com/#organization"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.kodetri.com/#localbusiness",
+        "name": "Kodetri Technologies - Web Development Company in Indore",
+        "url": "https://www.kodetri.com",
+        "logo": "https://www.kodetri.com/sublogo.webp",
+        "image": "https://www.kodetri.com/sublogo.webp",
+        "telephone": "+918817854361",
+        "priceRange": "₹₹",
+        "description": "Top-rated website development, custom software, and mobile application development company based in Indore, Madhya Pradesh.",
+        "areaServed": [
+          "Indore",
+          "Madhya Pradesh",
+          "India",
+          "United States",
+          "United Arab Emirates",
+          "United Kingdom"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Indore",
+          "addressLocality": "Indore",
+          "addressRegion": "Madhya Pradesh",
+          "postalCode": "452001",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 22.7196,
+          "longitude": 75.8577
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:30",
+          "closes": "18:30"
+        }
+      }
+    ]
+  };
+
   return (
     <html lang="en">
-      <head>
-        <meta name="p:domain_verify" content="69e6fbb75e3fc5bddef8b5ef54f0b368" />
+      <body
+        className={`${plusJakartaSans.className} ${plusJakartaSans.variable} antialiased overflow-x-hidden`}
+      >
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-QEHKZM7B2C"
@@ -96,29 +175,12 @@ export default function RootLayout({
             gtag('config', 'G-QEHKZM7B2C');
           `}
         </Script>
-        <Script id="json-ld" type="application/ld+json" strategy="afterInteractive">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Kodetri Technologies",
-            "url": "https://www.kodetri.com",
-            "logo": "https://www.kodetri.com/sublogo.webp",
-            "sameAs": [
-              "https://www.linkedin.com/company/kodetri-technologies",
-              "https://twitter.com/kodetri",
-              "https://www.facebook.com/kodetri"
-            ],
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+91-XXXXXXXXXX",
-              "contactType": "customer service"
-            }
-          })}
-        </Script>
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${hammersmithOne.variable} antialiased overflow-x-hidden`}
-      >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredDataGraph),
+          }}
+        />
         <Toaster position="top-center" />
         {children}
       </body>

@@ -14,7 +14,9 @@ import {
   FiStar,
   FiLayout,
   FiShare2,
-  FiActivity
+  FiActivity,
+  FiClock,
+  FiBell
 } from "react-icons/fi";
 import Link from "next/link";
 import Image from "next/image";
@@ -48,15 +50,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     if (pathname.includes('/admin/testimonials')) setTestimonialsOpen(true);
   }, [pathname]);
 
-  // Close sidebar on mobile when route changes
-  useEffect(() => {
-    onClose();
-  }, [pathname]);
-
   // Helper function for primary menu item classes
   const getMenuItemClasses = (isActive: boolean, isOpen: boolean) => {
     return `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-300 select-none ${isActive
-      ? "bg-gradient-to-r from-white/15 to-transparent text-white font-semibold translate-x-1"
+      ? "bg-white/10 text-white font-semibold translate-x-1"
       : isOpen
         ? "bg-white/5 text-white"
         : "text-blue-100/70 hover:bg-white/10 hover:text-white hover:translate-x-1"
@@ -65,7 +62,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   // Helper function for submenu wrapper classes
   const getSubmenuWrapperClasses = (isOpen: boolean) => {
-    return `mt-1.5 ml-2 flex flex-col gap-1 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
+    return `mt-1.5 ml-2 flex flex-col gap-1 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
       }`;
   };
 
@@ -82,7 +79,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   return (
     <aside className={`
-      fixed lg:sticky top-0 left-0 h-screen w-72 bg-gradient-to-b from-[#064268] via-[#053654] to-[#042a42] text-white flex flex-col z-50 shrink-0
+      fixed lg:sticky top-0 left-0 h-screen w-72 bg-[#064268] text-white flex flex-col z-50 shrink-0
       transition-all duration-300 ease-in-out border-r border-white/5
       ${isOpen ? "translate-x-0 ml-0" : "-translate-x-full lg:-ml-72"}
     `}>
@@ -145,6 +142,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <div className={getSubmenuItemClasses(pathname === "/admin/blogs/create")}>
                   <FiPlus size={14} />
                   Create Blog
+                </div>
+              </Link>
+              <Link href="/admin/blogs/reminders" className="block">
+                <div className={getSubmenuItemClasses(pathname.startsWith("/admin/blogs/reminders"))}>
+                  <FiClock size={14} />
+                  Upload Reminders
                 </div>
               </Link>
               <Link href="/admin/blogs/trash" className="block">

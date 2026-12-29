@@ -1,110 +1,120 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import { Target, Rocket, Award } from "lucide-react";
+import { Target, Rocket, Award, ArrowRight } from "lucide-react";
+
+interface PurposeCard {
+  title: string;
+  tag: string;
+  desc: string;
+  image: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+}
+
+const items: PurposeCard[] = [
+  {
+    title: "Our Mission",
+    tag: "Client Impact",
+    desc: "To deliver clean, secure, and user-friendly web and mobile applications that solve everyday business challenges for startups and growing enterprises worldwide.",
+    image: "/img/mission_modern.jpg",
+    icon: Rocket,
+  },
+  {
+    title: "Our Values",
+    tag: "Zero Compromise",
+    desc: "Transparent communication, reliable milestones, and zero technical shortcuts. Whether you are in Indore or collaborating across global timezones, we keep you in the loop.",
+    image: "/img/values_modern.jpg",
+    icon: Award,
+  },
+  {
+    title: "Our Vision",
+    tag: "Global Standard",
+    desc: "To be central India’s leading digital product studio, trusted internationally by founders and businesses for engineering excellence and lasting partnerships.",
+    image: "/img/vision_modern.jpg",
+    icon: Target,
+  },
+];
 
 export default function MissionVision() {
-  const content = [
-    {
-      title: "Our Mission",
-      desc: "To deliver scalable, secure, and user-centric technology solutions by combining modern development practices, cutting-edge tools, and a dedicated team of experts.",
-      icon: Rocket,
-      image: "/img/ourmission.webp",
-    },
-    {
-      title: "Our Core Values",
-      desc: "Integrity, Customer Focus, Transparency, and Excellence are at the heart of everything we do. We strive for quality and accountability in every project.",
-      icon: Award,
-      isCore: true,
-    },
-    {
-      title: "Our Vision",
-      desc: "To be a leading Indian IT company that empowers businesses with innovative and reliable digital solutions, helping them thrive in the fast-evolving digital era.",
-      icon: Target,
-      image: "/img/ourvissionimg.webp",
-    },
-  ];
-
   return (
-    <section className="py-24 bg-gray-50 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] border-t border-b border-slate-200/80 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        
+        {/* Section Heading - Matching Other Pages */}
+        <div data-aos="fade-up" className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-2 mb-2.5">
+            <span className="w-5 h-[2px] bg-[#00A8CC] inline-block" />
+            <span className="text-[#00A8CC] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
+              OUR CORE PILLARS
+            </span>
+            <span className="w-5 h-[2px] bg-[#00A8CC] inline-block" />
+          </div>
 
-        {/* Heading */}
-        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
-          <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
-            OUR PURPOSE
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6">
-            Purpose & <span className="text-[#4DB7FF]">Principles</span>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#033a69] tracking-tight mb-3">
+            Purpose & <span className="text-[#00A8CC]">Principles</span>
           </h2>
-          <div className="w-24 h-1 bg-[#4DB7FF] mx-auto rounded-full" />
+
+          <p className="text-[#5A6E85] text-sm sm:text-base font-normal">
+            The foundation that guides how we write code, treat our partners, and deliver long-term value.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {content.map((item, index) => (
-            <div
-              key={index}
-              className={`
-                group bg-white rounded-[2.5rem] overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_30px_70px_rgba(6,66,104,0.12)] transition-all duration-500 hover:-translate-y-3 relative flex flex-col
-                ${item.isCore ? "bg-gradient-to-br from-[#064268] to-[#064268]/90 text-white border-transparent" : ""}
-              `}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
-            >
-              {/* Top Accent Bar */}
-              {!item.isCore && (
-                <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#064268] to-[#4DB7FF] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              )}
+        {/* 3 Purpose Cards with Enhanced Hover Animation */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {items.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={idx}
+                data-aos="fade-up"
+                data-aos-delay={idx * 80}
+                className="group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 hover:border-[#00A8CC] shadow-[0_4px_20px_rgba(3,58,105,0.03)] hover:shadow-[0_20px_45px_rgba(3,58,105,0.1)] hover:-translate-y-2 transition-all duration-400 flex flex-col justify-between cursor-pointer"
+              >
+                <div>
+                  {/* Image Container with Smooth Zoom on Hover */}
+                  <div className="relative h-48 sm:h-52 w-full rounded-2xl overflow-hidden mb-5 bg-slate-100">
+                    <Image
+                      src={item.image}
+                      alt={`${item.title} - Kodetri Technologies Software Engineering`}
+                      fill
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#033a69]/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                    
+                    {/* Floating Icon Badge with Hover Animation */}
+                    <div className="absolute bottom-3 left-3 w-11 h-11 rounded-xl bg-white/95 backdrop-blur-md text-[#033a69] group-hover:bg-[#033a69] group-hover:text-white group-hover:scale-110 group-hover:rotate-3 flex items-center justify-center shadow-md border border-white/60 transition-all duration-300">
+                      <Icon size={20} />
+                    </div>
 
-              {/* Header Image or Icon */}
-              {item.image ? (
-                <div className="relative h-56 overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-[#064268]/20"></div>
-                  <div className="absolute bottom-6 left-6 z-10">
-                    <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#064268] shadow-xl group-hover:bg-[#4DB7FF] group-hover:text-white transition-all duration-300">
-                      <item.icon size={28} />
+                    {/* Top Right Tag */}
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white/60 text-[10px] font-bold tracking-wider uppercase text-[#033a69] shadow-2xs">
+                      {item.tag}
                     </div>
                   </div>
-                </div>
-              ) : (
-                <div className="p-10 flex flex-col items-center text-center">
-                  <div className="w-20 h-20 bg-white/10 rounded-3xl flex items-center justify-center text-[#4DB7FF] mb-8 group-hover:scale-110 transition-transform duration-500">
-                    <item.icon size={40} />
-                  </div>
-                </div>
-              )}
 
-              {/* Content */}
-              <div className={`p-10 ${item.image ? "pt-8" : "pt-0"} flex flex-col flex-grow`}>
-                <h3 className={`text-2xl font-bold mb-6 ${item.isCore ? "text-white" : "text-[#064268] group-hover:text-[#4DB7FF] transition-colors"}`}>
-                  {item.title}
-                </h3>
-                <p className={`text-lg leading-relaxed ${item.isCore ? "text-gray-200" : "text-gray-600"}`}>
-                  {item.desc}
-                </p>
+                  {/* Title */}
+                  <h3 className="text-xl font-bold text-[#033a69] mb-2 group-hover:text-[#00A8CC] transition-colors duration-300">
+                    {item.title}
+                  </h3>
 
-                {item.isCore && (
-                  <ul className="mt-8 space-y-3">
-                    {["Integrity & Trust", "Customer Focus", "Continuous Innovation"].map((val, i) => (
-                      <li key={i} className="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-[#4DB7FF]">
-                        <div className="w-1.5 h-1.5 bg-[#4DB7FF] rounded-full"></div>
-                        {val}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  {/* Description */}
+                  <p className="text-[#5A6E85] text-xs sm:text-[13.5px] leading-relaxed font-normal">
+                    {item.desc}
+                  </p>
+                </div>
+
+                {/* Bottom Action Hint */}
+                <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#033a69] group-hover:text-[#00A8CC] transition-colors">
+                  <span>Kodetri Standard</span>
+                  <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
+
       </div>
     </section>
   );
 }
-

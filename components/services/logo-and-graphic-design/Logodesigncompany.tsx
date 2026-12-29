@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const Logodesigncompany = () => {
   return (
-    <section className="py-24 bg-gradient-to-b from-white to-gray-50">
+    <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16 max-w-4xl mx-auto" data-aos="fade-up">
           <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-4">

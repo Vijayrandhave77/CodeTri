@@ -34,6 +34,12 @@ const blogSchema = new mongoose.Schema(
       default: false,
     },
 
+    status: {
+      type: String,
+      enum: ["draft", "published"],
+      default: "published",
+    },
+
     deletedAt: {
       type: Date,
       default: null,

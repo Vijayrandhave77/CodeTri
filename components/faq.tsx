@@ -1,24 +1,60 @@
 "use client";
+
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { FiChevronDown, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiPlus } from "react-icons/fi";
 import BasicProvider from "@/utils/BasicProvider";
 
+const fallbackFaqs = [
+  {
+    ques: "What kind of projects does Kodetri work on?",
+    ans: "Kodetri specializes in end-to-end custom web development, scalable SaaS platforms, enterprise web applications, e-commerce systems, and modern digital solutions tailored for startups and growing enterprises.",
+  },
+  {
+    ques: "Can you redesign an existing website?",
+    ans: "Yes, absolutely. We can redesign and upgrade your existing website with a modern user interface, faster loading speed, mobile-first responsiveness, and conversion-optimized architectures.",
+  },
+  {
+    ques: "How do you decide project timelines?",
+    ans: "We assess the scope, design complexity, feature set, and third-party integrations required for your project. After our initial discovery, we establish clear milestones and deliver updates in structured agile sprints.",
+  },
+  {
+    ques: "Do you provide support after launch?",
+    ans: "Yes. Support and maintenance options can be discussed according to the needs of your website or application.",
+  },
+  {
+    ques: "Do I get full ownership of the source code and assets?",
+    ans: "Yes, 100%. Upon completion and final milestone clearance, full ownership of the source code, design assets, and intellectual property is transferred to you.",
+  },
+  {
+    ques: "Do you sign a Non-Disclosure Agreement (NDA)?",
+    ans: "Yes, we sign a strict mutual NDA before project discovery and discussion to ensure your concept, business data, and ideas remain strictly confidential.",
+  },
+];
+
 export default function Faq() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
-  const [faqs, setFaqs] = useState<{ ques: string; ans: string }[]>([]);
+  // Index 3 ("Do you provide support after launch?") is active by default to match the exact design preview
+  const [activeIndex, setActiveIndex] = useState<number | null>(3);
+  const [faqs, setFaqs] = useState<{ ques: string; ans: string }[]>(fallbackFaqs);
   const basicProvider: any = BasicProvider();
 
   useEffect(() => {
     const fetchFaqs = async () => {
       try {
-        const response = await basicProvider.getMethod("/api/faq/home?type=home");
+        const response = await basicProvider.getMethod("/api/faq?type=home");
         const doc = response?.data;
-        if (doc?.values && Array.isArray(doc.values)) {
+        if (doc?.values && Array.isArray(doc.values) && doc.values.length > 0) {
           setFaqs(doc.values);
+        } else if (doc?.docs && Array.isArray(doc.docs) && doc.docs.length > 0) {
+          const homeFaq = doc.docs.find(
+            (f: any) => f.type === "home" || f.title?.toLowerCase().includes("home")
+          );
+          if (homeFaq?.values && homeFaq.values.length > 0) {
+            setFaqs(homeFaq.values);
+          }
         }
       } catch (error) {
-        console.error("Error fetching FAQ by slug:", error);
+        // Fallback FAQs remain active
       }
     };
 
@@ -26,90 +62,90 @@ export default function Faq() {
   }, []);
 
   return (
-    <section className="faq-section relative overflow-hidden">
-      <div className="faq-bg" />
-      <div className="faq-overlay" />
+    <section className="relative bg-white py-16 sm:py-20 lg:pb-24 overflow-hidden">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-20 items-start">
+          {/* Left Column: Heading, Subtitle & CTA */}
+          <div
+            className="lg:col-span-5 flex flex-col items-start"
+            data-aos="fade-right"
+          >
+            {/* Tag / Eyebrow */}
+            <div className="flex items-center gap-2.5 mb-4 sm:mb-5">
+              <span className="w-5 h-[2px] bg-[#00A8CC] inline-block" />
+              <span className="text-[#00A8CC] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
+                GOOD TO KNOW
+              </span>
+            </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 py-24 flex justify-end">
-        <div data-aos="fade-left" className="faq-card w-full max-w-xl rounded-2xl p-10 text-white">
-          <h2 className="text-3xl font-semibold mb-6">
-            Frequently Asked Questions
-          </h2>
+            {/* Heading */}
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0B2545] tracking-tight leading-[1.15] mb-4 sm:mb-5">
+              Questions?
+              <br />
+              We&apos;ve got clarity.
+            </h2>
 
-          <div className="divide-y divide-white/20">
-            {faqs.map((item, index) => (
-              <div key={index} className="py-4">
-                <button
-                  onClick={() =>
-                    setActiveIndex(activeIndex === index ? null : index)
-                  }
-                  className="
-                    w-full
-                    flex
-                    justify-between
-                    items-center
-                    text-left
-                    text-base
-                    font-medium
-                    cursor-pointer
-                    px-2
-                    py-3
-                    rounded-lg
-                    transition
-                    hover:bg-white/10
-                    hover:text-cyan-300
-                  "
-                >
-                  {item.ques}
+            {/* Subtitle */}
+            <p className="text-[#5A6E85] text-sm sm:text-base leading-relaxed mb-8 max-w-md font-normal">
+              A few quick answers to help you understand how we work and what to
+              expect when we build together.
+            </p>
 
-                  <span
-                    className={`transition-transform duration-300 ${activeIndex === index ? "rotate-180" : "rotate-0"
-                      }`}
-                  >
-                    <FiChevronDown size={20} />
-                  </span>
-                </button>
-
-                <div
-                  className={`grid transition-all duration-300 ease-in-out ${activeIndex === index
-                    ? "grid-rows-[1fr] opacity-100 mt-3"
-                    : "grid-rows-[0fr] opacity-0 mt-0"
-                    }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-2 text-sm leading-relaxed text-white/90">
-                      {item.ans}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 flex items-center justify-between">
-            <span className="text-sm text-white/80">
-              Have more questions?
-            </span>
-
+            {/* CTA Button */}
             <Link
               href="/contact"
-              className="
-                bg-white
-                text-[#0A3D91]
-                px-5
-                py-2
-                rounded-lg
-                flex
-                items-center
-                gap-2
-                text-sm
-                font-semibold
-                hover:bg-gray-100
-                transition
-              "
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#0B2545] hover:bg-[#071D37] text-white text-sm sm:text-base font-semibold rounded-full transition-all duration-200 shadow-sm hover:shadow group"
             >
-              CONNECT US <FiArrowUpRight />
+              <span>Ask us anything</span>
+              <FiArrowUpRight className="text-lg transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
+          </div>
+
+          {/* Right Column: FAQ Accordion */}
+          <div className="lg:col-span-7 w-full" data-aos="fade-left">
+            <div className="w-full">
+              {faqs.map((item, index) => {
+                const isOpen = activeIndex === index;
+                return (
+                  <div
+                    key={index}
+                    className="border-b border-[#E5E9F0] py-5 sm:py-6 transition-colors"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(isOpen ? null : index)}
+                      className="w-full flex items-center justify-between text-left group cursor-pointer focus:outline-none"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="text-base sm:text-lg font-semibold text-[#0B2545] group-hover:text-[#00A8CC] transition-colors pr-6">
+                        {item.ques}
+                      </span>
+                      <span className="shrink-0 text-[#00A8CC]">
+                        <FiPlus
+                          size={20}
+                          className={`transition-transform duration-300 ${isOpen ? "rotate-45" : "rotate-0"
+                            }`}
+                          style={{ strokeWidth: 2.3 }}
+                        />
+                      </span>
+                    </button>
+
+                    <div
+                      className={`grid transition-all duration-300 ease-in-out ${isOpen
+                        ? "grid-rows-[1fr] opacity-100 mt-3 sm:mt-4"
+                        : "grid-rows-[0fr] opacity-0 mt-0"
+                        }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="text-sm sm:text-[15px] text-[#64748B] leading-relaxed pr-6">
+                          {item.ans}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

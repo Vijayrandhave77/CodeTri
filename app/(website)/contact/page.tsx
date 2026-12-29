@@ -1,58 +1,129 @@
 import CommonBanner from "@/components/about-us/CommonBanner";
 import ContactUs from "@/components/contact/contactus";
 import { Metadata } from "next";
-import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: "Contact Kodetri Technologies - IT & Web Design in Indore",
-  description: "Contact Kodetri Technologies in Indore, India for custom software development, responsive web design, and mobile app solutions. Our expert IT team is ready to help your business grow.",
+  title: "Contact Us | Software & Web Agency",
+  description: "Contact Kodetri Technologies for custom software, web applications, and mobile app development. Serving India and global clients from Indore.",
+  keywords: [
+    "Custom Software Development Company",
+    "Web Development Agency India",
+    "Mobile App Development Company",
+    "Hire Dedicated Developers India",
+    "Website Development Company Indore",
+    "Offshore Software Development",
+    "Kodetri Technologies Contact"
+  ],
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Kodetri Technologies | Custom Software & Web Development Agency",
+    description: "Partner with Kodetri Technologies for custom software development, modern web applications, and mobile solutions across India and globally.",
+    url: "https://www.kodetri.com/contact",
+    siteName: "Kodetri Technologies",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/sublogo.webp",
+        width: 1200,
+        height: 630,
+        alt: "Contact Kodetri Technologies",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Kodetri Technologies | Custom Software & Web Development Agency",
+    description: "Partner with Kodetri Technologies for custom software development, modern web applications, and mobile solutions across India and globally.",
+    images: ["/sublogo.webp"],
+    creator: "@kodetri",
   },
 };
 
 export default function page() {
+  const contactPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://www.kodetri.com/contact",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Kodetri Technologies",
+      "url": "https://www.kodetri.com",
+      "telephone": "+918817854361",
+      "email": "kodetritechnologies@gmail.com"
+    }
+  };
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": "https://www.kodetri.com/#localbusiness",
+    "name": "Kodetri Technologies",
+    "alternateName": "Kodetri Technologies Indore",
+    "image": "https://www.kodetri.com/sublogo.webp",
+    "logo": "https://www.kodetri.com/sublogo.webp",
+    "url": "https://www.kodetri.com",
+    "telephone": "+918817854361",
+    "email": "kodetritechnologies@gmail.com",
+    "priceRange": "₹₹",
+    "currenciesAccepted": "INR, USD",
+    "paymentAccepted": "Cash, Credit Card, Bank Transfer, UPI",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Indore, Madhya Pradesh",
+      "addressLocality": "Indore",
+      "addressRegion": "Madhya Pradesh",
+      "postalCode": "452001",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 22.7196,
+      "longitude": 75.8577
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:30",
+        "closes": "18:30"
+      }
+    ],
+    "areaServed": [
+      "Worldwide",
+      "India",
+      "United States",
+      "United Kingdom",
+      "Middle East",
+      "Indore",
+      "Madhya Pradesh"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/company/kodetritechnologies",
+      "https://www.instagram.com/kodetritechnologies",
+      "https://x.com/kodetri",
+      "https://pin.it/7lldrFcTb",
+      "https://www.facebook.com/people/Kodetri-Technologies/61585226414937/"
+    ]
+  };
+
   return (
     <div className="bg-white">
-      <Script id="contact-schema" type="application/ld+json" strategy="afterInteractive">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          "mainEntity": {
-            "@type": "Organization",
-            "name": "Kodetri Technologies",
-            "url": "https://www.kodetri.com"
-          }
-        })}
-      </Script>
-      <Script id="local-business-schema" type="application/ld+json" strategy="afterInteractive">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          "name": "Kodetri Technologies",
-          "image": "https://www.kodetri.com/logo.png",
-          "@id": "https://www.kodetri.com/#organization",
-          "url": "https://www.kodetri.com",
-          "telephone": "+918817854361",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Indore",
-            "addressRegion": "Madhya Pradesh",
-            "addressCountry": "IN"
-          },
-          "openingHours": "Mo-Fr 09:00-17:00",
-          "logo": "https://www.kodetri.com/logo.png",
-          "sameAs": [
-            "https://www.linkedin.com/company/kodetri-technologies",
-            "https://www.facebook.com/KodetriTechnologies"
-          ]
-        })}
-      </Script>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
       <CommonBanner
         title="Contact Kodetri Technologies"
         imageUrl="/img/banner.webp"
         height="h-[450px]"
-        subtitle="Have a question or a project in mind? Reach out to Kodetri Technologies, Indore's premier IT solutions provider. Whether you need a blazing-fast static website, a custom web application, or a cutting-edge mobile app, our expert team is here to turn your vision into reality. We offer free initial consultations and tailor solutions for startups and enterprises alike. Contact us today via phone, email, or the form below, and let's start building your next digital masterpiece."
+        subtitle="Have a project in mind or looking for a dedicated tech partner? From startups in India to growing businesses worldwide, our engineering team delivers scalable web, mobile, and custom software solutions. Get in touch for a free consultation."
       />
       <ContactUs />
     </div>

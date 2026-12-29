@@ -11,6 +11,7 @@ import PageHeaderNav from "@/components/Admin/PageHeaderNav";
 const blogNavOptions = [
   { label: "All Blogs", href: "/admin/blogs" },
   { label: "Create Blog", href: "/admin/blogs/create" },
+  { label: "Upload Reminders", href: "/admin/blogs/reminders" },
   { label: "Trashed Blogs", href: "/admin/blogs/trash" },
 ];
 

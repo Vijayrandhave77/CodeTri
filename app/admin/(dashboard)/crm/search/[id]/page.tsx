@@ -343,7 +343,7 @@ export default function LeadDetailsPage() {
             )}
 
             {activeTab === 'activities' && (
-              <div className="space-y-6 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-[#4DB7FF]/30 before:to-transparent">
+              <div className="space-y-6 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-[#4DB7FF]/30">
                 {activities?.map((a: any) => (
                   <div key={a._id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                     <div className="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#064268] text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
@@ -451,7 +451,7 @@ export default function LeadDetailsPage() {
 
                 {activeChannel === 'email' && (
                   <div className="space-y-8 animate-in fade-in duration-300">
-                    <div className="relative overflow-hidden bg-gradient-to-br from-[#064268] to-[#0a5a8c] rounded-2xl p-8 text-white text-center">
+                    <div className="relative overflow-hidden bg-[#064268] rounded-2xl p-8 text-white text-center">
                       <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white/5 blur-3xl"></div>
                       <Sparkles className="w-10 h-10 mx-auto mb-4 text-[#4DB7FF]" />
                       <h3 className="font-extrabold text-2xl tracking-tight">AI Email Generator</h3>

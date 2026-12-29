@@ -95,6 +95,13 @@ const MobileMenu = () => {
               <div className="flex flex-col gap-4 ml-8 text-base text-gray-600">
                 <Link
                   onClick={() => setOpen(false)}
+                  href="/website-development-company-in-indore"
+                  className="hover:text-[#064268] font-semibold text-[#064268] transition-colors"
+                >
+                  Web Development in Indore
+                </Link>
+                <Link
+                  onClick={() => setOpen(false)}
                   href="/static-website"
                   className="hover:text-[#064268] transition-colors"
                 >
@@ -116,7 +123,7 @@ const MobileMenu = () => {
                 </Link>
                 <Link
                   onClick={() => setOpen(false)}
-                  href="/word-press"
+                  href="/wordpress-development"
                   className="hover:text-[#064268] transition-colors"
                 >
                   WordPress Development
@@ -151,7 +158,7 @@ const MobileMenu = () => {
           <Link
             onClick={() => setOpen(false)}
             href="/contact"
-            className="mt-4 px-6 py-3 text-center font-bold text-white bg-gradient-to-r from-[#064268] to-[#064268] rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+            className="mt-4 px-6 py-3 text-center font-bold text-white bg-[#064268] rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
           >
             Contact Now
           </Link>

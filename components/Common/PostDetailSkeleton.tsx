@@ -4,7 +4,7 @@ const PostDetailSkeleton = () => {
   return (
     <div className="animate-pulse">
       <div className="w-full h-[400px] bg-gray-200 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent shimmer-animation"></div>
+        
         <div className="max-w-[1180px] mx-auto px-4 h-full flex flex-col justify-center">
           <div className="h-10 w-48 bg-gray-300 rounded-md mb-4"></div>
           <div className="h-6 w-96 bg-gray-300 rounded-md"></div>

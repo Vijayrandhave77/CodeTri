@@ -10,7 +10,6 @@ const StaticWebsitePricing = () => {
     { label: "Number of Pages", values: ["5", "7", "15", "15", "15"] },
     { label: "Navigation System", values: ["✔", "✔", "✔", "✔", "✔"] },
     { label: "Domain (Billed Separately)", values: ["—", ".in", ".com / .in / .net", ".com / .in / .net / .org", ".com / .in / .net / .org"] },
-    { label: "Web Space (Billed Separately)", values: ["100 MB", "1 GB", "5 GB", "Unlimited", "Unlimited"] },
     { label: "Email Accounts", values: ["1", "1", "2", "5", "5"] },
     { label: "Inquiry Page", values: ["1", "1", "1", "1", "1"] },
     { label: "Mobile & Tablet Friendly", values: ["—", "✔", "✔", "✔", "✔"] },

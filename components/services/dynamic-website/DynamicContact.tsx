@@ -7,7 +7,7 @@ export default function DynamicContact() {
       style={{ backgroundImage: `url('/img/external/faq-bg.webp')` }}>
 
       {/* AtmosphereOverlay - The Dark Tint with Deep Blue Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#064268]/90 to-slate-900/80 z-10"></div>
+      <div className="absolute inset-0 bg-[#064268]/90 z-10"></div>
 
       {/* InteractionContainer */}
       <div className="relative z-20 text-white px-6 max-w-3xl" data-aos="fade-up">

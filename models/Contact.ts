@@ -19,6 +19,11 @@ const contactSchema = new mongoose.Schema(
       type: String,
     },
 
+    subject: {
+      type: String,
+      trim: true,
+    },
+
     message: {
       type: String,
       required: true,
