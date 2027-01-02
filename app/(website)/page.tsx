@@ -1,9 +1,11 @@
 import HeroSection from "@/components/HeroSection";
+import TrustHighlights from "@/components/TrustHighlights";
 import ServicesUI from "@/components/Service";
 import About from "@/components/About";
 import DevelopmentProcess from "@/components/DevelopmentProcess";
 import Portfolio from "@/components/portfolio";
 import Industries from "@/components/Industries";
+import IndustriesWeServe from "@/components/IndustriesWeServe";
 import Package from "@/components/Package";
 import Testimonial from "@/components/Testimonial";
 import Faq from "@/components/faq";
@@ -124,6 +126,9 @@ export default function Home() {
       {/* 1. Hero Section */}
       <HeroSection />
 
+      {/* Trust Highlights */}
+      <TrustHighlights />
+
       {/* 2. Core IT Services & Solutions */}
       <ServicesUI />
 
@@ -140,6 +145,9 @@ export default function Home() {
 
       {/* 7. Industry Domains We Serve */}
       <Industries />
+
+      {/* Industries We Serve */}
+      <IndustriesWeServe />
 
       {/* 8. Engagement & Pricing Packages */}
       <Package />

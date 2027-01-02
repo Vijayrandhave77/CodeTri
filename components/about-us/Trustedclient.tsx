@@ -18,7 +18,7 @@ const TrustedClients = () => {
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
 
-        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+        <div className="text-center mb-16 max-w-3xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             GLOBAL PARTNERS
           </span>
@@ -35,8 +35,6 @@ const TrustedClients = () => {
           {clients.map((logo, index) => (
             <div
               key={index}
-              data-aos="zoom-in"
-              data-aos-delay={index * 50}
               className="group flex items-center justify-center p-8 bg-gray-50 rounded-[2rem] border border-gray-100 hover:bg-white hover:shadow-[0_20px_40px_rgba(6,66,104,0.08)] transition-all duration-500 hover:-translate-y-2"
             >
               <Image

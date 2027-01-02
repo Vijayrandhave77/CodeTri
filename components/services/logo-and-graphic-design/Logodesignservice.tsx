@@ -56,7 +56,7 @@ const Logodesignservice = () => {
         <div className="grid lg:grid-cols-3 gap-12 items-start">
 
           {/* LEFT SIDE */}
-          <div data-aos="fade-right">
+          <div>
             <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-6 border border-[#4DB7FF]/20">
               OUR SERVICES
             </span>
@@ -75,7 +75,7 @@ const Logodesignservice = () => {
           </div>
 
           {/* RIGHT SIDE – 4 CARDS */}
-          <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6" data-aos="fade-left" data-aos-delay="100">
+          <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
             {rightCards.map((item, index) => (
               <div key={index} className="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(6,66,104,0.08)] transition-all duration-300 group relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

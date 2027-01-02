@@ -10,7 +10,7 @@ const Wordpressdevelopment = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
           {/* IMAGE COLUMN */}
-          <div className="relative group" data-aos="fade-right">
+          <div className="relative group">
             <div className="absolute inset-0 bg-[#4DB7FF] opacity-10 rounded-3xl transform rotate-3 scale-[1.05] transition-transform duration-500 group-hover:rotate-6"></div>
             <Image
               src="/img/wordpress.webp"
@@ -21,7 +21,7 @@ const Wordpressdevelopment = () => {
             />
 
             {/* FLOATING STATS CARD */}
-            <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl z-20 border border-gray-100 hidden md:block transition-transform duration-500 group-hover:-translate-y-2" data-aos="zoom-in" data-aos-delay="200">
+            <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl z-20 border border-gray-100 hidden md:block transition-transform duration-500 group-hover:-translate-y-2">
               <h3 className="text-3xl font-bold text-[#064268]">97%</h3>
               <p className="text-gray-600 text-sm font-medium">Customer Satisfaction</p>
               <div className="text-yellow-400 mt-1">★★★★★</div>
@@ -29,7 +29,7 @@ const Wordpressdevelopment = () => {
           </div>
 
           {/* CONTENT COLUMN */}
-          <div className="space-y-8" data-aos="fade-left">
+          <div className="space-y-8">
             <div>
               <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
                 GROW YOUR BUSINESS

@@ -11,7 +11,7 @@ const DynamicWebsiteSection = ({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
           {/* LEFT CONTENT */}
-          <div className="space-y-8" data-aos="fade-right">
+          <div className="space-y-8">
             <div>
               <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
                 DYNAMIC SOLUTIONS
@@ -43,7 +43,7 @@ const DynamicWebsiteSection = ({
           </div>
 
           {/* RIGHT IMAGES */}
-          <div className="relative group" data-aos="fade-left">
+          <div className="relative group">
             <div className="absolute inset-0 bg-[#064268] opacity-5 rounded-3xl transform rotate-3 scale-[1.05] transition-transform duration-500 group-hover:rotate-6"></div>
             <Image
               src="/img/static-blue.webp"
@@ -52,7 +52,7 @@ const DynamicWebsiteSection = ({
               height={460}
               className="relative rounded-3xl shadow-2xl object-cover w-full z-10 transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <div className="absolute -bottom-8 -right-8 w-1/2 hidden lg:block z-20" data-aos="zoom-in" data-aos-delay="200">
+            <div className="absolute -bottom-8 -right-8 w-1/2 hidden lg:block z-20">
               <div className="p-2 bg-white rounded-3xl shadow-2xl border border-gray-100">
                 <Image
                   src="/img/static.webp"

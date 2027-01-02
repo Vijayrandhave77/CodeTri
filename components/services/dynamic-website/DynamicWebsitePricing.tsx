@@ -53,7 +53,7 @@ const DynamicWebsitePricing = () => {
     <section className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
 
-        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+        <div className="text-center mb-16 max-w-3xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             PRICING TABLES
           </span>
@@ -66,7 +66,7 @@ const DynamicWebsitePricing = () => {
           <div className="w-24 h-1 bg-[#4DB7FF] mx-auto mt-8 rounded-full" />
         </div>
 
-        <div className="overflow-x-auto rounded-3xl shadow-2xl border border-gray-100" data-aos="fade-up">
+        <div className="overflow-x-auto rounded-3xl shadow-2xl border border-gray-100">
           <table className="w-full text-sm text-center border-collapse">
             <thead>
               <tr className="bg-[#064268] text-white">

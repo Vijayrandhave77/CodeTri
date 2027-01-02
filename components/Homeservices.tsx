@@ -226,7 +226,7 @@ const Homeservices = () => {
       <div className="max-w-7xl mx-auto px-6 h-full py-10">
 
         {/* HEADER */}
-        <div data-aos="fade-up" className="flex flex-col lg:flex-row justify-between items-center mb-10">
+        <div className="flex flex-col lg:flex-row justify-between items-center mb-10">
           <div>
             <span className="inline-flex items-center gap-2 text-sm font-semibold
                              svc-bg-soft px-4 py-2 rounded-full mb-4
@@ -258,8 +258,6 @@ const Homeservices = () => {
 
         {/* SLIDER */}
         <Swiper
-          data-aos="fade-up"
-          data-aos-delay="200"
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           modules={[Autoplay]}
           autoplay={{ delay: 3500, disableOnInteraction: false }}

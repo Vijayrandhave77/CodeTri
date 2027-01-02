@@ -24,7 +24,7 @@ export default function QualityCommitment() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
 
         {/* Heading */}
-        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+        <div className="text-center mb-16 max-w-3xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             OUR PROMISE
           </span>
@@ -43,8 +43,6 @@ export default function QualityCommitment() {
             <div
               key={index}
               className="group bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(6,66,104,0.08)] transition-all duration-300 relative overflow-hidden"
-              data-aos="fade-up"
-              data-aos-delay={index * 50}
             >
               {/* Hover Accent Bar */}
               <div className="absolute top-0 left-0 w-full h-1 bg-[#064268] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

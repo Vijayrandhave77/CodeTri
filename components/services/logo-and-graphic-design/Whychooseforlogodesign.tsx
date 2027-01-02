@@ -11,7 +11,7 @@ const Whychooseforlogodesign = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
           {/* Left */}
-          <div className="space-y-6" data-aos="fade-right">
+          <div className="space-y-6">
             <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-6">
               Why Choose Kodetri for the Best <span className="text-[#4DB7FF]">Graphic and Logo Design Services</span>
             </h2>
@@ -35,7 +35,7 @@ const Whychooseforlogodesign = () => {
           </div>
 
           {/* Right Illustration */}
-          <div className="relative group" data-aos="fade-left">
+          <div className="relative group">
             <div className="absolute inset-0 bg-[#064268] opacity-5 rounded-[3rem] transform -rotate-3 scale-[1.05] transition-transform duration-500 group-hover:-rotate-6"></div>
             <Image
               src="/img/logodesign-v2.png"

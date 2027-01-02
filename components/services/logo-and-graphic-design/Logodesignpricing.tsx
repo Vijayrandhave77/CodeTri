@@ -6,7 +6,7 @@ const Logodesignpricing = () => {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Heading */}
-        <div className="text-center mb-16 max-w-4xl mx-auto" data-aos="fade-up">
+        <div className="text-center mb-16 max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-bold text-[#064268] leading-tight mb-4">
             Logo & Graphic Design <span className="text-[#4DB7FF]">Pricing</span>
           </h2>
@@ -18,7 +18,7 @@ const Logodesignpricing = () => {
         </div>
 
         {/* Styled Table */}
-        <div className="bg-white rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+        <div className="bg-white rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-gray-100">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-center border-collapse">
               <thead className="bg-[#064268] text-white">
