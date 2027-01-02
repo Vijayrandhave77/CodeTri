@@ -26,7 +26,7 @@ const audiences = [
 
 const stats = [
   { value: "5+", label: "Years Experience", href: "/about" },
-  { value: "150+", label: "Projects Shipped", href: "/portfolio" },
+  { value: "5", label: "Projects Shipped", href: "/portfolio" },
   { value: "24h", label: "Average Response", href: "/contact" },
 ];
 
@@ -164,7 +164,7 @@ const AboutCompany = () => {
                 </div>
                 <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
                   <CheckCircle2 size={13} />
-                  <span>150+ Shipped</span>
+                  <span>5 Projects Shipped</span>
                 </div>
               </div>
             </div>

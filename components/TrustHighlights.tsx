@@ -5,15 +5,15 @@ import { Award, Users, CheckCircle, Globe2, ShieldCheck, Zap, Sparkles, Star } f
 const stats = [
   {
     icon: <Globe2 className="w-6 h-6 text-[#1AA1BF]" />,
-    value: "150+",
-    label: "Successful Projects Delivered",
-    subtext: "Across India, USA, UK, UAE & Global markets",
+    value: "5",
+    label: "Projects Delivered",
+    subtext: "See them in our portfolio",
   },
   {
     icon: <Users className="w-6 h-6 text-[#1AA1BF]" />,
-    value: "99%",
-    label: "Client Satisfaction Rate",
-    subtext: "Based on 120+ verified client ratings",
+    value: "5.0",
+    label: "Google Rating",
+    subtext: "Based on 5 Google reviews",
   },
   {
     icon: <Award className="w-6 h-6 text-[#1AA1BF]" />,
@@ -30,7 +30,7 @@ const stats = [
 ];
 
 const badges = [
-  { label: "Google Rating 4.9/5", icon: "⭐" },
+  { label: "Google Rating 5.0/5 (5 reviews)", icon: "⭐" },
   { label: "Top Web Agency - Clutch", icon: "🏆" },
   { label: "100% IP Code Ownership", icon: "🔒" },
   { label: "Strict NDA Protected", icon: "🛡️" },
