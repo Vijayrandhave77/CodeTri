@@ -49,7 +49,7 @@ const Whatwedo = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
 
         {/* Heading */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
+        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             OUR EXPERTISE
           </span>
@@ -65,6 +65,8 @@ const Whatwedo = () => {
             <div
               key={index}
               className="group bg-white rounded-3xl p-10 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_20px_50px_rgba(13,110,253,0.12)] transition-all duration-500 hover:-translate-y-3 relative flex flex-col items-center text-center pt-20"
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
             >
               {/* Hover Accent Bar */}
               <div className="absolute top-0 left-0 w-full h-1.5 bg-[#064268] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left rounded-t-3xl"></div>

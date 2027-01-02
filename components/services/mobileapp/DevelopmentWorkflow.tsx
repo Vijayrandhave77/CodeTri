@@ -46,7 +46,7 @@ export default function DevelopmentWorkflowSimple() {
     <section className="py-24 bg-gray-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
 
-        <div className="text-center mb-20 max-w-3xl mx-auto">
+        <div className="text-center mb-20 max-w-3xl mx-auto" data-aos="fade-up">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             OUR PROCESS
           </span>
@@ -70,6 +70,7 @@ export default function DevelopmentWorkflowSimple() {
               <div
                 key={index}
                 className={`flex flex-col md:flex-row items-center w-full ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
+                data-aos={index % 2 === 0 ? "fade-left" : "fade-right"}
               >
 
                 {/* Content Card */}
@@ -104,7 +105,7 @@ export default function DevelopmentWorkflowSimple() {
           </div>
         </div>
 
-        <div className="mt-20 text-center">
+        <div className="mt-20 text-center" data-aos="fade-up">
           <button className="inline-flex items-center justify-center px-10 py-4 bg-[#064268] text-white font-bold rounded-xl hover:bg-[#4DB7FF] transition-all duration-300 shadow-lg hover:shadow-[#4DB7FF]/30 group">
             Start Your Project Now
             <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>

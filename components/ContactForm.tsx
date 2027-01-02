@@ -8,7 +8,7 @@ const ContactForm = () => {
       <div className="max-w-6xl w-full bg-white shadow-2xl flex flex-col lg:flex-row overflow-hidden">
 
         {/* LEFT CONTACT CARD (Dark Side) */}
-        <div className="lg:w-[45%] bg-[#0B1C3D] p-10 lg:p-16 relative overflow-hidden flex flex-col justify-center">
+        <div data-aos="fade-right" className="lg:w-[45%] bg-[#0B1C3D] p-10 lg:p-16 relative overflow-hidden flex flex-col justify-center">
 
           {/* Decorative Blue Shape in Top-Left */}
           <div className="absolute top-0 left-0 w-40 h-40 bg-blue-600 rounded-br-[80px] opacity-90 -translate-x-4 -translate-y-4">
@@ -64,7 +64,7 @@ const ContactForm = () => {
         </div>
 
         {/* RIGHT ILLUSTRATION (White Side) */}
-        <div className="lg:w-[55%] flex justify-center items-center p-8 lg:p-12 relative bg-white">
+        <div data-aos="fade-left" className="lg:w-[55%] flex justify-center items-center p-8 lg:p-12 relative bg-white">
           <Image
             src="/img/contact-image.webp"
             alt="Contact Illustration"

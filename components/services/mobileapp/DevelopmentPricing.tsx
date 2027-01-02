@@ -23,7 +23,7 @@ export default function AppDevelopmentPricing() {
     <section className="py-24 bg-gray-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
 
-        <div className="text-center mb-16 max-w-3xl mx-auto">
+        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             PRICING OPTIONS
           </span>
@@ -41,6 +41,8 @@ export default function AppDevelopmentPricing() {
             <div
               key={index}
               className={`group relative bg-white border border-gray-100 rounded-3xl p-8 flex flex-col transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(6,66,104,0.1)] ${plan.highlight ? 'ring-2 ring-[#4DB7FF] shadow-xl' : 'shadow-md'}`}
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
             >
               {/* Hover Accent Bar - Only for non-highlighted cards to avoid clash with badge */}
               {!plan.highlight && (

@@ -22,7 +22,7 @@ const Wordpressdevelopmentwebsite = () => {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* HEADER */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
+        <div className="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
           <span className="inline-block py-1.5 px-4 rounded-full bg-[#4DB7FF]/10 text-[#064268] text-xs font-bold tracking-widest uppercase mb-4 border border-[#4DB7FF]/20">
             PORTFOLIO
           </span>
@@ -33,7 +33,7 @@ const Wordpressdevelopmentwebsite = () => {
         </div>
 
         {/* SLIDER CONTAINER */}
-        <div className="relative group px-4 md:px-12">
+        <div className="relative group px-4 md:px-12" data-aos="zoom-in" data-aos-delay="100">
           <Swiper
             modules={[Navigation, Autoplay]}
             slidesPerView={2}
