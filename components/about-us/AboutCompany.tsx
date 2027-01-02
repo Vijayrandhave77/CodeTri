@@ -25,7 +25,7 @@ const audiences = [
 ];
 
 const stats = [
-  { value: "5+", label: "Years Experience", href: "/about" },
+  { value: "5+", label: "Years Team Experience", href: "/about" },
   { value: "5", label: "Projects Shipped", href: "/portfolio" },
   { value: "24h", label: "Average Response", href: "/contact" },
 ];

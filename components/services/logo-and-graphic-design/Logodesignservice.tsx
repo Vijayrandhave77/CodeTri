@@ -10,7 +10,7 @@ import {
 /* LEFT CARD (Heading ke niche) */
 const leftCard = {
   title: "We understand your business requirements",
-  desc: `With over 11 years of experience in the sector, we are confident that
+  desc: `With 5+ years of experience in our team, we are confident that
   we understand the type of branding that small businesses and startups require.
   You can find all the necessary brand designs required to launch a new firm,
   beginning with a corporate logo.`,
