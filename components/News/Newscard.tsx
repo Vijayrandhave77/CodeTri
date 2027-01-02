@@ -1,10 +1,6 @@
-"use client";
-import React, { useEffect, useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
-import BasicProvider from "@/utils/BasicProvider";
-import { useSearchParams } from "next/navigation";
 import { formatDate } from "@/utils/helpers/dateHelper";
 import Pagination from "@/components/Common/Pagination";
 import { BiCategory } from "react-icons/bi";
@@ -17,78 +13,17 @@ const cleanText = (html: string) => {
     .trim();
 };
 
-const NewsCardSkeleton = () => (
-  <article className="bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(6,66,104,0.05)] border border-slate-200/80 flex flex-col h-full animate-pulse">
-    <div className="relative aspect-video w-full bg-slate-200" />
-    <div className="p-6 sm:p-7 flex flex-col flex-grow">
-      <div className="h-3.5 w-24 bg-slate-200 rounded-md mb-3" />
-      <div className="h-6 w-full bg-slate-200 rounded-md mb-2" />
-      <div className="h-6 w-3/4 bg-slate-200 rounded-md mb-4" />
-      <div className="space-y-2 mb-6 flex-grow">
-        <div className="h-3.5 w-full bg-slate-100 rounded-md" />
-        <div className="h-3.5 w-full bg-slate-100 rounded-md" />
-        <div className="h-3.5 w-2/3 bg-slate-100 rounded-md" />
-      </div>
-      <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-        <div className="h-4 w-20 bg-slate-200 rounded-md" />
-        <div className="h-7 w-7 bg-slate-200 rounded-full" />
-      </div>
-    </div>
-  </article>
-);
-
 interface NewscardProps {
-  initialNews?: any[];
-  initialPagination?: any;
+  news: any[];
+  pagination: any;
 }
 
-function NewscardContent({ initialNews = [], initialPagination = {} }: NewscardProps) {
-  const basicProvider: any = BasicProvider();
-  const searchParams = useSearchParams();
-  const pageParam = searchParams.get("page");
-  const countParam = searchParams.get("count");
-  const page = pageParam ? Number(pageParam) : 1;
-  const count = countParam ? Number(countParam) : 6;
-
-  const hasInitial = page === 1 && initialNews.length > 0;
-  const [news, setNews] = useState<any>(hasInitial ? initialNews : []);
-  const [pagination, setPagination] = useState<any>(hasInitial ? initialPagination : {});
-  const [loading, setLoading] = useState(!hasInitial);
-
-  const fetchNews = async () => {
-    setLoading(true);
-    try {
-      const response = await basicProvider.getMethod(
-        `/api/blog?page=${page}&count=${count}&type=news`
-      );
-      setNews(response?.data?.data || []);
-      setPagination(response?.data || {});
-    } catch (error) {
-      console.error("Error fetching news:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (page === 1 && initialNews.length > 0 && !pageParam) {
-      setNews(initialNews);
-      setPagination(initialPagination);
-      setLoading(false);
-      return;
-    }
-    fetchNews();
-  }, [page, count, pageParam]);
-
+export default function Newscard({ news, pagination }: NewscardProps) {
   return (
     <section className="py-12 md:py-16 bg-[#F8FAFC] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {loading
-            ? Array.from({ length: 6 }).map((_, idx) => (
-                <NewsCardSkeleton key={idx} />
-              ))
-            : news?.map((item: any, index: number) => (
+          {news.map((item: any, index: number) => (
                 <article
                   key={item._id || index}
                   data-aos="fade-up"
@@ -161,20 +96,12 @@ function NewscardContent({ initialNews = [], initialPagination = {} }: NewscardP
               ))}
         </div>
 
-        {news?.length > 0 && pagination?.totalPages > 1 && (
+        {news.length > 0 && pagination?.totalPages > 1 && (
           <div data-aos="fade-up" className="mt-12">
             <Pagination data={pagination} />
           </div>
         )}
       </div>
     </section>
-  );
-}
-
-export default function Newscard({ initialNews = [], initialPagination = {} }: NewscardProps) {
-  return (
-    <Suspense fallback={<div className="min-h-[400px] flex items-center justify-center text-[#064268]">Loading...</div>}>
-      <NewscardContent initialNews={initialNews} initialPagination={initialPagination} />
-    </Suspense>
   );
 }

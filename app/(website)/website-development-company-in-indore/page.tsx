@@ -84,8 +84,8 @@ const indoreLocalBusinessSchema = {
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:30",
-      "closes": "18:30"
+      "opens": "09:00",
+      "closes": "17:00"
     }
   ],
   "areaServed": [
@@ -136,7 +136,7 @@ const indoreFaqSchema = {
       "name": "How much does website development cost in Indore?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At Kodetri Technologies in Indore, a professional static business website starts from ₹14,999. Custom dynamic web applications and corporate portals range between ₹29,999 to ₹60,000, while full-scale e-commerce stores range from ₹45,000 to ₹1,20,000 depending on custom feature requirements."
+        "text": "At Kodetri Technologies in Indore, a static business website starts from ₹7,999, a WordPress website from ₹14,999 and a dynamic website from ₹19,999. E-commerce stores start from ₹44,999. The final price depends on the number of pages and the features you need."
       }
     },
     {
@@ -209,7 +209,7 @@ export default function IndoreWebDevelopmentPage() {
   const pricingPackages = [
     {
       name: "Starter Business",
-      price: "₹14,999",
+      price: "₹7,999",
       ideal: "Ideal for small businesses and consultants in Indore",
       features: [
         "Up to 5 Custom Responsive Pages",
@@ -222,7 +222,7 @@ export default function IndoreWebDevelopmentPage() {
     },
     {
       name: "Corporate Pro",
-      price: "₹29,999",
+      price: "₹19,999",
       popular: true,
       ideal: "Best for growing companies & established Indore brands",
       features: [
@@ -237,7 +237,7 @@ export default function IndoreWebDevelopmentPage() {
     },
     {
       name: "Custom E-Commerce / App",
-      price: "₹49,999+",
+      price: "₹44,999+",
       ideal: "For retail brands & high-growth tech startups",
       features: [
         "Unlimited Product Catalog / Custom Schema",

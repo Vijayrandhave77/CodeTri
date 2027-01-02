@@ -9,7 +9,7 @@ import { BiCategory } from "react-icons/bi";
 const fetchData = async () => {
   try {
     await dbConnect();
-    const query: any = { deletedAt: null, type: "blog" };
+    const query: any = { deletedAt: null, type: "blog", status: { $ne: "draft" } };
     let blogs = await BlogModel.find({ ...query, isFeatured: true })
       .sort({ createdAt: -1 })
       .limit(3)

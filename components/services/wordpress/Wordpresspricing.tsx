@@ -3,19 +3,19 @@ import React from "react";
 
 const Wordpresspricing = () => {
   const handleGetQuote = (index: number) => {
-    const tiers = ["Basic WP", "Business", "Blog", "E-Commerce", "Custom"];
-    const prices = ["₹8,000 – ₹15,000", "₹15,000 – ₹30,000", "₹20,000 – ₹35,000", "₹25,000 – ₹60,000+", "₹50,000 – ₹1.5L+"];
+    const tiers = ["Business", "Blog", "Custom", "E-Commerce"];
+    const prices = ["₹14,999", "₹24,999", "₹39,999+", "₹44,999+"];
     const featureRows = [
-      ["Number of Pages", "5", "7–10", "Blog + Pages", "Products", "As Required"],
-      ["Domain (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
-      ["Responsive Design", "✔", "✔", "✔", "✔", "✔"],
-      ["Theme Type", "Basic", "Premium", "Premium", "WooCommerce", "Custom"],
-      ["Contact Form", "✔", "✔", "✔", "✔", "✔"],
-      ["SEO Setup", "Basic", "Friendly", "Advanced", "Friendly", "Advanced"],
-      ["Blog System", "—", "—", "✔", "✔", "✔"],
-      ["Payment Gateway", "—", "—", "—", "✔", "✔"],
-      ["Order Management", "—", "—", "—", "✔", "✔"],
-      ["Delivery Time", "5–7 Days", "7–12 Days", "10-15 Days", "15-25 Days", "Custom"],
+      ["Number of Pages", "7–10", "Blog + Pages", "As Required", "Products"],
+      ["Domain (Billed Separately)", "✔", "✔", "✔", "✔"],
+      ["Responsive Design", "✔", "✔", "✔", "✔"],
+      ["Theme Type", "Premium", "Premium", "Custom", "WooCommerce"],
+      ["Contact Form", "✔", "✔", "✔", "✔"],
+      ["SEO Setup", "Friendly", "Advanced", "Advanced", "Friendly"],
+      ["Blog System", "—", "✔", "✔", "✔"],
+      ["Payment Gateway", "—", "—", "Optional", "✔"],
+      ["Order Management", "—", "—", "Optional", "✔"],
+      ["Delivery Time", "7–12 Days", "10-15 Days", "Custom", "15-25 Days"],
     ];
 
     const tier = tiers[index];
@@ -28,7 +28,7 @@ const Wordpresspricing = () => {
       })
       .join(",");
 
-    const url = `/quotation?service=WordPress Development&package=${tier}&price=${price}&features=${encodeURIComponent(features)}`;
+    const url = `/quotation?service=WordPress Development&package=${tier}&price=${encodeURIComponent(price)}&features=${encodeURIComponent(features)}`;
     window.open(url, "_blank");
   };
 
@@ -57,36 +57,34 @@ const Wordpresspricing = () => {
               <thead>
                 <tr className="bg-[#064268] text-white">
                   <th className="px-6 py-6 text-left font-bold text-base border-b border-[#ffffff10]">Features</th>
-                  <th className="px-6 py-6 font-bold text-base border-b border-[#ffffff10]">Basic WP</th>
                   <th className="px-6 py-6 font-bold text-base border-b border-[#ffffff10]">Business</th>
                   <th className="px-6 py-6 font-bold text-base border-b border-[#ffffff10]">Blog</th>
-                  <th className="px-6 py-6 font-bold text-base border-b border-[#ffffff10]">E-Commerce</th>
                   <th className="px-6 py-6 font-bold text-base border-b border-[#ffffff10]">Custom</th>
+                  <th className="px-6 py-6 font-bold text-base border-b border-[#ffffff10]">E-Commerce</th>
                 </tr>
               </thead>
 
               <tbody className="text-gray-700">
                 {/* Price Row */}
                 <tr className="bg-[#f0f9ff] font-bold text-[#064268]">
-                  <td className="px-6 py-5 text-left border-b border-gray-100">Price Range</td>
-                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹8,000 – ₹15,000</td>
-                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹15,000 – ₹30,000</td>
-                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹20,000 – ₹35,000</td>
-                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹25,000 – ₹60,000+</td>
-                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹50,000 – ₹1.5L+</td>
+                  <td className="px-6 py-5 text-left border-b border-gray-100">Starting Price</td>
+                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹14,999</td>
+                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹24,999</td>
+                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹39,999+</td>
+                  <td className="px-6 py-5 border-b border-gray-100 text-[#4DB7FF]">₹44,999+</td>
                 </tr>
 
                 {[
-                  ["Number of Pages", "5", "7–10", "Blog + Pages", "Products", "As Required"],
-                  ["Domain (Billed Separately)", "✔", "✔", "✔", "✔", "✔"],
-                  ["Responsive Design", "✔", "✔", "✔", "✔", "✔"],
-                  ["Theme Type", "Basic", "Premium", "Premium", "WooCommerce", "Custom"],
-                  ["Contact Form", "✔", "✔", "✔", "✔", "✔"],
-                  ["SEO Setup", "Basic", "Friendly", "Advanced", "Friendly", "Advanced"],
-                  ["Blog System", "—", "—", "✔", "✔", "✔"],
-                  ["Payment Gateway", "—", "—", "—", "✔", "✔"],
-                  ["Order Management", "—", "—", "—", "✔", "✔"],
-                  ["Delivery Time", "5–7 Days", "7–12 Days", "10-15 Days", "15-25 Days", "Custom"],
+                  ["Number of Pages", "7–10", "Blog + Pages", "As Required", "Products"],
+                  ["Domain (Billed Separately)", "✔", "✔", "✔", "✔"],
+                  ["Responsive Design", "✔", "✔", "✔", "✔"],
+                  ["Theme Type", "Premium", "Premium", "Custom", "WooCommerce"],
+                  ["Contact Form", "✔", "✔", "✔", "✔"],
+                  ["SEO Setup", "Friendly", "Advanced", "Advanced", "Friendly"],
+                  ["Blog System", "—", "✔", "✔", "✔"],
+                  ["Payment Gateway", "—", "—", "Optional", "✔"],
+                  ["Order Management", "—", "—", "Optional", "✔"],
+                  ["Delivery Time", "7–12 Days", "10-15 Days", "Custom", "15-25 Days"],
                 ].map((row, index) => (
                   <tr key={index} className="hover:bg-gray-50 transition-colors duration-200">
                     <td className="px-6 py-4 text-left border-b border-gray-100 font-medium text-[#064268]">{row[0]}</td>
@@ -99,7 +97,7 @@ const Wordpresspricing = () => {
                 {/* CTA Row */}
                 <tr className="bg-white">
                   <td className="px-6 py-8 text-left font-bold text-[#064268]">Action</td>
-                  {[0, 1, 2, 3, 4].map((i) => (
+                  {[0, 1, 2, 3].map((i) => (
                     <td key={i} className="px-6 py-8">
                       <button 
                         onClick={() => handleGetQuote(i)}

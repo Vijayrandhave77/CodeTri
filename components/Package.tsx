@@ -5,8 +5,8 @@ import Link from "next/link";
 const packages = [
   {
     id: 1,
-    priceInr: "4,999",
-    priceUsd: "59",
+    priceInr: "7,999",
+    priceUsd: "99",
     icon: <FaCubes />,
     title: "Static Website",
     subtitle: "Perfect for startups & small businesses",
@@ -24,14 +24,14 @@ const packages = [
   },
   {
     id: 2,
-    priceInr: "8,999",
-    priceUsd: "119",
+    priceInr: "19,999",
+    priceUsd: "239",
     icon: <FaGem />,
     title: "Dynamic Website",
     subtitle: "Ideal for growing companies",
     featured: true,
     features: [
-      "Up to 10 Pages",
+      "Up to 12 Pages",
       "Mobile Responsive Design",
       "Advanced SEO Setup",
       "Admin Panel & CMS",
@@ -42,8 +42,8 @@ const packages = [
   },
   {
     id: 3,
-    priceInr: "12,999",
-    priceUsd: "199",
+    priceInr: "14,999",
+    priceUsd: "179",
     icon: <FaBoxOpen />,
     title: "WordPress Development",
     subtitle: "Full control & scalability",
@@ -51,10 +51,10 @@ const packages = [
       "Custom Theme Design",
       "Mobile Responsive Design",
       "Advanced SEO & Analytics",
-      "E-commerce Ready",
       "Premium Plugins Setup",
       "1 Month Free Support",
     ],
+    disabled: ["E-commerce Functionality"],
     link: "/wordpress-development",
   },
 ];
@@ -86,7 +86,7 @@ const Package = () => {
                 }`}
             >
               {index === 1 && (
-                <span className="save-badge">Save 20%</span>
+                <span className="save-badge">Recommended</span>
               )}
 
               <div className="top-row">

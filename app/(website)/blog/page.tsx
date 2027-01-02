@@ -1,11 +1,11 @@
 import CommonBanner from "@/components/about-us/CommonBanner";
 import Blogcard from "@/components/Blog/Blogcard";
-import { Suspense } from "react";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import dbConnect from "@/utils/lib/dbConnect";
 import Blog from "@/models/Blog";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Engineering Blog & Tech Insights",
   description:
     "Explore in-depth software engineering guides, web development tutorials, mobile architecture trends, and IT industry insights from Kodetri Technologies.",
@@ -48,12 +48,29 @@ export const metadata: Metadata = {
   },
 };
 
-const fetchInitialBlogs = async () => {
+type PageProps = { searchParams: Promise<{ page?: string }> };
+
+const getPageNumber = async (searchParams: PageProps["searchParams"]) => {
+  const page = Number((await searchParams).page);
+  return Number.isInteger(page) && page > 0 ? page : 1;
+};
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const page = await getPageNumber(searchParams);
+  if (page === 1) return baseMetadata;
+  return {
+    ...baseMetadata,
+    title: `Engineering Blog & Tech Insights - Page ${page}`,
+    alternates: { canonical: `/blog?page=${page}` },
+  };
+}
+
+const fetchInitialBlogs = async (page: number) => {
   try {
     await dbConnect();
-    const query = { deletedAt: null, type: "blog" };
+    const query = { deletedAt: null, type: "blog", status: { $ne: "draft" } };
     const options = {
-      page: 1,
+      page,
       limit: 6,
       sort: { createdAt: -1 },
       customLabels: { docs: "data", totalDocs: "totalData" },
@@ -66,8 +83,10 @@ const fetchInitialBlogs = async () => {
   }
 };
 
-export default async function Page() {
-  const initialData = await fetchInitialBlogs();
+export default async function Page({ searchParams }: PageProps) {
+  const page = await getPageNumber(searchParams);
+  const initialData = await fetchInitialBlogs(page);
+  if (initialData && page > 1 && page > initialData.totalPages) notFound();
   const initialBlogs = initialData?.data || [];
   const initialPagination = initialData || {};
 
@@ -139,9 +158,7 @@ export default async function Page() {
         subtitle="Stay updated with the latest trends, software technologies, and insights from the team at Kodetri Technologies."
       />
 
-      <Suspense fallback={<div className="py-20 text-center text-slate-500">Loading blogs...</div>}>
-        <Blogcard initialBlogs={initialBlogs} initialPagination={initialPagination} />
-      </Suspense>
+      <Blogcard blogs={initialBlogs} pagination={initialPagination} />
     </div>
   );
 }

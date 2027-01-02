@@ -1,10 +1,11 @@
 import CommonBanner from "@/components/about-us/CommonBanner";
 import Newscard from "@/components/News/Newscard";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import dbConnect from "@/utils/lib/dbConnect";
 import Blog from "@/models/Blog";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Latest News & Announcements",
   description:
     "Stay updated with official news, technology announcements, company milestones, and strategic developments from Kodetri Technologies.",
@@ -45,12 +46,29 @@ export const metadata: Metadata = {
   },
 };
 
-const fetchInitialNews = async () => {
+type PageProps = { searchParams: Promise<{ page?: string }> };
+
+const getPageNumber = async (searchParams: PageProps["searchParams"]) => {
+  const page = Number((await searchParams).page);
+  return Number.isInteger(page) && page > 0 ? page : 1;
+};
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const page = await getPageNumber(searchParams);
+  if (page === 1) return baseMetadata;
+  return {
+    ...baseMetadata,
+    title: `Latest News & Announcements - Page ${page}`,
+    alternates: { canonical: `/news?page=${page}` },
+  };
+}
+
+const fetchInitialNews = async (page: number) => {
   try {
     await dbConnect();
-    const query = { deletedAt: null, type: "news" };
+    const query = { deletedAt: null, type: "news", status: { $ne: "draft" } };
     const options = {
-      page: 1,
+      page,
       limit: 6,
       sort: { createdAt: -1 },
       customLabels: { docs: "data", totalDocs: "totalData" },
@@ -63,8 +81,10 @@ const fetchInitialNews = async () => {
   }
 };
 
-export default async function Page() {
-  const initialData = await fetchInitialNews();
+export default async function Page({ searchParams }: PageProps) {
+  const page = await getPageNumber(searchParams);
+  const initialData = await fetchInitialNews(page);
+  if (initialData && page > 1 && page > initialData.totalPages) notFound();
   const initialNews = initialData?.data || [];
   const initialPagination = initialData || {};
 
@@ -143,7 +163,7 @@ export default async function Page() {
         subtitle="Stay updated with technological breakthroughs, company milestones, and strategic announcements from Kodetri Technologies."
       />
 
-      <Newscard initialNews={initialNews} initialPagination={initialPagination} />
+      <Newscard news={initialNews} pagination={initialPagination} />
     </div>
   );
 }

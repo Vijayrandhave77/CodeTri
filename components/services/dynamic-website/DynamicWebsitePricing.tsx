@@ -2,35 +2,35 @@
 import React from "react";
 
 const DynamicWebsitePricing = () => {
-  const tiers = ["Basic", "Business", "Professional", "Creative", "Extra Creative"];
+  const tiers = ["Professional", "Creative", "Extra Creative"];
   const pricingData = [
-    { label: "Price", values: ["₹4,490", "₹9,990", "₹19,990", "₹39,990", "₹79,990"], isHighlight: true },
-    { label: "Design Quality", values: ["Basic", "Business", "Professional", "Creative", "Highly Animated"] },
-    { label: "Home Page", values: ["✔", "✔", "✔", "✔", "✔"] },
-    { label: "Number of Pages", values: ["5", "8", "12", "15", "Unlimited"] },
-    { label: "Navigation System", values: ["✔", "✔", "✔", "✔", "Editable"] },
-    { label: "Domain (Billed Separately)", values: ["—", ".in", ".com/.net/.in", ".com/.net/.in", ".com/.net/.in"] },
-    { label: "Email IDs (1 Year)", values: ["1", "2", "3", "5", "7"] },
-    { label: "Inquiry Page", values: ["✔", "✔", "✔", "✔", "✔"] },
-    { label: "Secure Admin Panel", values: ["✔", "✔", "✔", "✔", "✔"] },
-    { label: "Editable Content", values: ["✔", "✔", "✔", "✔", "✔"] },
-    { label: "Blog Page", values: ["✔", "✔", "With Comments", "With Comments", "With Comments"] },
-    { label: "Zoom Gallery", values: ["✔", "✔", "✔", "✔", "✔"] },
-    { label: "Editable Slider", values: ["—", "—", "✔", "✔", "✔"] },
-    { label: "Number of Sliders", values: ["1", "2", "3", "—", "Unlimited"] },
-    { label: "Parallax Effect", values: ["No", "1", "2", "3", "Unlimited"] },
-    { label: "Menu Creation", values: ["—", "—", "✔", "✔", "✔"] },
-    { label: "Free Android App", values: ["—", "—", "—", "✔", "✔"] },
-    { label: "Multiple Users", values: ["—", "—", "✔", "✔", "✔"] },
-    { label: "Mobile Friendly", values: ["—", "✔", "✔", "✔", "✔"] },
-    { label: "SEO Friendly", values: ["✔", "✔", "✔", "✔", "✔"] },
-    { label: "Forms", values: ["1", "1", "2", "2", "Multiple"] },
-    { label: "Social Integration", values: ["—", "—", "✔", "✔", "✔"] },
-    { label: "Google Map", values: ["—", "—", "✔", "✔", "✔"] },
-    { label: "WhatsApp Chat", values: ["—", "—", "✔", "✔", "✔"] },
-    { label: "Live Chat", values: ["—", "—", "—", "—", "✔"] },
-    { label: "SSL Certificate", values: ["—", "—", "—", "—", "✔"] },
-    { label: "On-Page SEO", values: ["—", "—", "—", "—", "✔"] },
+    { label: "Price", values: ["₹19,999", "₹34,999", "₹59,999+"], isHighlight: true },
+    { label: "Design Quality", values: ["Professional", "Creative", "Highly Animated"] },
+    { label: "Home Page", values: ["✔", "✔", "✔"] },
+    { label: "Number of Pages", values: ["12", "15", "Unlimited"] },
+    { label: "Navigation System", values: ["✔", "✔", "Editable"] },
+    { label: "Domain (Billed Separately)", values: [".com/.net/.in", ".com/.net/.in", ".com/.net/.in"] },
+    { label: "Email IDs (1 Year)", values: ["3", "5", "7"] },
+    { label: "Inquiry Page", values: ["✔", "✔", "✔"] },
+    { label: "Secure Admin Panel", values: ["✔", "✔", "✔"] },
+    { label: "Editable Content", values: ["✔", "✔", "✔"] },
+    { label: "Blog Page", values: ["With Comments", "With Comments", "With Comments"] },
+    { label: "Zoom Gallery", values: ["✔", "✔", "✔"] },
+    { label: "Editable Slider", values: ["✔", "✔", "✔"] },
+    { label: "Number of Sliders", values: ["3", "—", "Unlimited"] },
+    { label: "Parallax Effect", values: ["2", "3", "Unlimited"] },
+    { label: "Menu Creation", values: ["✔", "✔", "✔"] },
+    { label: "Free Android App", values: ["—", "✔", "✔"] },
+    { label: "Multiple Users", values: ["✔", "✔", "✔"] },
+    { label: "Mobile Friendly", values: ["✔", "✔", "✔"] },
+    { label: "SEO Friendly", values: ["✔", "✔", "✔"] },
+    { label: "Forms", values: ["2", "2", "Multiple"] },
+    { label: "Social Integration", values: ["✔", "✔", "✔"] },
+    { label: "Google Map", values: ["✔", "✔", "✔"] },
+    { label: "WhatsApp Chat", values: ["✔", "✔", "✔"] },
+    { label: "Live Chat", values: ["—", "—", "✔"] },
+    { label: "SSL Certificate", values: ["—", "—", "✔"] },
+    { label: "On-Page SEO", values: ["—", "—", "✔"] },
   ];
 
   const handleGetQuote = (tierIndex: number) => {
@@ -45,7 +45,7 @@ const DynamicWebsitePricing = () => {
       })
       .join(",");
 
-    const url = `/quotation?service=Dynamic Website&package=${tier}&price=${price}&features=${encodeURIComponent(features)}`;
+    const url = `/quotation?service=Dynamic Website&package=${tier}&price=${encodeURIComponent(price)}&features=${encodeURIComponent(features)}`;
     window.open(url, "_blank");
   };
 
@@ -97,7 +97,7 @@ const DynamicWebsitePricing = () => {
 
               <tr className="bg-gray-50/50">
                 <td className="px-6 py-6 text-left font-bold text-[#064268]">Extra Pages</td>
-                <td className="px-4 py-6 text-center font-medium" colSpan={5}>
+                <td className="px-4 py-6 text-center font-medium" colSpan={3}>
                   Starting from <span className="text-[#4DB7FF] font-bold">₹500</span> per additional page
                 </td>
               </tr>

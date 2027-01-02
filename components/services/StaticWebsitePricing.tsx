@@ -2,21 +2,21 @@
 import React from "react";
 
 const StaticWebsitePricing = () => {
-  const tiers = ["Basic", "Business", "Professional", "Creative", "Extra Creative"];
+  const tiers = ["Business", "Professional", "Creative"];
   const pricingData = [
-    { label: "Price", values: ["₹2,990", "₹6,990", "₹14,990", "₹29,990", "₹59,990"], isHighlight: true },
-    { label: "Design Quality", values: ["Basic", "Business", "Professional", "Creative", "Highly Animated"] },
-    { label: "Home Page", values: ["✔", "✔", "✔", "✔", "✔"] },
-    { label: "Number of Pages", values: ["5", "7", "15", "15", "15"] },
-    { label: "Navigation System", values: ["✔", "✔", "✔", "✔", "✔"] },
-    { label: "Domain (Billed Separately)", values: ["—", ".in", ".com / .in / .net", ".com / .in / .net / .org", ".com / .in / .net / .org"] },
-    { label: "Email Accounts", values: ["1", "1", "2", "5", "5"] },
-    { label: "Inquiry Page", values: ["1", "1", "1", "1", "1"] },
-    { label: "Mobile & Tablet Friendly", values: ["—", "✔", "✔", "✔", "✔"] },
-    { label: "Social Media Integration", values: ["—", "—", "✔", "✔", "✔"] },
-    { label: "Google Map Integration", values: ["—", "—", "✔", "✔", "✔"] },
-    { label: "Live Chat", values: ["—", "—", "—", "✔", "✔"] },
-    { label: "WhatsApp Integration", values: ["—", "—", "✔", "✔", "✔"] },
+    { label: "Price", values: ["₹7,999", "₹14,999", "₹24,999+"], isHighlight: true },
+    { label: "Design Quality", values: ["Business", "Professional", "Creative"] },
+    { label: "Home Page", values: ["✔", "✔", "✔"] },
+    { label: "Number of Pages", values: ["5", "10", "15"] },
+    { label: "Navigation System", values: ["✔", "✔", "✔"] },
+    { label: "Domain (Billed Separately)", values: [".in", ".com / .in / .net", ".com / .in / .net / .org"] },
+    { label: "Email Accounts", values: ["1", "2", "5"] },
+    { label: "Inquiry Page", values: ["1", "1", "1"] },
+    { label: "Mobile & Tablet Friendly", values: ["✔", "✔", "✔"] },
+    { label: "Social Media Integration", values: ["—", "✔", "✔"] },
+    { label: "Google Map Integration", values: ["—", "✔", "✔"] },
+    { label: "Live Chat", values: ["—", "—", "✔"] },
+    { label: "WhatsApp Integration", values: ["—", "✔", "✔"] },
   ];
 
   const handleGetQuote = (tierIndex: number) => {
@@ -31,7 +31,7 @@ const StaticWebsitePricing = () => {
       })
       .join(",");
 
-    const url = `/quotation?service=Static Website&package=${tier}&price=${price}&features=${encodeURIComponent(features)}`;
+    const url = `/quotation?service=Static Website&package=${tier}&price=${encodeURIComponent(price)}&features=${encodeURIComponent(features)}`;
     window.open(url, "_blank");
   };
 
@@ -83,7 +83,7 @@ const StaticWebsitePricing = () => {
 
               <tr className="bg-gray-50/50 text-gray-900 font-medium">
                 <td className="px-6 py-6 text-left font-bold text-[#064268]">Extra Pages</td>
-                <td className="px-4 py-6 text-center" colSpan={5}>
+                <td className="px-4 py-6 text-center" colSpan={3}>
                   Add more pages for just <span className="text-[#4DB7FF] font-bold">₹500</span> per page
                 </td>
               </tr>

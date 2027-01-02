@@ -87,8 +87,8 @@ export default function page() {
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "09:30",
-        "closes": "18:30"
+        "opens": "09:00",
+        "closes": "17:00"
       }
     ],
     "areaServed": [

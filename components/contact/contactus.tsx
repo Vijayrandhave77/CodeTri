@@ -44,7 +44,7 @@ const ContactUs = () => {
       content: (
         <>
           <a href="tel:+918817854361" className="hover:text-[#4DB7FF] transition-colors">+91 88178-54361</a>
-          {"\n"}Mon-Fri, 9am - 5pm
+          {"\n"}Mon-Sat, 9am - 5pm
         </>
       ),
       delay: 300,
@@ -52,7 +52,7 @@ const ContactUs = () => {
     {
       icon: <FiClock size={24} />,
       title: "Working Hours",
-      content: "Monday – Friday\n09:00 AM – 05:00 PM IST",
+      content: "Monday – Saturday\n09:00 AM – 05:00 PM IST",
       delay: 400,
     },
   ];
@@ -179,7 +179,7 @@ const ContactUs = () => {
               <span className="text-[#4DB7FF]">Tech Experts</span>
             </h2>
             <p className="text-gray-600 text-base leading-relaxed max-w-xl font-medium">
-              Prefer direct communication? Connect with our team through email, phone, or visit our Indore headquarters. We are ready to help your business scale.
+              Prefer direct communication? Connect with our team through email or phone, or book a meeting in Indore. We are ready to help your business scale.
             </p>
           </div>
 

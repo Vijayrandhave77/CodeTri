@@ -7,6 +7,8 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://www.kodetri.com';
+    // Next.js writes <loc> values without escaping them, so a raw "&" would break the XML.
+    const xmlUrl = (path: string) => `${baseUrl}${path}`.replace(/&/g, '&amp;');
     const currentDate = new Date();
 
     const staticRoutes = [
@@ -32,8 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
 
     const staticSitemap = staticRoutes.map((item) => ({
-        url: `${baseUrl}${item.route}`,
-        lastModified: currentDate,
+        url: xmlUrl(item.route),
         changeFrequency: item.changeFrequency,
         priority: item.priority,
     }));
@@ -52,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         dynamicBlogs = blogItems
             .filter((item: any) => item.slug)
             .map((item: any) => ({
-                url: `${baseUrl}/${item.type === 'news' ? 'news' : 'blog'}/${item.slug}`,
+                url: xmlUrl(`/${item.type === 'news' ? 'news' : 'blog'}/${item.slug}`),
                 lastModified: item.updatedAt || currentDate,
                 changeFrequency: 'monthly' as const,
                 priority: 0.7,
@@ -61,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         dynamicCaseStudies = caseStudyItems
             .filter((item: any) => item.slug)
             .map((item: any) => ({
-                url: `${baseUrl}/case-studies/${item.slug}`,
+                url: xmlUrl(`/case-studies/${item.slug}`),
                 lastModified: item.updatedAt || currentDate,
                 changeFrequency: 'monthly' as const,
                 priority: 0.7,
